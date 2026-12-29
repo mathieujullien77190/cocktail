@@ -1,4 +1,4 @@
-import { INGREDIENTS, RECIPES } from '../constants/index.ts'
+import { INGREDIENTS, RECIPES, START_EACH } from '../constants/index.ts'
 import type { Buy, Counts, Ingredient, Line, Recipe } from '../types/index.ts'
 
 const byId = new Map(INGREDIENTS.map((i) => [i.id, i]))
@@ -11,6 +11,13 @@ export const ingredientOf = (id: string): Ingredient => {
 
 /** Le même calcul en flottants donne parfois 2,0000001 paquets. */
 const EPSILON = 1e-6
+
+/** Un cocktail ajouté depuis la dernière visite prend le nombre des autres, s'ils ont tous le même. */
+export const withNew = (kept: Counts): Counts => {
+  const known = RECIPES.flatMap((r) => kept[r.id] ?? [])
+  const start = known.length > 0 && known.every((n) => n === known[0]) ? known[0] : START_EACH
+  return Object.fromEntries(RECIPES.map((r) => [r.id, kept[r.id] ?? start]))
+}
 
 export const needOf = (id: string, glasses: Counts): number =>
   RECIPES.reduce((sum, r) => sum + (glasses[r.id] ?? 0) * r.lines.filter((l) => l.id === id).reduce((n, l) => n + l.amount, 0), 0)

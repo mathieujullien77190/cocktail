@@ -1,7 +1,7 @@
 // Contrôle des recettes et des calculs : npm run check
 import assert from 'node:assert/strict'
 import { BAR, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
-import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf } from '../src/helpers/calc.ts'
+import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf, withNew } from '../src/helpers/calc.ts'
 import { statsOf, strongRank } from '../src/helpers/stats.ts'
 
 const ids = INGREDIENTS.map((i) => i.id)
@@ -20,6 +20,10 @@ assert.equal(buy({ 'bloody-mary': 18 }).vodka, 2)
 assert.equal(buy({ 'clover-club': 6 }, { gin: 24 }).gin, 0, 'la réserve couvre le gin')
 assert.equal(buy({ 'clover-club': 3 }).egg, 1)
 assert.equal(shoppingOf({}, {}).length, 0)
+assert.deepEqual(withNew({}), START_GLASSES)
+assert(Object.values(withNew({ painkiller: 4, daiquiri: 4 })).every((n) => n === 4), 'un nouveau cocktail suit les autres')
+assert.equal(withNew({ painkiller: 0, daiquiri: 4 }).planteur, 8)
+assert.equal(withNew({ painkiller: 0, daiquiri: 4 }).painkiller, 0)
 const mary = RECIPES.find((r) => r.id === 'bloody-mary')
 assert.equal(glassesFrom(mary.lines[0], 70), 17)
 assert(Math.abs(standardDrinks(mary) - 1.262) < 0.01)

@@ -3,7 +3,7 @@ import Shopping from '@/components/Shopping'
 import Tabs from '@/components/ui/Tabs'
 import { AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
 import { ORDERS_READY } from '@/constants/firebase'
-import { shoppingOf, standardDrinks, totalIce } from '@/helpers/calc'
+import { shoppingOf, standardDrinks, totalIce, withNew } from '@/helpers/calc'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
 
@@ -13,7 +13,8 @@ const SECTIONS = [
 ]
 
 export const App = () => {
-  const [glasses, setGlasses] = useStored<Counts>(STORAGE.glasses, START_GLASSES)
+  const [kept, setGlasses] = useStored<Counts>(STORAGE.glasses, START_GLASSES)
+  const glasses = withNew(kept)
   const [done, setDone] = useStored<Counts>(STORAGE.done, {})
   const [view, setView] = useStored(STORAGE.view, VIEWS[0].id)
   const all = (n: number) => setGlasses(Object.fromEntries(RECIPES.map((r) => [r.id, n])))
