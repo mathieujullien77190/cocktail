@@ -9,6 +9,14 @@ export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
   const [name, setName] = useState(NAMES.includes(guest.name) ? guest.name : '')
   const [code, setCode] = useState(codeFrom(guest.code))
   const [asking, setAsking] = useState(false)
+  const [busy, setBusy] = useState(false)
+  // L'écran reste là jusqu'à la carte : revenir au code pendant la connexion ferait croire à un refus.
+  const confirm = async () => {
+    setBusy(true)
+    if (await onEnter({ name, code })) return
+    setBusy(false)
+    setAsking(false)
+  }
 
   if (asking)
     return (
@@ -16,8 +24,8 @@ export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
         <h1>Tu es {name} ?</h1>
         <p>Tes commandes seront à ce nom.</p>
         <p className="buttons">
-          <button type="button" className="action main" onClick={() => { setAsking(false); onEnter({ name, code }) }}>Confirmer</button>
-          <button type="button" className="action" onClick={() => setAsking(false)}>Corriger</button>
+          <button type="button" className="action main" disabled={busy} onClick={confirm}>{busy ? 'Connexion…' : 'Confirmer'}</button>
+          <button type="button" className="action" disabled={busy} onClick={() => setAsking(false)}>Corriger</button>
         </p>
       </main>
     )

@@ -31,7 +31,10 @@ export const Order = () => {
       onEnter={(next) => {
         setProblem(undefined)
         setGuest(next)
-        enter().then(() => setInside(true), () => setProblem('Connexion impossible. Vérifie ton réseau et réessaie.'))
+        return enter().then(
+          () => { setInside(true); return true },
+          () => { setProblem('Connexion impossible. Vérifie ton réseau et réessaie.'); return false },
+        )
       }}
     />
   )
