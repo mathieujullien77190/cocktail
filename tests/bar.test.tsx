@@ -200,6 +200,13 @@ describe('commander pour quelqu’un', () => {
     click('Ellanou', take())
     expect(button('Commander : Summertime pour Ellanou')).toBeTruthy()
   })
+  it('n’a rien pour Alicianou', async () => {
+    await open()
+    click('Summertime', take())
+    click('Alicianou', take())
+    expect(button('Alicianou : que du lait !').hasAttribute('disabled')).toBe(true)
+    expect(button('Summertime', take()).hasAttribute('disabled')).toBe(true)
+  })
   it('dit pourquoi si c’est refusé', async () => {
     await open()
     click('Titi', take())

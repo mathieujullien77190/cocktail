@@ -11,7 +11,8 @@ export const PartyStats = ({ shown, ratings, onError }: PartyStatsProps) => {
   const [orders, setOrders] = useState<Order[]>()
   const active = shown || matchMedia(WIDE).matches
   useEffect(() => {
-    if (active) return watchOrders(setOrders, (e) => onError(reasonOf(e)))
+    // La première réponse vient du téléphone, incomplète : le classement serait faux un instant.
+    if (active) return watchOrders((list, complete) => setOrders((old) => (complete ? list : old)), (e) => onError(reasonOf(e)))
   }, [active])
   return orders ? <Stats orders={orders} ratings={ratings} /> : <section className="bilan"><p>Chargement…</p></section>
 }

@@ -1,7 +1,7 @@
 // Contrôle des recettes et des calculs : npm run check
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { BAR, HELPED, NAMES, SOFT_ONLY, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
+import { BAR, HELPED, MILK_ONLY, NAMES, PHONE_NAMES, SOFT_ONLY, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
 import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf, withNew } from '../src/helpers/calc.ts'
 import { achievementsOf } from '../src/helpers/achievements.ts'
 import { leaderboard, scoresOf, statsOf, strongRank } from '../src/helpers/stats.ts'
@@ -36,7 +36,9 @@ assert(new Set(NAMES).size === NAMES.length && NAMES.every((n) => n.length <= 20
 const rules = readFileSync('firestore.rules', 'utf8')
 const listed = (start) => [...rules.slice(rules.indexOf(start)).match(/\[(.*?)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
 assert.deepEqual(listed('data().name in softOnly()').sort(), RECIPES.filter((r) => standardDrinks(r) === 0).map((r) => r.id).sort(), 'cocktails sans alcool des règles')
+assert.deepEqual(listed('function guests()'), PHONE_NAMES, 'pseudos à choisir des règles')
 assert.deepEqual(listed('function helped()'), HELPED, 'pseudos sans téléphone des règles')
+assert.deepEqual(listed('function milkOnly()'), MILK_ONLY, 'pseudos sans cocktail des règles')
 assert.deepEqual(listed('function softOnly()'), SOFT_ONLY, 'pseudos sans alcool des règles')
 assert(RECIPES.every((r) => standardDrinks(r) > 0 || !r.lines.some((l) => l.id === 'egg')), 'œuf cru dans un cocktail sans alcool')
 

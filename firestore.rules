@@ -16,10 +16,14 @@ service cloud.firestore {
 
     function pseudo() { return get(/databases/$(db)/documents/members/$(request.auth.uid)).data.name; }
 
+    // Pseudos à choisir : une liste, sinon changer de pseudo contournerait la limite de commandes.
+    function guests() { return ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Gregou', 'Aliçou', 'Jackou', 'Aurianou']; }
     // Sans téléphone : n'importe quel invité de la soirée commande à leur place.
-    function helped() { return ['Ellanou', 'Cyielou', 'Charlinou']; }
+    function helped() { return ['Ellanou', 'Cyielou', 'Charlinou', 'Alicianou']; }
+    // Rien du tout, même au bar.
+    function milkOnly() { return ['Alicianou']; }
     // Sans alcool seulement, même au bar.
-    function softOnly() { return ['Ellanou', 'Cyielou', 'Charlinou', 'Aliçou']; }
+    function softOnly() { return ['Ellanou', 'Cyielou', 'Charlinou', 'Alicianou', 'Aliçou']; }
     function helps(who) { return who in helped() && isMember(); }
 
     match /members/{uid} {
@@ -29,8 +33,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['code', 'name']) && request.resource.data.code is string
         && request.resource.data.code.matches('[0-9]{4}')
         && exists(/databases/$(db)/documents/parties/$(request.resource.data.code))
-        && request.resource.data.name is string && request.resource.data.name.size() <= 20
-        && !(request.resource.data.name in helped());
+        && request.resource.data.name in guests();
     }
 
     // Le journal a son code à lui, dans `secrets/logs`, champ `password`, créé à la main lui aussi.
@@ -61,8 +64,7 @@ service cloud.firestore {
       function note() { return request.resource.data; }
       function tasted() {
         let glass = get(/databases/$(db)/documents/orders/$(note().order)).data;
-        return glass.status == 'served' && glass.cocktail == note().cocktail && glass.name == note().name
-          && glass.uid in [request.auth.uid, 'bar'];
+        return glass.status == 'served' && glass.cocktail == note().cocktail && glass.name == note().name;
       }
       allow list: if isHost() || (isMember() && request.query.limit <= 400);
       allow create, update: if isMember()
@@ -71,7 +73,7 @@ service cloud.firestore {
         && note().name == pseudo()
         && note().uid == request.auth.uid && note().cocktail is string && id == request.auth.uid + '_' + note().cocktail
         && note().stars is int && note().stars >= 1 && note().stars <= 5
-        && note().order is string && note().order.matches('[A-Za-z0-9]+_[A-Za-z0-9]+')
+        && note().order is string && note().order.matches('[^/]{1,40}')
         && tasted();
       allow delete: if isHost();
     }
@@ -113,7 +115,7 @@ service cloud.firestore {
       allow get: if signed() && (resource.data.uid == request.auth.uid || isHost());
       allow list: if signed() && (resource.data.uid == request.auth.uid || isHost() || (isMember() && request.query.limit <= 400));
 
-      // Une seule commande à la fois : elles sont numérotées, et celle d'avant doit être servie ou annulée.
+      // Une seule commande à la fois par personne, quel que soit le téléphone : elles sont numérotées, et celle d'avant doit être servie ou annulée.
       function number() { return int(id.split('_')[1]); }
       function previousDone(who) {
         return number() == 1
@@ -125,17 +127,18 @@ service cloud.firestore {
           && data().keys().hasAll(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
           && data().name is string && data().name.size() <= 20 && data().name.trim().size() > 0
           && data().cocktail is string && data().cocktail.matches('[a-z0-9-]{1,40}')
+          && !(data().name in milkOnly())
           && (!(data().name in softOnly()) || data().cocktail in ['summertime', 'virgin-sunrise', 'virgin-colada', 'rose-des-vergers', 'planteur-doux'])
           && data().status == 'todo'
           && data().at == request.time
           && data().code is string && data().code.matches('[0-9]{4}');
       }
 
-      // Vingt au plus par appareil, annulées comprises : personne ne peut vider le quota gratuit en boucle.
+      // Vingt au plus par personne, annulées comprises : personne ne peut vider le quota gratuit en boucle.
       allow create: if signed()
-        && id.matches(request.auth.uid + '_([1-9]|1[0-9]|20)')
+        && isMember() && id.matches(pseudo() + '_([1-9]|1[0-9]|20)')
         && !exists(/databases/$(db)/documents/blocked/$(request.auth.uid))
-        && previousDone(request.auth.uid)
+        && previousDone(pseudo())
         && data().uid == request.auth.uid
         && data().name == pseudo()
         && valid()
@@ -158,8 +161,13 @@ service cloud.firestore {
           && data().diff(resource.data).affectedKeys().hasOnly(['status', 'servedAt'])
           && data().status in ['todo', 'taken', 'served', 'cancelled']
           && (data().status == 'served' ? data().servedAt == request.time : !('servedAt' in data())))
-        || (signed() && (resource.data.uid == request.auth.uid || helps(resource.data.uid)) && resource.data.status == 'todo'
-          && data().status == 'cancelled' && data().diff(resource.data).affectedKeys().hasOnly(['status']));
+        || (signed() && (resource.data.uid == request.auth.uid || helps(resource.data.uid)
+          || (isMember() && resource.data.uid != 'bar' && resource.data.name == pseudo())) && resource.data.status == 'todo'
+          && data().status == 'cancelled' && data().diff(resource.data).affectedKeys().hasOnly(['status']))
+        // « Je l'ai » : l'invité signale lui-même un verre que le bar a pris.
+        || (isMember() && (resource.data.name == pseudo() || resource.data.name in helped()) && resource.data.status == 'taken'
+          && data().status == 'served' && data().servedAt == request.time
+          && data().diff(resource.data).affectedKeys().hasOnly(['status', 'servedAt']));
 
       allow delete: if isHost();
     }

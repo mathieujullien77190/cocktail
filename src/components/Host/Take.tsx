@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { HELPED, PHONE_NAMES, RECIPES, SOFT_ONLY } from '@/constants'
+import { HELPED, MILK_ONLY, PHONE_NAMES, RECIPES } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
 import { reasonOf, sendFor } from '@/helpers/orders'
+import { refusalOf } from '@/helpers/refusal'
 import type { TakeProps } from './types'
 
 /** Sans alcool d'abord, comme chez l'invité ; les autres à part. */
@@ -13,11 +14,11 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
   const [drink, setDrink] = useState('')
   if (!party) return <section className="take"><p>Ouvre d’abord une soirée, dans Commandes.</p></section>
 
-  const chosen = RECIPES.find((r) => r.id === drink)?.name
-  const isSoft = (id: string) => RECIPES.some((r) => r.id === id && standardDrinks(r) === 0)
+  const recipe = RECIPES.find((r) => r.id === drink)
+  const chosen = recipe?.name
   const choose = (who: string) => {
     setName(who)
-    if (SOFT_ONLY.includes(who) && !isSoft(drink)) setDrink('')
+    if (recipe && refusalOf(who, recipe)) setDrink('')
   }
   const send = () => {
     sendFor(name, party.code, drink).catch((e) => onError(reasonOf(e)))
@@ -25,7 +26,7 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
     setDrink('')
     onSent()
   }
-  const label = name && chosen ? `Commander : ${chosen} pour ${name}` : name || chosen ? (name ? `Pour ${name} : quel cocktail ?` : `${chosen} : pour qui ?`) : 'Choisis qui et quoi'
+  const label = MILK_ONLY.includes(name) ? `${name} : que du lait !` : name && chosen ? `Commander : ${chosen} pour ${name}` : name || chosen ? (name ? `Pour ${name} : quel cocktail ?` : `${chosen} : pour qui ?`) : 'Choisis qui et quoi'
   return (
     <section className="take">
       <h2>Pour qui ?</h2>
@@ -37,7 +38,7 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
       <h2>Quoi ?</h2>
       {DRINKS.map((drinks) => (
         <div className="pick what" key={drinks[0].id}>
-          {drinks.map((r) => <button type="button" key={r.id} className={isSoft(r.id) ? 'soft' : undefined} disabled={SOFT_ONLY.includes(name) && !isSoft(r.id)} aria-pressed={r.id === drink} onClick={() => setDrink(r.id)}>{r.name}</button>)}
+          {drinks.map((r) => <button type="button" key={r.id} className={standardDrinks(r) === 0 ? 'soft' : undefined} disabled={Boolean(refusalOf(name, r))} aria-pressed={r.id === drink} onClick={() => setDrink(r.id)}>{r.name}</button>)}
         </div>
       ))}
       <div aria-live="polite">

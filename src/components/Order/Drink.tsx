@@ -1,6 +1,6 @@
 import Glass from '@/components/ui/Glass'
 import Warning from '@/components/ui/Warning'
-import { ALCOHOL, MAX_STARS } from '@/constants'
+import { MAX_STARS } from '@/constants'
 import { ingredientOf, standardDrinks } from '@/helpers/calc'
 import { decimal } from '@/helpers/format'
 import { layersOf } from '@/helpers/layers'
@@ -21,9 +21,8 @@ export const Drink = ({ recipe, score, wait, blocked, refused, onOrder }: DrinkP
         </div>
       </header>
       {egg && recipe.warning && <Warning {...recipe.warning} />}
-      {drinks > 0 && <Warning {...ALCOHOL} />}
       {wait !== undefined && <p className="muted">Prêt dans ≈ {wait} min, estimé</p>}
-      <button type="button" className="action main" disabled={blocked || refused} onClick={onOrder}>{refused ? 'Sans alcool seulement' : 'Commander'}</button>
+      <button type="button" className="action main" disabled={Boolean(refused ?? blocked)} onClick={onOrder}>{refused ?? blocked ?? 'Commander'}</button>
     </article>
   )
 }

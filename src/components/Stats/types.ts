@@ -4,7 +4,7 @@ export type PersonalProps = { orders: Order[] }
 
 export type StatsProps = { orders: Order[]; ratings: Rating[] }
 
-export type AchievementsProps = StatsProps
+export type AchievementsProps = StatsProps & { paid: boolean }
 
 export type PartyStatsProps = { shown: boolean; ratings: Rating[]; onError: (text: string) => void }
 
