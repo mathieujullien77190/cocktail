@@ -3,13 +3,13 @@ import type { Recipe } from '../types/index.ts'
 /** Quantités pour un verre. `text` : ce que dit le livre quand la mesure est de nous. */
 export const RECIPES: Recipe[] = [
   {
-    id: '1862', name: '1862', kind: 'Long drink', glass: 'Verre échanson ou tumbler', shape: 'tumbler', method: 'Shaker',
+    id: 'painkiller', name: 'Painkiller', kind: 'Long drink', glass: 'Tumbler plein de glace pilée', shape: 'tumbler', method: 'Shaker',
     lines: [
-      { id: 'rum', amount: 4 }, { id: 'cacao', amount: 3 }, { id: 'pineappleJuice', amount: 8 }, { id: 'banana', amount: 8 }, { id: 'caramel', amount: 2 },
-      { id: 'pineapple', amount: 1, garnish: true }, { id: 'mint', amount: 1, garnish: true },
+      { id: 'rum', amount: 6 }, { id: 'pineappleJuice', amount: 12 }, { id: 'orange', amount: 3 }, { id: 'coconut', amount: 3 }, { id: 'cane', amount: 1, text: '1 cl, à ton goût' },
+      { id: 'nutmeg', amount: 1, garnish: true },
     ],
-    steps: ['Mets tout dans le shaker avec des glaçons, puis shake.', 'Verse sur de la glace.', 'Sers avec une paille et un mélangeur.'],
-    garnish: 'Une tranche d’ananas, du chocolat, de la menthe.',
+    steps: ['Secoue bien la crème de coco avant de l’ouvrir.', 'Mets tout dans le shaker avec des glaçons, puis shake fort.', 'Verse sur la glace.'],
+    garnish: 'De la muscade dessus.',
   },
   {
     id: 'summertime', name: 'Summertime', kind: 'Sans alcool', glass: 'Tumbler plein de glace', shape: 'tumbler', method: 'Blender',
