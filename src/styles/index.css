@@ -57,7 +57,6 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--good); }
 /* Avec alcool : gris clair ; sans alcool : bleu. */
 .card, nav a.strong { background: var(--strong-paper); border-color: var(--strong); }
 .card.soft, nav a.soft { background: var(--soft-paper); border-color: var(--soft); }
-.card.soft { border-width: 2px; }
 #sans-alcool h2, .card.soft h3, nav a.soft, nav a.soft b { color: var(--soft); }
 .soft-tag { background: var(--soft); color: var(--card); border-radius: 99px; padding: 2px 12px; }
 footer { margin-top: 40px; color: var(--muted); }
