@@ -12,9 +12,9 @@ export const RECIPES: Recipe[] = [
     garnish: 'Une tranche d’ananas, du chocolat, de la menthe.',
   },
   {
-    id: 'summertime', name: 'Summertime', kind: 'Sans alcool', glass: 'Tumbler plein de glace', shape: 'tumbler', method: 'Centrifugeuse et blender',
-    lines: [{ id: 'apricot', amount: 10 }, { id: 'nectarine', amount: 200, text: '10 cl de jus' }, { id: 'mango', amount: 5 }, { id: 'vanilla', amount: 1 }],
-    steps: ['Passe les fruits à la centrifugeuse.', 'Mixe les jus avec la vanille au blender.', 'Verse sur la glace.'],
+    id: 'summertime', name: 'Summertime', kind: 'Sans alcool', glass: 'Tumbler plein de glace', shape: 'tumbler', method: 'Blender',
+    lines: [{ id: 'apricot', amount: 10 }, { id: 'peach', amount: 10 }, { id: 'mango', amount: 5 }, { id: 'vanilla', amount: 1 }],
+    steps: ['Mixe les jus en bouteille, bien froids, avec les grains de vanille.', 'Verse sur la glace.'],
   },
   {
     id: 'bloody-mary', name: 'Bloody Mary', kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
