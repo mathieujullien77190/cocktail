@@ -31,7 +31,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 
 - Une recette suit le livre. Ce qui vient de nous (mesure estimée, produit remplacé) est dit dans la page : `text`, `note`, `status`, `about` (signe ≈).
 - Un prix se lit sur la page du produit, jamais de tête. En reprendre un : corriger aussi `READ_ON`.
-- « Trouvé » veut dire au catalogue de carrefour.fr, sans magasin choisi : garder cette phrase.
+- « Trouvé » veut dire vendu sur carrefour.fr avec le magasin de l'utilisateur choisi, sauf note « pas vérifié en magasin ». Ne jamais nommer ce magasin, et garder la phrase qui dit que prix et stock changent.
 - Un ingrédient que plus aucune recette n'utilise se retire (`npm run check` le signale).
 - À sa demande : jus en bouteille plutôt que fruits à presser, plus simple en soirée ; pas de cocktail trop cher ni d'ingrédient introuvable en supermarché.
 - Caipirinha, Daiquiri, Planteur, Vodka Sunrise, French 75 : proportions classiques, choisies avec lui parce qu'elles servent des produits déjà dans la liste.

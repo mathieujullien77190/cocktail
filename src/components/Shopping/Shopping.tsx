@@ -55,7 +55,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
       )}
       {ready.length > 0 && <p>Déjà assez chez toi : {ready.map((b) => `${b.ingredient.name} (environ ${quantity(b.stock, b.ingredient.unit)})`).join(', ')}.</p>}
       <p className="muted">
-        Prix lus sur carrefour.fr le {READ_ON}, <strong>sans magasin choisi</strong> : un produit au catalogue n’est pas forcément en rayon chez toi. Les coches restent dans ce téléphone.
+        Prix lus sur carrefour.fr le {READ_ON}, dans un magasin précis : prix et stock changent d’un magasin à l’autre, et les promotions finissent. Les coches restent dans ce téléphone.
       </p>
     </section>
   )
