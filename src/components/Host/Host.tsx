@@ -23,6 +23,10 @@ export const Host = () => {
   const [stored, setView] = useStored(STORAGE.bar, HOST_VIEWS[0].id)
   const view = HOST_VIEWS.some((v) => v.id === stored) ? stored : HOST_VIEWS[0].id
   const uid = user?.uid
+  const show = (id: string) => {
+    setView(id)
+    window.scrollTo(0, 0)
+  }
 
   useEffect(() => {
     if (user === null) enter().catch((e) => setProblem(reasonOf(e)))
@@ -55,8 +59,8 @@ export const Host = () => {
         <Queue orders={orders} onError={setProblem} />
         <BlockedList list={blocked} onError={setProblem} />
       </div>
-      <Take party={party} onError={setProblem} />
-      <Tabs tabs={HOST_VIEWS} value={view} onChange={(id) => { setView(id); window.scrollTo(0, 0) }} />
+      <Take party={party} onSent={() => show('commandes')} onError={setProblem} />
+      <Tabs tabs={HOST_VIEWS} value={view} onChange={show} />
     </main>
   )
 }

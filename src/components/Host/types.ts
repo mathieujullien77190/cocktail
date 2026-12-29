@@ -4,7 +4,7 @@ export type PasswordProps = { uid: string }
 
 export type PartyPanelProps = { party: Party | null; onError: (text: string) => void }
 
-export type TakeProps = { party: Party | null; onError: (text: string) => void }
+export type TakeProps = { party: Party | null; onSent: () => void; onError: (text: string) => void }
 
 export type BlockedListProps = { list: Blocked[]; onError: (text: string) => void }
 

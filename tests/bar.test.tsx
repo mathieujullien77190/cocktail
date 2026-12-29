@@ -181,6 +181,7 @@ describe('commander pour quelqu’un', () => {
     click('Daiquiri', take())
     click('Commander : Daiquiri pour Titi')
     await screen.findByText('Envoyé : Daiquiri pour Titi')
+    expect(document.querySelector('main')!.dataset.view).toBe('commandes')
     const [path] = fake.paths('orders')
     expect(path).toMatch(/^orders\/bar_[A-Za-z0-9]{20}$/)
     expect(fake.get(path)).toMatchObject({ uid: 'bar', name: 'Titi', cocktail: 'daiquiri', code: '1234', status: 'todo' })

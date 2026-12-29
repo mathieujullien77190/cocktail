@@ -63,7 +63,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Une seule commande à la fois, à sa demande : la suivante attend que la précédente soit servie. Les règles l'imposent, pas seulement le bouton.
 - Le pseudo seul, sans « Salut », collé en haut de la page, avec une croix qui déconnecte, à sa demande : le téléphone oublie pseudo et code.
 - Chez l'invité, trois onglets, à sa demande : Cocktails, Commandes (ouvert après une commande), Stats.
-- Au bar, onglet Commander, à sa demande : pour qui et quoi, tout sur un écran de téléphone sans défiler (`Host/Take`). Garder ça en ajoutant un pseudo ou un cocktail.
+- Au bar, onglet Commander, à sa demande : pour qui et quoi, tout sur un écran de téléphone sans défiler (`Host/Take`), puis retour à Commandes après l'envoi. Ceux sans téléphone, et les cocktails avec alcool, à part sous un trait, sans titre. Garder ça en ajoutant un pseudo ou un cocktail.
 - Au bar, à sa demande : Prendre ou Refuser, puis Servi ; Annuler revient d'un pas en arrière. Une commande passée par le bar se voit aussi chez l'invité du même pseudo.
 - Stats chez les invités seulement, pas au bar, à sa demande : les siennes, ses hauts faits, puis la soirée. Un invité lit les commandes et les notes des autres après avoir donné le bon code (`members`).
 - Classement des invités au nombre de verres, avec ou sans alcool, à sa demande : jamais sur l'alcool bu. Garder le repère santé. Les prix de bar (`BAR`) sont supposés : le dire.
