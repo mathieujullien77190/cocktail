@@ -17,8 +17,8 @@ const millis = (snap: DocumentSnapshot, field: string): number | undefined => sn
 
 /** « ready » : ancien nom de « taken », gardé pour les commandes déjà en base. */
 const orderOf = (snap: DocumentSnapshot<DocumentData>): Order => {
-  const { uid, name, cocktail, status } = snap.data() as Order
-  return { id: snap.id, uid, name, cocktail, status: (status as string) === 'ready' ? 'taken' : status, at: millis(snap, 'at') ?? Date.now(), servedAt: millis(snap, 'servedAt'), pending: snap.metadata.hasPendingWrites }
+  const { uid, name, cocktail, status, paid } = snap.data() as Order
+  return { id: snap.id, uid, name, cocktail, status: (status as string) === 'ready' ? 'taken' : status, at: millis(snap, 'at') ?? Date.now(), servedAt: millis(snap, 'servedAt'), paid, pending: snap.metadata.hasPendingWrites }
 }
 
 const partyOf = (snap: DocumentSnapshot<DocumentData>): Party => ({ code: snap.id, open: snap.get('open') === true, at: millis(snap, 'at') ?? Date.now() })
@@ -104,6 +104,9 @@ export const nextId = (name: string, mine: Order[]): string => `${name}_${Math.m
 
 export const send = (id: string, uid: string, name: string, code: string, cocktail: string): Promise<void> =>
   setDoc(doc(orders(), id), { uid, name, cocktail, code, status: 'todo', at: serverTimestamp() })
+
+/** Pour rire : « payer » pour passer devant renvoie en fin de file. Les règles ne le permettent qu'une fois par commande. */
+export const payToSkip = (id: string): Promise<void> => updateDoc(doc(orders(), id), { at: serverTimestamp(), paid: true })
 
 export const cancel = (id: string): Promise<void> => updateDoc(doc(orders(), id), { status: 'cancelled' })
 

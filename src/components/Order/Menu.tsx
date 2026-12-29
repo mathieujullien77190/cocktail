@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import PartyStats, { Achievements, Personal } from '@/components/Stats'
 import Popup from '@/components/ui/Popup'
 import Tabs from '@/components/ui/Tabs'
-import { GUEST_VIEWS, HELPED, MAX_ORDERS, RECIPES, STORAGE } from '@/constants'
+import { GUEST_VIEWS, HELPED, MAX_ORDERS, RECIPES } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
 import { achievementsOf } from '@/helpers/achievements'
-import { cancel, isOpen, joinParty, logVisit, nextId, numbered, rate, reasonOf, send, setStatus, watchFor, watchMine, watchHelped, watchParty, watchQueue, watchRatings } from '@/helpers/orders'
+import { cancel, isOpen, joinParty, logVisit, nextId, numbered, payToSkip, rate, reasonOf, send, setStatus, watchFor, watchMine, watchHelped, watchParty, watchQueue, watchRatings } from '@/helpers/orders'
 import { refusalOf } from '@/helpers/refusal'
 import { recipeOf, scoresOf } from '@/helpers/stats'
-import { useStored } from '@/helpers/useStored'
 import { waitFor } from '@/helpers/wait'
 import type { Order, Party, Rating } from '@/types'
 import { Drink } from './Drink'
@@ -36,7 +35,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const [view, setView] = useState(GUEST_VIEWS[0].id)
   const [problem, setProblem] = useState<string>()
   const [paying, setPaying] = useState(false)
-  const [payers, setPayers] = useStored<string[]>(STORAGE.paid, [])
+  const [joke, setJoke] = useState<string>()
 
   useEffect(() => watchParty(guest.code, (found) => (found ? setParty(found) : onLeave('Aucune soirée avec ce code.')), (e) => setProblem(reasonOf(e))), [guest.code])
   useEffect(() => watchMine(uid, (orders, fresh) => { setMine(orders); setLive(fresh) }, (e) => setProblem(reasonOf(e))), [uid])
@@ -59,9 +58,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   // Les siennes, celles d'un autre téléphone au même pseudo, et celles que le bar a passées.
   const all = [...new Map([...(mine ?? []).filter((o) => o.name === guest.name), ...forMe].map((o) => [o.id, o])).values()].sort((a, b) => a.at - b.at)
   const myRatings = (ratings ?? []).filter((r) => r.uid === uid)
-  const me = `${guest.code} ${guest.name}`
-  const paid = payers.includes(me)
-  const done = achievementsOf(all, myRatings, paid).filter((a) => a.done)
+  const done = achievementsOf(all, myRatings).filter((a) => a.done)
   const doneIds = done.map((a) => a.id).join()
   useEffect(() => {
     if (!mine || !ratings) return
@@ -89,7 +86,16 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const show = (id: string) => {
     setView(id)
     setFeat(undefined)
+    setJoke(undefined)
     window.scrollTo(0, 0)
+  }
+  // Pour rire, à sa demande : rien n'est payé, et qui paie passe dernier. Une fois par personne et par soirée.
+  const skippable = all.some((o) => o.paid) ? undefined : numbered(guest.name, all).find((o) => o.status === 'todo' && !o.pending)
+  const pay = (mineNow: Order) => {
+    const passed = queue.filter((o) => o.status === 'todo' && o.at > mineNow.at).length
+    setPaying(false)
+    setJoke(`💸 Merci pour les 100 € ! ${passed > 0 ? `Dans ta précipitation, tu as trébuché : tu viens de passer dernier de la file, derrière ${passed} commande${passed > 1 ? 's' : ''} de plus.` : 'Tu étais déjà dernier de la file. Tu le restes, mais avec 100 € de moins.'} (Pour rire : rien n’est débité.)`)
+    act(payToSkip(mineNow.id))
   }
   const order = (cocktail: string) => {
     act(send(nextId(target.name, target.orders), target.uid, target.name, guest.code, cocktail))
@@ -108,11 +114,12 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
         {!live && <p role="status" className="problem">Pas de réseau : ta commande partira quand il revient. Laisse la page ouverte.</p>}
         {!open && <p role="status" className="problem">Le bar ne prend plus de commandes.</p>}
         {problem && <p role="alert" className="problem">{problem}</p>}
+        {joke && <p role="status" className="feat">{joke}</p>}
         {feat && <p role="status" className="feat">{feat}</p>}
       </header>
       <div className="commandes">
         <Mine title="Mes commandes" orders={visible(all)} queue={queue} ratings={myRatings} onCancel={(id) => act(cancel(id))} onGot={(id) => act(setStatus(id, 'served'))} onRate={(o, stars) => act(rate(uid, o, stars))} />
-        {numbered(guest.name, all).some((o) => o.status === 'todo') && <button type="button" className="action skip" onClick={() => setPaying(true)}>Passer devant tout le monde</button>}
+        {skippable && <button type="button" className="action skip" onClick={() => setPaying(true)}>Passer devant tout le monde</button>}
         {HELPED.map((n) => ({ n, orders: helped.filter((o) => o.name === n) })).filter((x) => x.orders.length > 0).map((x) => <Mine key={x.n} title={`Pour ${x.n}`} orders={visible(x.orders)} queue={queue} ratings={[]} onCancel={(id) => act(cancel(id))} onGot={(id) => act(setStatus(id, 'served'))} />)}
       </div>
       <div className="cocktails">
@@ -139,11 +146,10 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       <section className="bilan">
         <h2>Mes stats</h2>
         <Personal orders={all} />
-        <Achievements orders={all} ratings={myRatings} paid={paid} />
+        <Achievements orders={all} ratings={myRatings} />
       </section>
       {member && <PartyStats shown={view === 'bilan'} ratings={ratings ?? []} onError={setProblem} />}
-      {/* Pour rire, à sa demande : rien n'est payé, rien n'est envoyé. */}
-      {paying && <Popup title="Payer 100 € pour être servi dans la seconde" action="Payer" onClose={() => setPaying(false)} onAction={() => { setPaying(false); if (!paid) setPayers([...payers, me]) }} />}
+      {paying && skippable && <Popup title="Payer 100 € pour être servi dans la seconde" action="Payer" cancel="Attendre" onClose={() => setPaying(false)} onAction={() => pay(skippable)} />}
       <Tabs tabs={GUEST_VIEWS} value={view} onChange={show} />
     </main>
   )

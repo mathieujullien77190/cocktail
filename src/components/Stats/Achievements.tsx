@@ -2,8 +2,8 @@ import { achievementsOf } from '@/helpers/achievements'
 import type { AchievementsProps } from './types'
 
 /** Un haut fait pas encore débloqué ne montre que son icône, grisée. */
-export const Achievements = ({ orders, ratings, paid }: AchievementsProps) => {
-  const all = achievementsOf(orders, ratings, paid)
+export const Achievements = ({ orders, ratings }: AchievementsProps) => {
+  const all = achievementsOf(orders, ratings)
   return (
     <>
       <h3>Hauts faits ({all.filter((a) => a.done).length} sur {all.length})</h3>

@@ -5,7 +5,7 @@ export * from './ingredients.ts'
 export * from './recipes.ts'
 export * from './party.ts'
 
-export const STORAGE = { glasses: 'cocktail.glasses.2', done: 'cocktail.done.2', view: 'cocktail.view.2', guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1', paid: 'cocktail.paid.1' }
+export const STORAGE = { glasses: 'cocktail.glasses.2', done: 'cocktail.done.2', view: 'cocktail.view.2', guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1' }
 
 /** Rayons, dans l'ordre de la liste. */
 export const AISLES: Aisle[] = ['Fruits et légumes', 'Épicerie', 'Jus et sirops', 'Alcools', 'Ailleurs']

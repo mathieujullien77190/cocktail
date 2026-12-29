@@ -164,6 +164,9 @@ service cloud.firestore {
         || (signed() && (resource.data.uid == request.auth.uid || helps(resource.data.uid)
           || (isMember() && resource.data.uid != 'bar' && resource.data.name == pseudo())) && resource.data.status == 'todo'
           && data().status == 'cancelled' && data().diff(resource.data).affectedKeys().hasOnly(['status']))
+        // Pour rire, « payer » pour passer devant renvoie en fin de file : une fois par commande.
+        || (isMember() && resource.data.name == pseudo() && resource.data.status == 'todo' && !('paid' in resource.data)
+          && data().paid == true && data().at == request.time && data().diff(resource.data).affectedKeys().hasOnly(['at', 'paid']))
         // « Je l'ai » : l'invité signale lui-même un verre que le bar a pris.
         || (isMember() && (resource.data.name == pseudo() || resource.data.name in helped()) && resource.data.status == 'taken'
           && data().status == 'served' && data().servedAt == request.time
