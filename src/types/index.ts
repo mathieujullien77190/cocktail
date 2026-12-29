@@ -26,6 +26,9 @@ export type Line = { id: string; amount: number; /** Texte du livre, quand il ne
 
 export type Shape = 'tumbler' | 'martini' | 'flute'
 
+/** Avertissement : `title` dit le danger, `text` quoi faire. */
+export type Danger = { title: string; text: string }
+
 export type Recipe = {
   id: string
   name: string
@@ -36,7 +39,7 @@ export type Recipe = {
   lines: Line[]
   steps: string[]
   garnish?: string
-  warning?: string
+  warning?: Danger
 }
 
 /** Quantités par identifiant : verres voulus par recette, ou réserve par ingrédient. */

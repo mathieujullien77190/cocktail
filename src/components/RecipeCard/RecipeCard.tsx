@@ -1,6 +1,7 @@
 import Badge from '@/components/ui/Badge'
 import Glass from '@/components/ui/Glass'
 import Stepper from '@/components/ui/Stepper'
+import Warning from '@/components/ui/Warning'
 import { COLOURS, MAX_GLASSES } from '@/constants'
 import { costOf, glassesFrom, ingredientOf, standardDrinks } from '@/helpers/calc'
 import { decimal, euros, glassWord, quantity } from '@/helpers/format'
@@ -25,6 +26,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
         </div>
         <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={MAX_GLASSES} onChange={onGlasses} />
       </header>
+      {recipe.warning && <Warning {...recipe.warning} />}
 
       <div className="scroll">
         <table>
@@ -56,7 +58,6 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
 
       <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
       {recipe.garnish && <p><strong>Déco :</strong> {recipe.garnish}</p>}
-      {recipe.warning && <p className="warning">{recipe.warning}</p>}
     </article>
   )
 }

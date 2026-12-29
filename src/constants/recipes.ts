@@ -35,7 +35,7 @@ export const RECIPES: Recipe[] = [
     ],
     steps: ['Remplis le shaker de glace, et verse tout sauf le champagne.', 'Agite une dizaine de secondes.', 'Verse dans le verre et complète avec le champagne.'],
     garnish: 'Une tranche d’orange.',
-    warning: 'Jamais de champagne dans le shaker : la pression le ferait s’ouvrir.',
+    warning: { title: 'Jamais de champagne dans le shaker.', text: 'La pression le ferait s’ouvrir d’un coup.' },
   },
   {
     id: 'clover-club', name: 'Andrea’s Clover Club', kind: 'Short drink', glass: 'Verre à martini, rafraîchi', shape: 'martini', method: 'Shaker',
@@ -46,6 +46,6 @@ export const RECIPES: Recipe[] = [
     ],
     steps: ['Remplis le shaker de glace aux deux tiers.', 'Ajoute tout et frappe fort, pour la mousse.', 'Filtre dans le verre froid.'],
     garnish: 'Un pétale de rose et des framboises.',
-    warning: 'Blanc d’œuf cru : prends des œufs bien frais, et évite-le pour une femme enceinte, un jeune enfant ou une personne fragile.',
+    warning: { title: 'Blanc d’œuf cru : pas pour une femme enceinte, un jeune enfant, une personne âgée ou fragile.', text: 'Pour les autres, prends des œufs bien frais.' },
   },
 ]

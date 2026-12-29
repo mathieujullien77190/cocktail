@@ -1,4 +1,4 @@
-import type { Aisle, Counts, Status } from '../types/index.ts'
+import type { Aisle, Counts, Danger, Status } from '../types/index.ts'
 import { RECIPES } from './recipes.ts'
 
 export * from './ingredients.ts'
@@ -11,6 +11,9 @@ export const AISLES: Aisle[] = ['Fruits et légumes', 'Épicerie', 'Jus et sirop
 
 /** Les deux vues sur téléphone ; sur grand écran, tout se suit. */
 export const VIEWS = [{ id: 'recettes', label: 'Recettes' }, { id: 'courses', label: 'Courses' }]
+
+/** En tête des cocktails avec alcool. */
+export const ALCOHOL: Danger = { title: 'Alcool : pas pour une femme enceinte, les mineurs, ni avant de conduire.', text: 'L’abus d’alcool est dangereux pour la santé, à consommer avec modération.' }
 
 export const MAX_GLASSES = 50
 

@@ -1,14 +1,15 @@
 import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
 import Tabs from '@/components/ui/Tabs'
-import { AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
+import Warning from '@/components/ui/Warning'
+import { ALCOHOL, AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
 import { shoppingOf, standardDrinks } from '@/helpers/calc'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
 
 const SECTIONS = [
-  { id: 'avec-alcool', title: 'Avec alcool', recipes: RECIPES.filter((r) => standardDrinks(r) > 0) },
-  { id: 'sans-alcool', title: 'Sans alcool', recipes: RECIPES.filter((r) => standardDrinks(r) === 0) },
+  { id: 'avec-alcool', title: 'Avec alcool', warning: ALCOHOL, recipes: RECIPES.filter((r) => standardDrinks(r) > 0) },
+  { id: 'sans-alcool', title: 'Sans alcool', warning: undefined, recipes: RECIPES.filter((r) => standardDrinks(r) === 0) },
 ]
 
 export const App = () => {
@@ -34,9 +35,10 @@ export const App = () => {
           De chaque : {EACH.map((n) => <button type="button" key={n} aria-pressed={RECIPES.every((r) => (glasses[r.id] ?? 0) === n)} onClick={() => all(n)}>{n}</button>)}
         </p>
       </header>
-      {SECTIONS.map(({ id, title, recipes }) => (
+      {SECTIONS.map(({ id, title, warning, recipes }) => (
         <section key={id} id={id} className="recipes">
           <h2>{title}</h2>
+          {warning && <Warning {...warning} />}
           {recipes.map((r) => (
             <RecipeCard key={r.id} recipe={r} glasses={glasses[r.id] ?? 0} stock={AT_HOME} onGlasses={(n) => setGlasses({ ...glasses, [r.id]: n })} />
           ))}
@@ -45,7 +47,6 @@ export const App = () => {
       <Shopping list={shoppingOf(glasses, AT_HOME)} done={done} onDone={setDone} />
       <footer>
         <p>Le signe ≈ marque une estimation : jus d’un citron, tranches d’une orange, framboises d’une barquette. Un verre standard contient 10 g d’alcool pur.</p>
-        <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Pas pour les mineurs, ni avant de conduire.</p>
       </footer>
       <Tabs tabs={VIEWS} value={view} onChange={show} />
     </main>
