@@ -29,6 +29,9 @@ export type Shape = 'tumbler' | 'martini' | 'flute'
 /** Avertissement : `title` dit le danger, `text` quoi faire. */
 export type Danger = { title: string; text: string }
 
+/** Glaçons pour un verre, estimés : dans le shaker, puis dans le verre. */
+export type Ice = { shaker: number; glass: number }
+
 export type Recipe = {
   id: string
   name: string
@@ -36,6 +39,7 @@ export type Recipe = {
   glass: string
   shape: Shape
   method: string
+  ice: Ice
   lines: Line[]
   steps: string[]
   garnish?: string

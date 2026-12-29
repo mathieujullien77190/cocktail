@@ -37,6 +37,11 @@ export const costOf = (recipe: Recipe): { price: number; partial: boolean } => {
   return { price: packs.reduce((sum, { l, pack }) => sum + (pack ? (l.amount / pack.size) * pack.price : 0), 0), partial: packs.some((p) => !p.pack) }
 }
 
+export const iceOf = ({ ice }: Recipe): number => ice.shaker + ice.glass
+
+/** Glaçons à prévoir pour toute la soirée. */
+export const totalIce = (glasses: Counts): number => RECIPES.reduce((sum, r) => sum + (glasses[r.id] ?? 0) * iceOf(r), 0)
+
 /** Densité de l'alcool, et grammes d'alcool pur dans un verre standard français. */
 const DENSITY = 0.789
 const STANDARD = 10

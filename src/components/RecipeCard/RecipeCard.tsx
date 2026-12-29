@@ -3,8 +3,8 @@ import Glass from '@/components/ui/Glass'
 import Stepper from '@/components/ui/Stepper'
 import Warning from '@/components/ui/Warning'
 import { ALCOHOL, COLOURS, MAX_GLASSES } from '@/constants'
-import { costOf, glassesFrom, ingredientOf, standardDrinks } from '@/helpers/calc'
-import { decimal, euros, glassWord, quantity } from '@/helpers/format'
+import { costOf, glassesFrom, iceOf, ingredientOf, standardDrinks } from '@/helpers/calc'
+import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
 import { layersOf } from './helpers'
 import type { RecipeCardProps } from './types'
 
@@ -26,8 +26,6 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
         </div>
         <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={MAX_GLASSES} onChange={onGlasses} />
       </header>
-      {drinks > 0 && <Warning {...ALCOHOL} />}
-      {recipe.warning && <Warning {...recipe.warning} />}
 
       <div className="scroll">
         <table>
@@ -53,12 +51,21 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
                 </tr>
               )
             })}
+            <tr>
+              <td>Glaçons</td>
+              <td>≈ {iceOf(recipe)}</td>
+              <td>≈ {iceOf(recipe) * shown}</td>
+              <td>—</td>
+            </tr>
           </tbody>
         </table>
       </div>
 
+      <p className="ice"><strong>Glaçons, par verre :</strong> {iceText(recipe.ice)}.</p>
       <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
       {recipe.garnish && <p><strong>Déco :</strong> {recipe.garnish}</p>}
+      {recipe.warning && <Warning {...recipe.warning} />}
+      {drinks > 0 && <Warning {...ALCOHOL} />}
     </article>
   )
 }

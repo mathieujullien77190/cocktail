@@ -35,7 +35,8 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Un ingrédient que plus aucune recette n'utilise se retire (`npm run check` le signale).
 - À sa demande : jus en bouteille plutôt que fruits à presser, plus simple en soirée ; pas de cocktail trop cher ni d'ingrédient introuvable en supermarché.
 - `barbotage` : baby = 2 cl, maxi = 4 cl, champagne ≈ 8 cl, supposés.
-- Ne jamais retirer les avertissements : œuf cru, champagne jamais dans le shaker, alcool (femme enceinte, mineurs, volant). Toujours bien visibles, avec l'icône (`ui/Warning`), en tête de chaque recette, bordure de 1 px, à sa demande ; celui de l'alcool se met tout seul.
+- Ne jamais retirer les avertissements : œuf cru, champagne jamais dans le shaker, alcool (femme enceinte, mineurs, volant). En bas de chaque recette, discrets : fond jaune très pâle, bordure de 1 px, sans icône, à sa demande (`ui/Warning`) ; celui de l'alcool se met tout seul.
+- Glaçons (`ice`) : combien par verre, au shaker et dans le verre, estimés. Jamais dans les courses, à sa demande : il les fait.
 
 ### Affichage
 

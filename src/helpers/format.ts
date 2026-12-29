@@ -1,4 +1,4 @@
-import type { Ingredient, Unit } from '../types/index.ts'
+import type { Ice, Ingredient, Unit } from '../types/index.ts'
 
 const number = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const money = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
@@ -13,6 +13,9 @@ export const quantity = (n: number, unit: Unit): string => {
 }
 
 export const glassWord = (n: number): string => `${n} verre${n >= 2 ? 's' : ''}`
+
+/** Où vont les glaçons d'un verre. */
+export const iceText = ({ shaker, glass }: Ice): string => [shaker && `${shaker} dans le shaker`, glass && `${glass} dans le verre`].filter(Boolean).join(' + ')
 
 export const listText = (rows: { ingredient: Ingredient; packs: number }[]): string =>
   rows

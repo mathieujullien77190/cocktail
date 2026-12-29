@@ -2,7 +2,7 @@ import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
 import Tabs from '@/components/ui/Tabs'
 import { AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
-import { shoppingOf, standardDrinks } from '@/helpers/calc'
+import { shoppingOf, standardDrinks, totalIce } from '@/helpers/calc'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
 
@@ -33,6 +33,7 @@ export const App = () => {
         <p className="quick">
           De chaque : {EACH.map((n) => <button type="button" key={n} aria-pressed={RECIPES.every((r) => (glasses[r.id] ?? 0) === n)} onClick={() => all(n)}>{n}</button>)}
         </p>
+        <p>Glaçons à faire en tout : <strong>≈ {totalIce(glasses)}</strong>. Commence à les faire la veille.</p>
       </header>
       {SECTIONS.map(({ id, title, recipes }) => (
         <section key={id} id={id} className="recipes">
@@ -44,7 +45,7 @@ export const App = () => {
       ))}
       <Shopping list={shoppingOf(glasses, AT_HOME)} done={done} onDone={setDone} />
       <footer>
-        <p>Le signe ≈ marque une estimation : jus d’un citron, tranches d’une orange, framboises d’une barquette. Un verre standard contient 10 g d’alcool pur.</p>
+        <p>Le signe ≈ marque une estimation : jus d’un citron, tranches d’une orange, framboises d’une barquette, glaçons de taille normale. Un verre standard contient 10 g d’alcool pur.</p>
       </footer>
       <Tabs tabs={VIEWS} value={view} onChange={show} />
     </main>

@@ -4,6 +4,7 @@ import type { Recipe } from '../types/index.ts'
 export const RECIPES: Recipe[] = [
   {
     id: 'painkiller', name: 'Painkiller', kind: 'Long drink', glass: 'Tumbler plein de glace pilée', shape: 'tumbler', method: 'Shaker',
+    ice: { shaker: 6, glass: 6 },
     lines: [
       { id: 'rum', amount: 6 }, { id: 'pineappleJuice', amount: 12 }, { id: 'orange', amount: 3 }, { id: 'coconut', amount: 3 }, { id: 'cane', amount: 1, text: '1 cl, à ton goût' },
       { id: 'nutmeg', amount: 1, garnish: true },
@@ -13,11 +14,13 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'summertime', name: 'Summertime', kind: 'Sans alcool', glass: 'Tumbler plein de glace', shape: 'tumbler', method: 'Blender',
+    ice: { shaker: 0, glass: 7 },
     lines: [{ id: 'apricot', amount: 10 }, { id: 'peach', amount: 10 }, { id: 'mango', amount: 5 }, { id: 'vanilla', amount: 1 }],
     steps: ['Mixe les jus en bouteille, bien froids, avec les grains de vanille.', 'Verse sur la glace.'],
   },
   {
     id: 'bloody-mary', name: 'Bloody Mary', kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    ice: { shaker: 0, glass: 5 },
     lines: [
       { id: 'vodka', amount: 4 }, { id: 'tomato', amount: 7 }, { id: 'lemon', amount: 1 },
       { id: 'worcester', amount: 0.2, text: '1 trait' }, { id: 'tabasco', amount: 4, text: 'quelques gouttes' }, { id: 'celerySalt', amount: 1, text: 'sur la glace' },
@@ -28,6 +31,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'barbotage', name: 'Barbotage', kind: 'Au champagne', glass: 'Verre à fizz ou verre à pied', shape: 'flute', method: 'Shaker',
+    ice: { shaker: 6, glass: 0 },
     lines: [
       { id: 'cognac', amount: 2, text: '1 baby (2 cl)' }, { id: 'lemon', amount: 4, text: '1 maxi (4 cl)' }, { id: 'grenadine', amount: 2, text: '1 baby (2 cl)' },
       { id: 'orange', amount: 8, text: '2 maxis (8 cl)' }, { id: 'champagne', amount: 8, text: 'compléter, ≈ 8 cl' },
@@ -39,6 +43,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'clover-club', name: 'Andrea’s Clover Club', kind: 'Short drink', glass: 'Verre à martini, rafraîchi', shape: 'martini', method: 'Shaker',
+    ice: { shaker: 8, glass: 0 },
     lines: [
       { id: 'gin', amount: 4 }, { id: 'cordial', amount: 2 }, { id: 'lemon', amount: 1 }, { id: 'lime', amount: 1 },
       { id: 'sugar', amount: 3, text: '1 cuillère de bar' }, { id: 'egg', amount: 1 / 3, text: '1 trait' },
