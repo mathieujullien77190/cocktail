@@ -36,9 +36,13 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
     setProblem(undefined)
     work.catch((e) => setProblem(reasonOf(e)))
   }
+  const show = (id: string) => {
+    setView(id)
+    window.scrollTo(0, 0)
+  }
   const order = (cocktail: string) => {
     act(send(nextId(uid, mine), uid, guest.name, guest.code, cocktail))
-    window.scrollTo(0, 0)
+    show('commandes')
   }
 
   return (
@@ -51,7 +55,9 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
         {problem && <p role="alert" className="problem">{problem}</p>}
       </header>
       <div className="commandes">
-      {shown.length > 0 && <Mine orders={shown} onCancel={(id) => act(cancel(id))} />}
+        <Mine orders={shown} onCancel={(id) => act(cancel(id))} />
+      </div>
+      <div className="cocktails">
       {waiting && <p>Une commande à la fois : tu pourras recommander quand celle-ci sera servie.</p>}
       {full && <p role="status" className="problem">Tu as atteint {MAX_ORDERS} commandes, annulées comprises. Pour la suite, demande au bar.</p>}
       {SECTIONS.map(({ title, recipes }) => (
@@ -60,13 +66,12 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
           {recipes.map((r) => <Drink key={r.id} recipe={r} blocked={Boolean(waiting) || !open || full} onOrder={() => order(r.id)} />)}
         </section>
       ))}
-      <p className="muted">Une allergie ? Lis les ingrédients, et demande au bar en cas de doute.</p>
       </div>
       <section className="bilan">
-        <h2>Mon bilan</h2>
+        <h2>Mes stats</h2>
         <Personal orders={mine} />
       </section>
-      <Tabs tabs={GUEST_VIEWS} value={view} onChange={(id) => { setView(id); window.scrollTo(0, 0) }} />
+      <Tabs tabs={GUEST_VIEWS} value={view} onChange={show} />
     </main>
   )
 }

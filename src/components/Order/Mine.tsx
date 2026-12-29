@@ -6,6 +6,7 @@ import type { MineProps } from './types'
 export const Mine = ({ orders, onCancel }: MineProps) => (
   <section className="mine" aria-live="polite">
     <h2>Mes commandes</h2>
+    {orders.length === 0 && <p className="muted">Rien pour l’instant. Choisis un cocktail.</p>}
     <ul>
       {orders.toReversed().map((o) => (
         <li key={o.id} className={o.status}>
