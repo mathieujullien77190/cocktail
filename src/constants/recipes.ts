@@ -19,6 +19,20 @@ export const RECIPES: Recipe[] = [
     steps: ['Mixe les jus en bouteille, bien froids, avec les grains de vanille.', 'Verse sur la glace.'],
   },
   {
+    id: 'virgin-sunrise', name: 'Virgin Sunrise', kind: 'Sans alcool', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    extra: true,
+    ice: { shaker: 0, glass: 5 },
+    lines: [{ id: 'grenadine', amount: 1.5 }, { id: 'orange', amount: 14 }, { id: 'lemon', amount: 1 }],
+    steps: ['Verse le jus d’orange et le citron sur les glaçons, puis remue.', 'Verse la grenadine doucement, le long du verre : elle descend au fond et fait le dégradé.', 'Ne remue plus.'],
+  },
+  {
+    id: 'virgin-colada', name: 'Virgin Colada', kind: 'Sans alcool', glass: 'Tumbler', shape: 'tumbler', method: 'Shaker',
+    extra: true,
+    ice: { shaker: 6, glass: 5 },
+    lines: [{ id: 'pineappleJuice', amount: 12 }, { id: 'coconut', amount: 4 }, { id: 'cane', amount: 1.5 }],
+    steps: ['Mets tout dans le shaker avec les glaçons, puis shake fort, pour la mousse.', 'Verse sur des glaçons neufs.'],
+  },
+  {
     id: 'bloody-mary', name: 'Bloody Mary', kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
     ice: { shaker: 0, glass: 5 },
     lines: [

@@ -2,16 +2,16 @@ import Warning from '@/components/ui/Warning'
 import { ORDER_STATUS } from '@/constants'
 import { ingredientOf } from '@/helpers/calc'
 import { iceText, quantity } from '@/helpers/format'
-import { setStatus } from '@/helpers/orders'
+import { block, reasonOf, setStatus } from '@/helpers/orders'
 import { recipeOf } from '@/helpers/stats'
 import type { OrderStatus } from '@/types'
-import { REFUSED } from './constants'
 import { minutes } from './helpers'
 import type { RowProps } from './types'
 
 export const Row = ({ order, rank, now, onError }: RowProps) => {
   const recipe = recipeOf(order.cocktail)
-  const move = (status: OrderStatus) => setStatus(order.id, status).catch(() => onError(REFUSED))
+  const act = (work: Promise<void>) => work.catch((e) => onError(reasonOf(e)))
+  const move = (status: OrderStatus) => act(setStatus(order.id, status))
   return (
     <li className={order.status}>
       <div className="who">
@@ -24,14 +24,20 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
         {order.status !== 'served' && <button type="button" className={order.status === 'ready' ? 'action main' : 'action'} onClick={() => move('served')}>Servi</button>}
         {order.status !== 'todo' && <button type="button" className="action" aria-label={`Revenir en arrière, ${ORDER_STATUS[order.status]}`} onClick={() => move(order.status === 'served' ? 'ready' : 'todo')}>Annuler</button>}
       </div>
-      {recipe && order.status === 'todo' && (
+      {order.status === 'todo' && (
         <details>
-          <summary>Recette</summary>
+          <summary>Recette, refuser ou bloquer</summary>
+          {recipe && <>
           <p>{recipe.glass}. Glaçons : {iceText(recipe.ice)}.</p>
           <ul>{recipe.lines.map((l) => <li key={l.id}>{l.text ?? quantity(l.amount, ingredientOf(l.id).unit)} · {ingredientOf(l.id).name}</li>)}</ul>
           <ol>{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           {recipe.garnish && <p>Déco : {recipe.garnish}</p>}
           {recipe.warning && <Warning {...recipe.warning} />}
+          </>}
+          <p className="buttons">
+            <button type="button" className="action" onClick={() => move('cancelled')}>Refuser cette commande</button>
+            <button type="button" className="action" onClick={() => act(block(order))}>Bloquer {order.name}</button>
+          </p>
         </details>
       )}
     </li>

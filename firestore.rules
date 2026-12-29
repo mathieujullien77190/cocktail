@@ -19,12 +19,27 @@ service cloud.firestore {
     match /parties/{code} {
       allow get: if signed();
       allow list, delete: if isHost();
-      allow create, update: if isHost() && code.matches('[A-Z0-9]{6}')
-        && request.resource.data.keys().hasOnly(['open', 'at']) && request.resource.data.open is bool;
+      allow create: if isHost() && code.matches('[A-Z0-9]{6}')
+        && request.resource.data.keys().hasOnly(['open', 'at']) && request.resource.data.open is bool
+        && request.resource.data.at == request.time;
+      allow update: if isHost()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open']) && request.resource.data.open is bool;
+    }
+
+    // Invités que le bar ne sert plus.
+    match /blocked/{uid} {
+      allow read, delete: if isHost();
+      allow create, update: if isHost() && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20;
     }
 
     match /orders/{id} {
       function data() { return request.resource.data; }
+      // Une soirée oubliée ne prend plus de commandes au bout d'un jour.
+      function partyOpen() {
+        let party = get(/databases/$(db)/documents/parties/$(data().code)).data;
+        return party.open == true && request.time < party.at + duration.value(24, 'h');
+      }
 
       allow read: if signed() && (resource.data.uid == request.auth.uid || isHost());
 
@@ -35,8 +50,10 @@ service cloud.firestore {
           || get(/databases/$(db)/documents/orders/$(request.auth.uid + '_' + string(number() - 1))).data.status != 'todo';
       }
 
+      // Vingt au plus par appareil, annulées comprises : personne ne peut vider le quota gratuit en boucle.
       allow create: if signed()
-        && id.matches(request.auth.uid + '_[1-9][0-9]?')
+        && id.matches(request.auth.uid + '_([1-9]|1[0-9]|20)')
+        && !exists(/databases/$(db)/documents/blocked/$(request.auth.uid))
         && previousDone()
         && data().keys().hasOnly(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
         && data().keys().hasAll(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
@@ -46,16 +63,18 @@ service cloud.firestore {
         && data().status == 'todo'
         && data().at == request.time
         && data().code is string && data().code.matches('[A-Z0-9]{6}')
-        && get(/databases/$(db)/documents/parties/$(data().code)).data.open == true;
+        && partyOpen();
 
       // L'hôte ne change que l'état ; l'heure du service est celle du serveur.
-      allow update: if isHost()
-        && data().diff(resource.data).affectedKeys().hasOnly(['status', 'servedAt'])
-        && data().status in ['todo', 'ready', 'served']
-        && (data().status == 'served' ? data().servedAt == request.time : !('servedAt' in data()));
+      // Un invité annule tant que rien n'est préparé, et la commande annulée garde son numéro.
+      allow update: if (isHost()
+          && data().diff(resource.data).affectedKeys().hasOnly(['status', 'servedAt'])
+          && data().status in ['todo', 'ready', 'served', 'cancelled']
+          && (data().status == 'served' ? data().servedAt == request.time : !('servedAt' in data())))
+        || (signed() && resource.data.uid == request.auth.uid && resource.data.status == 'todo'
+          && data().status == 'cancelled' && data().diff(resource.data).affectedKeys().hasOnly(['status']));
 
-      // Un invité annule tant que rien n'est préparé.
-      allow delete: if isHost() || (signed() && resource.data.uid == request.auth.uid && resource.data.status == 'todo');
+      allow delete: if isHost();
     }
   }
 }

@@ -1,11 +1,11 @@
 import { signInAnonymously } from 'firebase/auth'
-import { collection, deleteDoc, deleteField, doc, getDocs, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, writeBatch, type DocumentData, type DocumentSnapshot, type Query } from 'firebase/firestore'
-import { CODE_LETTERS, CODE_SIZE } from '@/constants'
-import type { Order, OrderStatus, Party } from '@/types'
+import { collection, deleteDoc, deleteField, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch, type DocumentData, type DocumentSnapshot, type Query } from 'firebase/firestore'
+import { CODE_LETTERS, CODE_SIZE, MAX_SHOWN } from '@/constants'
+import type { Blocked, Order, OrderStatus, Party } from '@/types'
 import { firebase } from './firebase'
 
 type Stop = () => void
-type Fail = (error: Error) => void
+type Fail = (error: Error & { code?: string }) => void
 /** `live` : reçu du serveur, et pas seulement gardé dans l'appareil. */
 type OnOrders = (orders: Order[], live: boolean) => void
 
@@ -26,6 +26,11 @@ const watch = (source: Query, onOrders: OnOrders, onError: Fail): Stop =>
 
 const orders = () => collection(firebase().db, 'orders')
 const parties = () => collection(firebase().db, 'parties')
+const blocked = () => collection(firebase().db, 'blocked')
+
+/** Pourquoi ça n'est pas passé, pour qui lit. */
+export const reasonOf = (error: { code?: string }): string =>
+  error.code === 'resource-exhausted' ? 'La limite gratuite du jour est atteinte : commandez à voix haute au bar.' : 'Ça n’est pas passé. Vérifie le réseau et réessaie, ou demande au bar.'
 
 /** Connexion sans compte, gardée par le navigateur. */
 export const enter = async (): Promise<void> => {
@@ -52,7 +57,7 @@ export const nextId = (uid: string, mine: Order[]): string => `${uid}_${Math.max
 export const send = (id: string, uid: string, name: string, code: string, cocktail: string): Promise<void> =>
   setDoc(doc(orders(), id), { uid, name, cocktail, code, status: 'todo', at: serverTimestamp() })
 
-export const cancel = (id: string): Promise<void> => deleteDoc(doc(orders(), id))
+export const cancel = (id: string): Promise<void> => updateDoc(doc(orders(), id), { status: 'cancelled' })
 
 // Hôte
 
@@ -63,7 +68,7 @@ export const watchHost = (uid: string, onHost: (host: boolean) => void, onError:
   // Tant que le serveur n'a pas vérifié le mot de passe, l'appareil n'est pas du bar.
   onSnapshot(doc(firebase().db, 'hosts', uid), { includeMetadataChanges: true }, (snap) => onHost(snap.exists() && !snap.metadata.hasPendingWrites), onError)
 
-export const watchOrders = (onOrders: OnOrders, onError: Fail): Stop => watch(orders(), onOrders, onError)
+export const watchOrders = (onOrders: OnOrders, onError: Fail): Stop => watch(query(orders(), orderBy('at', 'desc'), limit(MAX_SHOWN)), onOrders, onError)
 
 /** La dernière soirée ouverte ; `null` : aucune. */
 export const watchParties = (onParty: (party: Party | null) => void, onError: Fail): Stop =>
@@ -79,10 +84,26 @@ export const setOpen = (code: string, open: boolean): Promise<void> => updateDoc
 export const setStatus = (id: string, status: OrderStatus): Promise<void> =>
   updateDoc(doc(orders(), id), { status, servedAt: status === 'served' ? serverTimestamp() : deleteField() })
 
+/** Change le code sans toucher aux commandes : qui a l'ancien ne peut plus commander. */
+export const renewCode = async (old: string): Promise<void> => {
+  await startParty()
+  await deleteDoc(doc(parties(), old))
+}
+
+export const watchBlocked = (onBlocked: (list: Blocked[]) => void, onError: Fail): Stop =>
+  onSnapshot(blocked(), (snap) => onBlocked(snap.docs.map((d) => ({ uid: d.id, name: d.get('name') }))), onError)
+
+export const block = async (order: Order): Promise<void> => {
+  await setDoc(doc(blocked(), order.uid), { name: order.name })
+  await setStatus(order.id, 'cancelled')
+}
+
+export const unblock = (uid: string): Promise<void> => deleteDoc(doc(blocked(), uid))
+
 /** Efface la soirée : son code d'abord, pour que plus rien n'arrive, puis les commandes et les prénoms. */
 export const eraseParty = async (): Promise<void> => {
   const { db } = firebase()
-  for (const source of [parties(), orders()]) {
+  for (const source of [parties(), orders(), blocked()]) {
     const { docs } = await getDocs(source)
     for (let i = 0; i < docs.length; i += BATCH) {
       const batch = writeBatch(db)

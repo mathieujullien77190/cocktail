@@ -39,7 +39,7 @@ const waitOf = (o: Order): number => Math.max(0, (o.servedAt ?? o.at) - o.at)
 /** Verres avec alcool déjà pris ou demandés avant cette commande, elle comprise : pour l'hôte qui sert. */
 export const strongRank = (order: Order, orders: Order[]): number => {
   const strong = (o: Order) => alcoholOf(recipeOf(o.cocktail) ?? RECIPES[0]) > 0
-  return strong(order) ? orders.filter((o) => o.uid === order.uid && o.at <= order.at && strong(o)).length : 0
+  return strong(order) ? orders.filter((o) => o.uid === order.uid && o.at <= order.at && o.status !== 'cancelled' && strong(o)).length : 0
 }
 
 /** Jamais de prix pour qui boit le plus d'alcool : ça pousserait à boire. */

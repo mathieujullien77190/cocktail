@@ -22,7 +22,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 | `hote.html`, `src/components/Host/`, `Stats/` | Page du bar : commandes en direct, puis bilan |
 | `src/helpers/orders.ts`, `firestore.rules` | Lectures et écritures de la base ; ce que chacun a le droit de faire |
 | `src/helpers/stats.ts` | Chiffres du bilan, sur les verres servis seulement |
-| `src/constants/firebase.ts` | Configuration web, publique. Vide : les pages de commande disent « Bientôt » |
+| `src/constants/firebase.ts` | Configuration web, publique. `null` : les pages de commande disent « Bientôt » |
 | `public/sw.js` | Garde la page pour un magasin sans réseau. Changer `CACHE` si son format change |
 | `scripts/check.mjs` | Contrôles : à compléter avec toute nouvelle règle de calcul |
 
@@ -42,6 +42,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Un ingrédient que plus aucune recette n'utilise se retire (`npm run check` le signale).
 - À sa demande : jus en bouteille plutôt que fruits à presser, plus simple en soirée ; pas de cocktail trop cher ni d'ingrédient introuvable en supermarché.
 - Caipirinha, Daiquiri, Planteur, Vodka Sunrise, French 75 : proportions classiques, choisies avec lui parce qu'elles servent des produits déjà dans la liste.
+- Trois cocktails sans alcool au plus, à sa demande, de couleurs variées, avec les produits de la liste.
 - `barbotage` : baby = 2 cl, maxi = 4 cl, champagne ≈ 8 cl, supposés.
 - Ne jamais retirer les avertissements : œuf cru, champagne jamais dans le shaker, alcool (femme enceinte, mineurs, volant). En bas de chaque recette, discrets : fond jaune très pâle, bordure de 1 px, sans icône, à sa demande (`ui/Warning`) ; celui de l'alcool se met tout seul.
 - Glaçons (`ice`) : combien par verre, au shaker et dans le verre, estimés. Jamais dans les courses, à sa demande : il les fait.
@@ -53,6 +54,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Une seule commande à la fois, à sa demande : la suivante attend que la précédente soit prête. Les règles l'imposent, pas seulement le bouton.
 - Bilan : jamais de classement de qui boit le plus d'alcool, et garder le repère santé. Les prix de bar (`BAR`) sont supposés : le dire.
 - Avertissements d'alcool et d'œuf cru avant le bouton Commander ; sans alcool en premier.
+- Garde-fous, légers, à sa demande : 20 commandes par appareil, annulées comprises (une annulation n'efface pas) ; soirée fermée au bout de 24 h ; refuser, bloquer, nouveau code ; le bar lit 400 commandes au plus. Offre gratuite : 50 000 lectures et 20 000 écritures par jour, puis tout s'arrête, sans facture.
 - « Effacer la soirée » supprime commandes et pseudos : garder sa confirmation.
 
 ### Affichage
