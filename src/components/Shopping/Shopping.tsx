@@ -23,7 +23,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
         <strong>{euros(totalOf(toBuy))}</strong> en tout, dont {euros(totalOf(left))} encore à prendre
       </p>
       <p className="muted">
-        Prix lus sur carrefour.fr le {READ_ON}, <strong>sans magasin choisi</strong> : « trouvé » veut dire présent au catalogue, pas forcément en rayon chez toi.
+        Prix lus sur carrefour.fr le {READ_ON}, sauf mention contraire, <strong>sans magasin choisi</strong> : « trouvé » veut dire présent au catalogue, pas forcément en rayon chez toi.
       </p>
       {toBuy.length === 0 ? (
         <p>Rien à acheter : choisis des verres, ou tout est déjà chez toi.</p>
@@ -39,7 +39,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
                     <td>{i.name} <Badge status={i.status} />{i.note && <small className="note">{i.note}</small>}</td>
                     <td>{quantity(missing, i.unit)}</td>
                     <td>
-                      {i.pack ? <><strong>{packs} ×</strong> <a href={searchUrl(i.search)} target="_blank" rel="noreferrer">{i.pack.name}</a>, {i.pack.label}</> : 'À trouver ailleurs'}
+                      {i.pack ? <><strong>{packs} ×</strong> <a href={i.url ?? searchUrl(i.search)} target="_blank" rel="noreferrer">{i.pack.name}</a>, {i.pack.label}</> : 'À trouver ailleurs'}
                     </td>
                     <td>{i.pack ? euros(cost) : '—'}</td>
                   </tr>

@@ -11,17 +11,17 @@ for (const id of ids) assert(used.has(id), `ingrédient sans recette : ${id}`)
 for (const id of Object.keys(AT_HOME)) assert(ids.includes(id), `réserve inconnue : ${id}`)
 for (const i of INGREDIENTS) assert.equal(Boolean(i.pack), i.status !== 'missing', `${i.name} : statut et paquet ne vont pas ensemble`)
 
-// Quatre Amarillo à 5 cl et quatre Bloody Mary à 4 cl : 36 cl de vodka, une bouteille.
-assert.equal(needOf('vodka', START_GLASSES), 36)
+// Quatre Bloody Mary à 4 cl : 16 cl de vodka.
+assert.equal(needOf('vodka', START_GLASSES), 16)
 const buy = (glasses, stock = {}) => Object.fromEntries(shoppingOf(glasses, stock).map((b) => [b.ingredient.id, b.packs]))
-assert.equal(buy({ amarillo: 14 }).vodka, 1, '70 cl font 14 Amarillo')
-assert.equal(buy({ amarillo: 15 }).vodka, 2)
+assert.equal(buy({ 'bloody-mary': 17 }).vodka, 1, '70 cl font 17 Bloody Mary')
+assert.equal(buy({ 'bloody-mary': 18 }).vodka, 2)
 assert.equal(buy({ 'clover-club': 6 }, { gin: 24 }).gin, 0, 'la réserve couvre le gin')
 assert.equal(buy({ 'clover-club': 3 }).egg, 1)
 assert.equal(shoppingOf({}, {}).length, 0)
-const amarillo = RECIPES[0]
-assert.equal(glassesFrom(amarillo.lines[0], 70), 14)
-assert(Math.abs(standardDrinks(amarillo) - 2.004) < 0.01)
+const mary = RECIPES.find((r) => r.id === 'bloody-mary')
+assert.equal(glassesFrom(mary.lines[0], 70), 17)
+assert(Math.abs(standardDrinks(mary) - 1.262) < 0.01)
 
 for (const r of RECIPES) console.log(r.name, costOf(r).price.toFixed(2), '€', standardDrinks(r).toFixed(1), 'verre(s) standard')
 console.log('Départ :', totalOf(shoppingOf(START_GLASSES, AT_HOME)).toFixed(2), '€')

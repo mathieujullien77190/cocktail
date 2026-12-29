@@ -10,17 +10,17 @@ export const MAX_GLASSES = 50
 /** Choix rapides, pareils pour toutes les recettes : de 0 à 12 verres. */
 export const EACH = Array.from({ length: 13 }, (_, n) => n)
 
-export const START_GLASSES: Counts = { amarillo: 4, '1862': 4, summertime: 4, 'bloody-mary': 4, 'clover-club': 4 }
+export const START_GLASSES: Counts = { '1862': 4, summertime: 4, 'bloody-mary': 4, 'clover-club': 4 }
 
 /** Bouteilles déjà à la maison : ce qu'il reste est estimé sur photo. */
-export const AT_HOME: Counts = { vermouth: 65, gin: 30 }
+export const AT_HOME: Counts = { gin: 30 }
 
-export const STATUS: Record<Status, string> = { found: 'Trouvé', season: 'Hors saison', swap: 'Remplacé', missing: 'Pas trouvé' }
+export const STATUS: Record<Status, string> = { found: 'Trouvé', season: 'Hors saison', swap: 'Remplacé', elsewhere: 'Ailleurs', missing: 'Pas trouvé' }
 
 export const searchUrl = (words: string): string => `https://www.carrefour.fr/s?q=${encodeURIComponent(words)}`
 
 /** Couleur des liquides dans les verres dessinés. */
 export const COLOURS: Record<string, string> = {
-  vodka: '#e3ecef', vermouth: '#e6dc9c', gin: '#bfe3ea', rum: '#b8702c', cacao: '#f1e6d6', cordial: '#d9365f', cane: '#ecd9a8', caramel: '#8a4513',
+  vodka: '#e3ecef', gin: '#bfe3ea', rum: '#b8702c', cacao: '#f1e6d6', cordial: '#d9365f', caramel: '#8a4513',
   pineappleJuice: '#f7cf46', banana: '#f4e08a', apricot: '#f29a38', mango: '#f7b21b', nectarine: '#f0793f', tomato: '#c8321f', lemon: '#f3e55b', lime: '#b9d65a', worcester: '#4a2511',
 }

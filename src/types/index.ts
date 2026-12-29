@@ -1,7 +1,7 @@
 export type Unit = 'cl' | 'g' | 'pièce' | 'tranche' | 'goutte' | 'tête' | 'branche' | 'pincée' | 'gousse' | 'blanc'
 
-/** Trouvé tel quel, trouvé mais hors saison, remplacé par un autre produit, ou introuvable. */
-export type Status = 'found' | 'season' | 'swap' | 'missing'
+/** Trouvé tel quel, trouvé mais hors saison, remplacé par un autre produit, vendu ailleurs, ou introuvable. */
+export type Status = 'found' | 'season' | 'swap' | 'elsewhere' | 'missing'
 
 /** Ce qu'on achète : `size` est compté dans l'unité de l'ingrédient. `about` : contenu estimé, pas lu sur le site. */
 export type Pack = { name: string; size: number; price: number; label: string; about?: boolean }
@@ -13,6 +13,8 @@ export type Ingredient = {
   status: Status
   /** Mots cherchés sur le site. */
   search: string
+  /** Page du produit, quand il vient d'un autre magasin. */
+  url?: string
   pack?: Pack
   note?: string
   /** Degré d'alcool, en %. */

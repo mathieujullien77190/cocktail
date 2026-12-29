@@ -39,7 +39,7 @@ export const App = () => {
       ))}
       <Shopping list={shoppingOf(glasses, AT_HOME)} done={done} onDone={toggle} />
       <footer>
-        <p>Le signe ≈ marque une estimation : jus d’un citron, tranches d’un ananas, cerises d’un bocal. Un verre standard contient 10 g d’alcool pur.</p>
+        <p>Le signe ≈ marque une estimation : jus d’un citron, tranches d’un ananas, framboises d’une barquette. Un verre standard contient 10 g d’alcool pur.</p>
         <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Pas pour les mineurs, ni avant de conduire.</p>
       </footer>
     </main>

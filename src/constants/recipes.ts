@@ -3,16 +3,6 @@ import type { Recipe } from '../types/index.ts'
 /** Quantités pour un verre. `text` : ce que dit le livre quand la mesure est de nous. */
 export const RECIPES: Recipe[] = [
   {
-    id: 'amarillo', name: 'Amarillo', kind: 'Long drink', glass: 'Verre fancy', shape: 'tumbler', method: 'Shaker',
-    lines: [
-      { id: 'vodka', amount: 5 }, { id: 'vermouth', amount: 3 }, { id: 'pineapple', amount: 2 }, { id: 'vanilla', amount: 1 },
-      { id: 'bitter', amount: 3 }, { id: 'cane', amount: 0.5, text: '1 trait' },
-      { id: 'cherry', amount: 3, garnish: true }, { id: 'mint', amount: 1, garnish: true },
-    ],
-    steps: ['Pile l’ananas dans le shaker.', 'Ajoute le reste et des glaçons, puis shake.', 'Verse en filtrant deux fois.'],
-    garnish: 'Trois cerises au fond, une tête de menthe dessus.',
-  },
-  {
     id: '1862', name: '1862', kind: 'Long drink', glass: 'Verre échanson ou tumbler', shape: 'tumbler', method: 'Shaker',
     lines: [
       { id: 'rum', amount: 4 }, { id: 'cacao', amount: 3 }, { id: 'pineappleJuice', amount: 8 }, { id: 'banana', amount: 8 }, { id: 'caramel', amount: 2 },
