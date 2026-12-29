@@ -1,15 +1,15 @@
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#f3f6f3, #10201c);
-  --card: light-dark(#ffffff, #182c27);
-  --ink: light-dark(#14312a, #e6f0ea);
-  --muted: light-dark(#53695f, #a2b8ae);
-  --line: light-dark(#cfdcd4, #2f4a42);
-  --accent: light-dark(#b3213f, #ff8fa3);
-  --good: light-dark(#17653f, #7fdba9);
-  --soft: light-dark(#0b5c8a, #7cc8f5);
-  --soft-paper: light-dark(#e6f3fb, #12303f);
-  --warn: light-dark(#8a4b00, #f5bd6b);
+  color-scheme: light;
+  --paper: #f3f6f3;
+  --card: #ffffff;
+  --ink: #14312a;
+  --muted: #53695f;
+  --line: #cfdcd4;
+  --accent: #b3213f;
+  --good: #17653f;
+  --soft: #0b5c8a;
+  --soft-paper: #e6f3fb;
+  --warn: #8a4b00;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
