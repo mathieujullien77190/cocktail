@@ -2,7 +2,7 @@ import Badge from '@/components/ui/Badge'
 import Glass from '@/components/ui/Glass'
 import Stepper from '@/components/ui/Stepper'
 import Warning from '@/components/ui/Warning'
-import { COLOURS, MAX_GLASSES } from '@/constants'
+import { ALCOHOL, COLOURS, MAX_GLASSES } from '@/constants'
 import { costOf, glassesFrom, ingredientOf, standardDrinks } from '@/helpers/calc'
 import { decimal, euros, glassWord, quantity } from '@/helpers/format'
 import { layersOf } from './helpers'
@@ -26,6 +26,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
         </div>
         <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={MAX_GLASSES} onChange={onGlasses} />
       </header>
+      {drinks > 0 && <Warning {...ALCOHOL} />}
       {recipe.warning && <Warning {...recipe.warning} />}
 
       <div className="scroll">

@@ -50,7 +50,7 @@ td small.have { color: var(--good); }
 .badge { font-size: .78rem; font-weight: 600; white-space: nowrap; border: 1px solid; border-radius: 99px; padding: 1px 8px; color: var(--good); }
 .badge.swap { color: var(--warn); }
 .badge.missing { color: var(--accent); }
-.warning { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; margin: 0 0 14px; padding: 12px 14px; background: #fff1c9; border: 2px solid #d98200; border-radius: 10px; color: #3d2400; }
+.warning { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; margin: 0 0 14px; padding: 12px 14px; background: #fff1c9; border: 1px solid #d98200; border-radius: 10px; color: #3d2400; }
 .warning p { margin: 0; }
 .warning svg { width: 34px; fill: #f5a400; stroke: #3d2400; stroke-width: 1.6; stroke-linejoin: round; }
 .warning .mark { fill: none; stroke-width: 2.4; stroke-linecap: round; }
