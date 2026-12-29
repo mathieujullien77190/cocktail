@@ -22,7 +22,7 @@ const PASSWORD = 'essai-local'
 const saved = await fetch(`http://127.0.0.1:8085/v1/projects/${PROJECT}/databases/(default)/documents/secrets/bar`, { method: 'PATCH', headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { password: { stringValue: PASSWORD } } }) })
 assert(saved.ok)
 
-const CODE = 'ABC234'
+const CODE = '1234'
 const orderOf = (who, more = {}) => ({ uid: who.uid, name: 'Ana', cocktail: 'daiquiri', code: CODE, status: 'todo', at: serverTimestamp(), ...more })
 const put = (who, n, more, uid = who.uid) => setDoc(doc(who.db, 'orders', `${uid}_${n}`), orderOf(who, more))
 const at = (who, id) => doc(who.db, 'orders', id)
@@ -42,7 +42,7 @@ await updateDoc(doc(host.db, 'parties', CODE), { open: true })
 assert((await getDoc(doc(ana.db, 'parties', CODE))).exists())
 await no(getDocs(collection(ana.db, 'parties')), 'les codes ne se cherchent pas')
 
-for (const [why, more] of Object.entries({ 'pseudo vide': { name: '  ' }, 'pseudo trop long': { name: 'x'.repeat(21) }, 'déjà servi': { status: 'served' }, 'heure inventée': { at: new Date(0) }, 'champ en plus': { note: 'x' }, 'pour un autre': { uid: bob.uid }, 'mauvais code': { code: 'ZZZ999' } })) await no(put(ana, 1, more), why)
+for (const [why, more] of Object.entries({ 'pseudo vide': { name: '  ' }, 'pseudo trop long': { name: 'x'.repeat(21) }, 'déjà servi': { status: 'served' }, 'heure inventée': { at: new Date(0) }, 'champ en plus': { note: 'x' }, 'pour un autre': { uid: bob.uid }, 'mauvais code': { code: '9999' } })) await no(put(ana, 1, more), why)
 await no(put(ana, 1, {}, bob.uid), 'au numéro d’un autre')
 await no(put(ana, 2), 'numéro sauté')
 
@@ -82,6 +82,9 @@ await no(put(bob, 21), 'vingt au plus')
 await updateDoc(at(host, `${bob.uid}_1`), { status: 'ready' })
 await admin(`parties/${CODE}`, { open: { booleanValue: true }, at: { timestampValue: new Date(Date.now() - 25 * 3_600_000).toISOString() } })
 await no(put(bob, 2), 'soirée d’hier')
+await updateDoc(doc(host.db, 'parties', CODE), { open: true, at: serverTimestamp() })
+await put(bob, 2)
+await no(setDoc(doc(host.db, 'parties', 'ABC234'), { open: true, at: serverTimestamp() }), 'quatre chiffres')
 for (const d of (await getDocs(collection(host.db, 'orders'))).docs) await deleteDoc(d.ref)
 await deleteDoc(doc(host.db, 'parties', CODE))
 

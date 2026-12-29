@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { MAX_ORDERS, PARTY_HOURS, RECIPES } from '@/constants'
+import { MAX_ORDERS, RECIPES } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
-import { cancel, nextId, reasonOf, send, watchMine, watchParty } from '@/helpers/orders'
+import { cancel, isOpen, nextId, reasonOf, send, watchMine, watchParty } from '@/helpers/orders'
 import type { Order, Party } from '@/types'
 import { Drink } from './Drink'
 import { Mine } from './Mine'
@@ -26,7 +26,7 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
 
   const waiting = mine.find((o) => o.status === 'todo')
   const shown = mine.filter((o) => o.status !== 'cancelled')
-  const open = party.open && Date.now() < party.at + PARTY_HOURS * 3_600_000
+  const open = isOpen(party)
   const full = mine.length >= MAX_ORDERS
   const act = (work: Promise<void>) => {
     setProblem(undefined)

@@ -13,7 +13,7 @@ export const Order = () => {
   const user = useUser()
   const [guest, setGuest] = useStored<Guest>(STORAGE.guest, { name: '', code: '' })
   const [linked] = useState(() => codeFrom(location.hash))
-  const [inside, setInside] = useState(guest.name !== '' && (linked || guest.code) !== '')
+  const [inside, setInside] = useState(guest.name !== '' && (linked || codeFrom(guest.code)) !== '')
   const [problem, setProblem] = useState<string>()
 
   // Un nouveau lien remplace le code de la soirée d'avant.

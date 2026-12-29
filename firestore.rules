@@ -19,11 +19,12 @@ service cloud.firestore {
     match /parties/{code} {
       allow get: if signed();
       allow list, delete: if isHost();
-      allow create: if isHost() && code.matches('[A-Z0-9]{6}')
+      allow create: if isHost() && code.matches('[0-9]{4}')
         && request.resource.data.keys().hasOnly(['open', 'at']) && request.resource.data.open is bool
         && request.resource.data.at == request.time;
       allow update: if isHost()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open']) && request.resource.data.open is bool;
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'at']) && request.resource.data.open is bool
+        && (request.resource.data.at == resource.data.at || request.resource.data.at == request.time);
     }
 
     // Invités que le bar ne sert plus.
@@ -62,7 +63,7 @@ service cloud.firestore {
         && data().cocktail is string && data().cocktail.matches('[a-z0-9-]{1,40}')
         && data().status == 'todo'
         && data().at == request.time
-        && data().code is string && data().code.matches('[A-Z0-9]{6}')
+        && data().code is string && data().code.matches('[0-9]{4}')
         && partyOpen();
 
       // L'hôte ne change que l'état ; l'heure du service est celle du serveur.

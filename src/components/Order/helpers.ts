@@ -1,5 +1,5 @@
-import { CODE_LETTERS, CODE_SIZE } from '@/constants'
+import { CODE_SIZE } from '@/constants'
 
-/** Code tapé ou venu du lien : en majuscules, sans espace ni tiret. */
+/** Code venu du lien ou gardé : quatre chiffres, sinon rien. */
 export const codeFrom = (text: string): string =>
-  [...text.toUpperCase()].filter((c) => CODE_LETTERS.includes(c)).join('').slice(0, CODE_SIZE)
+  text.replace(/^#/, '').match(new RegExp(`^\\d{${CODE_SIZE}}$`))?.[0] ?? ''

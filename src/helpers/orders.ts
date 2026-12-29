@@ -1,6 +1,6 @@
 import { signInAnonymously } from 'firebase/auth'
 import { collection, deleteDoc, deleteField, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch, type DocumentData, type DocumentSnapshot, type Query } from 'firebase/firestore'
-import { CODE_LETTERS, CODE_SIZE, MAX_SHOWN } from '@/constants'
+import { MAX_SHOWN, PARTY_HOURS } from '@/constants'
 import type { Blocked, Order, OrderStatus, Party } from '@/types'
 import { firebase } from './firebase'
 
@@ -27,6 +27,9 @@ const watch = (source: Query, onOrders: OnOrders, onError: Fail): Stop =>
 const orders = () => collection(firebase().db, 'orders')
 const parties = () => collection(firebase().db, 'parties')
 const blocked = () => collection(firebase().db, 'blocked')
+
+/** Comme dans les règles : une soirée se ferme seule au bout d'un jour. */
+export const isOpen = (party: Party): boolean => party.open && Date.now() < party.at + PARTY_HOURS * 3_600_000
 
 /** Pourquoi ça n'est pas passé, pour qui lit. */
 export const reasonOf = (error: { code?: string }): string =>
@@ -74,19 +77,18 @@ export const watchOrders = (onOrders: OnOrders, onError: Fail): Stop => watch(qu
 export const watchParties = (onParty: (party: Party | null) => void, onError: Fail): Stop =>
   onSnapshot(parties(), (snap) => onParty(snap.docs.map(partyOf).sort((a, b) => b.at - a.at)[0] ?? null), onError)
 
-export const startParty = (): Promise<void> => {
-  const code = Array.from(crypto.getRandomValues(new Uint8Array(CODE_SIZE)), (n) => CODE_LETTERS[n % CODE_LETTERS.length]).join('')
-  return setDoc(doc(parties(), code), { open: true, at: serverTimestamp() })
-}
+export const startParty = (code: string): Promise<void> => setDoc(doc(parties(), code), { open: true, at: serverTimestamp() })
 
-export const setOpen = (code: string, open: boolean): Promise<void> => updateDoc(doc(parties(), code), { open })
+/** Rouvrir repart pour un jour. */
+export const setOpen = (code: string, open: boolean): Promise<void> => updateDoc(doc(parties(), code), open ? { open, at: serverTimestamp() } : { open })
 
 export const setStatus = (id: string, status: OrderStatus): Promise<void> =>
   updateDoc(doc(orders(), id), { status, servedAt: status === 'served' ? serverTimestamp() : deleteField() })
 
 /** Change le code sans toucher aux commandes : qui a l'ancien ne peut plus commander. */
-export const renewCode = async (old: string): Promise<void> => {
-  await startParty()
+export const renewCode = async (old: string, code: string): Promise<void> => {
+  if (code === old) return
+  await startParty(code)
   await deleteDoc(doc(parties(), old))
 }
 
