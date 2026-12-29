@@ -11,8 +11,8 @@ for (const id of ids) assert(used.has(id), `ingrédient sans recette : ${id}`)
 for (const id of Object.keys(AT_HOME)) assert(ids.includes(id), `réserve inconnue : ${id}`)
 for (const i of INGREDIENTS) assert.equal(Boolean(i.pack), i.status !== 'missing', `${i.name} : statut et paquet ne vont pas ensemble`)
 
-// Quatre Bloody Mary à 4 cl : 16 cl de vodka.
-assert.equal(needOf('vodka', START_GLASSES), 16)
+// Huit Bloody Mary à 4 cl : 32 cl de vodka.
+assert.equal(needOf('vodka', START_GLASSES), 32)
 const buy = (glasses, stock = {}) => Object.fromEntries(shoppingOf(glasses, stock).map((b) => [b.ingredient.id, b.packs]))
 assert.equal(buy({ 'bloody-mary': 17 }).vodka, 1, '70 cl font 17 Bloody Mary')
 assert.equal(buy({ 'bloody-mary': 18 }).vodka, 2)
