@@ -1,7 +1,7 @@
 export type Unit = 'cl' | 'g' | 'pièce' | 'tranche' | 'goutte' | 'tête' | 'branche' | 'pincée' | 'gousse' | 'blanc'
 
-/** Trouvé tel quel, remplacé par un autre produit, ou introuvable. */
-export type Status = 'found' | 'swap' | 'missing'
+/** Trouvé tel quel, remplacé par un autre produit, prix pas encore lu, ou introuvable. */
+export type Status = 'found' | 'swap' | 'unpriced' | 'missing'
 
 /** Ce qu'on achète : `size` est compté dans l'unité de l'ingrédient. `about` : contenu estimé, pas lu sur le site. */
 export type Pack = { name: string; size: number; price: number; label: string; about?: boolean }

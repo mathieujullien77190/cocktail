@@ -19,5 +19,5 @@ export const iceText = ({ shaker, glass }: Ice): string => [shaker && `${shaker}
 
 export const listText = (rows: { ingredient: Ingredient; packs: number }[]): string =>
   rows
-    .map(({ ingredient, packs }) => (ingredient.pack ? `- ${packs} × ${ingredient.pack.name}, ${ingredient.pack.label}` : `- ${ingredient.name} (à trouver ailleurs)`))
+    .map(({ ingredient, packs }) => (ingredient.pack ? `- ${packs} × ${ingredient.pack.name}, ${ingredient.pack.label}` : `- ${ingredient.name}`))
     .join('\n')

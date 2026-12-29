@@ -25,14 +25,14 @@ export const START_EACH = 8
 export const START_GLASSES: Counts = Object.fromEntries(RECIPES.map((r) => [r.id, START_EACH]))
 
 /** Bouteilles déjà à la maison : ce qu'il reste est estimé sur photo. */
-export const AT_HOME: Counts = { gin: 30 }
+export const AT_HOME: Counts = { gin: 30, cachaca: 25 }
 
-export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplacé', missing: 'Pas trouvé' }
+export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplacé', unpriced: 'Prix à voir', missing: 'Pas trouvé' }
 
 export const searchUrl = (words: string): string => `https://www.carrefour.fr/s?q=${encodeURIComponent(words)}`
 
 /** Couleur des liquides dans les verres dessinés. */
 export const COLOURS: Record<string, string> = {
-  vodka: '#e3ecef', gin: '#bfe3ea', rum: '#b8702c', coconut: '#fbf6ec', cane: '#ecd9a8', cordial: '#d9365f',
+  vodka: '#e3ecef', gin: '#bfe3ea', rum: '#b8702c', cachaca: '#e9eedd', coconut: '#fbf6ec', cane: '#ecd9a8', cordial: '#d9365f',
   pineappleJuice: '#f7cf46', apricot: '#f29a38', mango: '#f7b21b', peach: '#f0793f', tomato: '#c8321f', lemon: '#f3e55b', lime: '#b9d65a', worcester: '#4a2511', champagne: '#f3e3a3', cognac: '#a85a1e', grenadine: '#c81e3a', orange: '#f58a1f',
 }

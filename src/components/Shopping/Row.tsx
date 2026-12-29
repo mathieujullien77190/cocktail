@@ -9,7 +9,7 @@ export const Row = ({ buy: { ingredient: i, missing, packs, cost }, taken, onTog
       <input type="checkbox" checked={taken} onChange={onToggle} />
       <span className="what">
         <b>{i.name}</b> {i.status !== 'found' && <Badge status={i.status} />}
-        <span>{i.pack ? <><strong>{packs} ×</strong> {i.pack.name}, {i.pack.label}</> : 'À trouver ailleurs'}</span>
+        <span>{i.pack ? <><strong>{packs} ×</strong> {i.pack.name}, {i.pack.label}</> : i.status === 'unpriced' ? 'Prix à voir en rayon' : 'À trouver ailleurs'}</span>
         <small>il en faut {quantity(missing, i.unit)}</small>
       </span>
       <span className="price">{i.pack ? euros(cost) : '—'}</span>

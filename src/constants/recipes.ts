@@ -53,4 +53,35 @@ export const RECIPES: Recipe[] = [
     garnish: 'Un pétale de rose et des framboises.',
     warning: { title: 'Blanc d’œuf cru : pas pour une femme enceinte, un jeune enfant, une personne âgée ou fragile.', text: 'Pour les autres, prends des œufs bien frais.' },
   },
+  {
+    id: 'caipirinha', name: 'Caipirinha', kind: 'Short drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    ice: { shaker: 0, glass: 6 },
+    lines: [{ id: 'cachaca', amount: 5 }, { id: 'lime', amount: 1.25, text: '½ citron, en morceaux' }, { id: 'sugar', amount: 8, text: '2 cuillères à café' }],
+    steps: ['Pile le citron vert avec le sucre au fond du verre, sans insister : la peau rend amer.', 'Ajoute la glace, pilée si possible, puis la cachaça.', 'Remue.'],
+  },
+  {
+    id: 'daiquiri', name: 'Daiquiri', kind: 'Short drink', glass: 'Verre à martini, rafraîchi', shape: 'martini', method: 'Shaker',
+    ice: { shaker: 6, glass: 0 },
+    lines: [{ id: 'rum', amount: 5 }, { id: 'lime', amount: 2.5 }, { id: 'cane', amount: 1.5 }],
+    steps: ['Mets tout dans le shaker avec les glaçons, puis shake fort.', 'Filtre dans le verre froid.'],
+  },
+  {
+    id: 'planteur', name: 'Planteur', kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    ice: { shaker: 0, glass: 5 },
+    lines: [{ id: 'rum', amount: 5 }, { id: 'orange', amount: 6 }, { id: 'pineappleJuice', amount: 6 }, { id: 'lime', amount: 1 }, { id: 'grenadine', amount: 1 }],
+    steps: ['Mélange tout, au verre ou d’avance dans un pichet au frais.', 'Verse sur les glaçons au moment de servir.'],
+  },
+  {
+    id: 'vodka-sunrise', name: 'Vodka Sunrise', kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    ice: { shaker: 0, glass: 5 },
+    lines: [{ id: 'grenadine', amount: 1 }, { id: 'orange', amount: 12 }, { id: 'vodka', amount: 4 }],
+    steps: ['Verse la vodka et le jus d’orange sur les glaçons, puis remue.', 'Verse la grenadine doucement, le long du verre : elle descend au fond.', 'Ne remue plus.'],
+  },
+  {
+    id: 'french-75', name: 'French 75', kind: 'Au champagne', glass: 'Flûte', shape: 'flute', method: 'Shaker',
+    ice: { shaker: 5, glass: 0 },
+    lines: [{ id: 'gin', amount: 3 }, { id: 'lemon', amount: 1.5 }, { id: 'cane', amount: 1 }, { id: 'champagne', amount: 6 }],
+    steps: ['Mets le gin, le citron et le sirop dans le shaker avec les glaçons, puis shake.', 'Filtre dans la flûte.', 'Complète doucement avec le champagne.'],
+    warning: { title: 'Jamais de champagne dans le shaker.', text: 'La pression le ferait s’ouvrir d’un coup.' },
+  },
 ]
