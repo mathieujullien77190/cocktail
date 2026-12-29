@@ -42,7 +42,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Un ingrédient que plus aucune recette n'utilise se retire (`npm run check` le signale).
 - À sa demande : jus en bouteille plutôt que fruits à presser, plus simple en soirée ; pas de cocktail trop cher ni d'ingrédient introuvable en supermarché.
 - Caipirinha, Daiquiri, Planteur, Vodka Sunrise, French 75 : proportions classiques, choisies avec lui parce qu'elles servent des produits déjà dans la liste.
-- Trois cocktails sans alcool au plus, à sa demande, de couleurs variées, avec les produits de la liste.
+- Cinq cocktails sans alcool, choisis par lui, de couleurs variées, avec les produits de la liste. Rose des vergers est inventé ici, jamais goûté : la recette le dit.
 - `barbotage` : baby = 2 cl, maxi = 4 cl, champagne ≈ 8 cl, supposés.
 - Ne jamais retirer les avertissements : œuf cru, champagne jamais dans le shaker, alcool (femme enceinte, mineurs, volant). En bas de chaque recette, discrets : fond jaune très pâle, bordure de 1 px, sans icône, à sa demande (`ui/Warning`) ; celui de l'alcool se met tout seul.
 - Glaçons (`ice`) : combien par verre, au shaker et dans le verre, estimés. Jamais dans les courses, à sa demande : il les fait.

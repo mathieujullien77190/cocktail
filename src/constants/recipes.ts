@@ -33,6 +33,21 @@ export const RECIPES: Recipe[] = [
     steps: ['Mets tout dans le shaker avec les glaçons, puis shake fort, pour la mousse.', 'Verse sur des glaçons neufs.'],
   },
   {
+    id: 'rose-des-vergers', name: 'Rose des vergers', kind: 'Sans alcool', glass: 'Tumbler', shape: 'tumbler', method: 'Shaker',
+    extra: true,
+    ice: { shaker: 6, glass: 4 },
+    lines: [{ id: 'cordial', amount: 2.5 }, { id: 'peach', amount: 8 }, { id: 'pineappleJuice', amount: 4 }, { id: 'lemon', amount: 1.5 }, { id: 'raspberry', amount: 2, garnish: true }],
+    steps: ['Mets tout dans le shaker avec les glaçons, puis shake.', 'Verse sur des glaçons neufs.', 'Recette maison, jamais goûtée : essaie un verre avant la soirée. Trop sucré, ajoute du citron.'],
+    garnish: 'Deux framboises.',
+  },
+  {
+    id: 'planteur-doux', name: 'Planteur sans alcool', kind: 'Sans alcool', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    extra: true,
+    ice: { shaker: 0, glass: 5 },
+    lines: [{ id: 'grenadine', amount: 1.5 }, { id: 'mango', amount: 4 }, { id: 'orange', amount: 6 }, { id: 'pineappleJuice', amount: 6 }, { id: 'lime', amount: 1 }],
+    steps: ['Mélange les jus et le citron, au verre ou d’avance dans un pichet au frais.', 'Verse sur les glaçons, puis la grenadine en dernier, doucement.'],
+  },
+  {
     id: 'bloody-mary', name: 'Bloody Mary', kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
     ice: { shaker: 0, glass: 5 },
     lines: [
