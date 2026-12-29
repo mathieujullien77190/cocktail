@@ -12,7 +12,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
   const drinks = standardDrinks(recipe)
   const shown = Math.max(1, glasses)
   return (
-    <article className="card" id={recipe.id}>
+    <article className={drinks > 0 ? 'card' : 'card soft'} id={recipe.id}>
       <header>
         <Glass shape={recipe.shape} layers={layersOf(recipe)} id={recipe.id} />
         <div>
@@ -20,7 +20,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
           <p className="muted">{recipe.kind} · {recipe.glass} · {recipe.method}</p>
           <p className="facts">
             <span><strong>{euros(price)}</strong> le verre{partial && ', sans ce qui n’a pas de prix'}</span>
-            <span>{drinks > 0 ? <><strong>{decimal(drinks)}</strong> verres standard d’alcool</> : <strong>Sans alcool</strong>}</span>
+            <span>{drinks > 0 ? <><strong>{decimal(drinks)}</strong> verres standard d’alcool</> : <strong className="soft-tag">Sans alcool</strong>}</span>
           </p>
         </div>
         <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={MAX_GLASSES} onChange={onGlasses} />
