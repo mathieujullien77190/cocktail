@@ -69,6 +69,14 @@ await updateDoc(at(host, `${ana.uid}_2`), { status: 'served', servedAt: serverTi
 await put(ana, 3)
 await updateDoc(at(host, `${ana.uid}_2`), { status: 'taken', servedAt: deleteField() })
 
+const FOR = `bar_${'a'.repeat(20)}`
+await no(setDoc(at(ana, FOR), orderOf(ana, { uid: 'bar' })), 'un invité ne commande pas au nom du bar')
+await no(setDoc(at(host, FOR), orderOf(ana)), 'le bar ne se fait pas passer pour un invité')
+await no(setDoc(at(host, FOR), orderOf(host, { uid: 'bar', status: 'served' })), 'pas servie d’avance')
+await setDoc(at(host, FOR), orderOf(host, { uid: 'bar' }))
+await updateDoc(at(host, FOR), { status: 'taken', servedAt: deleteField() })
+await deleteDoc(at(host, FOR))
+
 await no(setDoc(doc(ana.db, 'blocked', bob.uid), { name: 'Bob' }), 'un invité ne bloque personne')
 await setDoc(doc(host.db, 'blocked', bob.uid), { name: 'Bob' })
 await no(put(bob, 1), 'bloqué')

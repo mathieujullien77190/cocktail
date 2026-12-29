@@ -10,6 +10,7 @@ import { BlockedList } from './BlockedList'
 import { Password } from './Password'
 import { PartyPanel } from './PartyPanel'
 import { Queue } from './Queue'
+import { Take } from './Take'
 
 /** Page du bar, pour qui a le mot de passe : les règles de la base refusent tout aux autres. */
 export const Host = () => {
@@ -54,6 +55,7 @@ export const Host = () => {
         <Queue orders={orders} onError={setProblem} />
         <BlockedList list={blocked} onError={setProblem} />
       </div>
+      <Take party={party} onError={setProblem} />
       <Stats orders={orders} />
       <Tabs tabs={HOST_VIEWS} value={view} onChange={(id) => { setView(id); window.scrollTo(0, 0) }} />
     </main>

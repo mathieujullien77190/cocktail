@@ -1,6 +1,6 @@
 import { signInAnonymously } from 'firebase/auth'
 import { collection, deleteDoc, deleteField, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch, type DocumentData, type DocumentSnapshot, type Query } from 'firebase/firestore'
-import { MAX_SHOWN, PARTY_HOURS } from '@/constants'
+import { BAR_UID, MAX_SHOWN, PARTY_HOURS } from '@/constants'
 import type { Blocked, Order, OrderStatus, Party } from '@/types'
 import { firebase } from './firebase'
 
@@ -82,6 +82,10 @@ export const startParty = (code: string): Promise<void> => setDoc(doc(parties(),
 
 /** Rouvrir repart pour un jour. */
 export const setOpen = (code: string, open: boolean): Promise<void> => updateDoc(doc(parties(), code), open ? { open, at: serverTimestamp() } : { open })
+
+/** Le bar commande pour quelqu'un : pas de numéro, donc pas de limite d'une à la fois. */
+export const sendFor = (name: string, code: string, cocktail: string): Promise<void> =>
+  send(`${BAR_UID}_${doc(orders()).id}`, BAR_UID, name, code, cocktail)
 
 export const setStatus = (id: string, status: OrderStatus): Promise<void> =>
   updateDoc(doc(orders(), id), { status, servedAt: status === 'served' ? serverTimestamp() : deleteField() })

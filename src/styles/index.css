@@ -94,6 +94,11 @@ progress { display: block; width: 100%; height: 10px; accent-color: var(--good);
 .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 6px 0 20px; }
 .names button { min-height: 48px; }
 .entry > .action { width: 100%; margin-top: 18px; }
+.take h2 { font-size: 1.1rem; margin: 0 0 6px; }
+.take .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.take .pick button { min-height: 44px; padding: 2px 4px; font-size: .9rem; line-height: 1.15; }
+.take .soft:not([aria-pressed='true']) { background: var(--soft-paper); border-color: var(--soft); color: var(--soft); }
+.take .action { width: 100%; }
 .keypad { display: grid; gap: 8px; max-width: 320px; }
 .keypad output { display: flex; gap: 8px; }
 .keypad output b { flex: 1; padding: 6px 0; text-align: center; font-size: 1.6rem; border: 1px solid var(--muted); border-radius: 8px; }
@@ -127,8 +132,15 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .awards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
 @media (max-width: 700px) {
-  [data-view='bilan'] :is(.commandes, .cocktails), [data-view='commandes'] :is(.bilan, .cocktails), [data-view='cocktails'] :is(.bilan, .commandes) { display: none; }
+  [data-view='bilan'] :is(.commandes, .cocktails, .take), [data-view='commandes'] :is(.bilan, .cocktails, .take), [data-view='prise'] :is(h1, .commandes, .bilan), [data-view='cocktails'] :is(.bilan, .commandes) { display: none; }
   main { padding: 14px 14px calc(90px + env(safe-area-inset-bottom)); }
+  main[data-view='prise'] { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .take .who-for { grid-template-columns: repeat(4, 1fr); }
+  /* Tout l'écran « Commander » sans défiler : les boutons suivent la hauteur du téléphone. */
+  .take .pick { margin-bottom: 8px; }
+  .take .pick button { min-height: clamp(34px, 5.9dvh, 44px); padding: 0 4px; }
+  .take p { margin: 0; }
+  .take .what { grid-template-columns: repeat(3, 1fr); }
   h2 { font-size: 1.6rem; margin-top: 24px; }
   nav { display: none; }
   .quick button { min-width: 44px; min-height: 44px; }

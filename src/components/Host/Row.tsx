@@ -1,5 +1,5 @@
 import Warning from '@/components/ui/Warning'
-import { ORDER_STATUS } from '@/constants'
+import { BAR_UID, ORDER_STATUS } from '@/constants'
 import { ingredientOf } from '@/helpers/calc'
 import { iceText, quantity } from '@/helpers/format'
 import { block, reasonOf, setStatus } from '@/helpers/orders'
@@ -36,7 +36,7 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
           {recipe.warning && <Warning {...recipe.warning} />}
           </>}
           <p className="buttons">
-            <button type="button" className="action" onClick={() => act(block(order))}>Bloquer {order.name}</button>
+            {order.uid !== BAR_UID && <button type="button" className="action" onClick={() => act(block(order))}>Bloquer {order.name}</button>}
           </p>
         </details>
       )}

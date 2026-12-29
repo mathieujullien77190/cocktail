@@ -51,20 +51,27 @@ service cloud.firestore {
           || get(/databases/$(db)/documents/orders/$(request.auth.uid + '_' + string(number() - 1))).data.status in ['served', 'cancelled'];
       }
 
+      function valid() {
+        return data().keys().hasOnly(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
+          && data().keys().hasAll(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
+          && data().name is string && data().name.size() <= 20 && data().name.trim().size() > 0
+          && data().cocktail is string && data().cocktail.matches('[a-z0-9-]{1,40}')
+          && data().status == 'todo'
+          && data().at == request.time
+          && data().code is string && data().code.matches('[0-9]{4}');
+      }
+
       // Vingt au plus par appareil, annulées comprises : personne ne peut vider le quota gratuit en boucle.
       allow create: if signed()
         && id.matches(request.auth.uid + '_([1-9]|1[0-9]|20)')
         && !exists(/databases/$(db)/documents/blocked/$(request.auth.uid))
         && previousDone()
-        && data().keys().hasOnly(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
-        && data().keys().hasAll(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
         && data().uid == request.auth.uid
-        && data().name is string && data().name.size() <= 20 && data().name.trim().size() > 0
-        && data().cocktail is string && data().cocktail.matches('[a-z0-9-]{1,40}')
-        && data().status == 'todo'
-        && data().at == request.time
-        && data().code is string && data().code.matches('[0-9]{4}')
+        && valid()
         && partyOpen();
+
+      // Le bar commande pour quelqu'un, même quand la soirée ne prend plus de commandes.
+      allow create: if isHost() && id.matches('bar_[A-Za-z0-9]{20}') && data().uid == 'bar' && valid();
 
       // L'hôte ne change que l'état ; l'heure du service est celle du serveur.
       // Un invité annule tant que le bar ne l'a pas prise, et la commande annulée garde son numéro.
