@@ -1,0 +1,173 @@
+import { describe, expect, it } from 'vitest'
+import { AT_HOME, BAR, INGREDIENTS, NAMES, RECIPES, searchUrl, START_GLASSES } from '@/constants'
+import { achievementsOf } from '@/helpers/achievements'
+import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
+import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helpers/format'
+import { layersOf } from '@/helpers/layers'
+import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
+import { averageDrinks, factsOf, personalFacts, reportText } from '@/components/Stats/helpers'
+import { minutes } from '@/components/Host/helpers'
+import { codeFrom } from '@/components/Order/helpers'
+import type { Recipe } from '@/types'
+import { orderOf, ratingOf } from './tools'
+
+const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ')
+const mary = RECIPES.find((r) => r.id === 'bloody-mary')!
+
+describe('recettes et courses', () => {
+  it('ne cite que des ingrédients connus', () => {
+    for (const r of RECIPES) for (const l of r.lines) expect(ingredientOf(l.id).id).toBe(l.id)
+    expect(() => ingredientOf('licorne')).toThrow('Ingrédient inconnu : licorne')
+  })
+  it('additionne les besoins de toutes les recettes', () => {
+    expect(needOf('vodka', { 'bloody-mary': 8 })).toBe(32)
+    expect(needOf('vodka', {})).toBe(0)
+  })
+  it('achète des paquets entiers, réserve déduite', () => {
+    const packs = (glasses: Record<string, number>, stock = {}) => Object.fromEntries(shoppingOf(glasses, stock).map((b) => [b.ingredient.id, b.packs]))
+    expect(packs({ 'bloody-mary': 17 }).vodka).toBe(1)
+    expect(packs({ 'bloody-mary': 18 }).vodka).toBe(2)
+    expect(packs({ 'clover-club': 6 }, { gin: 24 }).gin).toBe(0)
+    expect(shoppingOf({}, {})).toEqual([])
+  })
+  it('compte zéro pour ce qui n’a pas de prix', () => {
+    const list = shoppingOf(START_GLASSES, {})
+    for (const b of list.filter((x) => !x.ingredient.pack)) expect(b).toMatchObject({ packs: 0, cost: 0 })
+    expect(totalOf(list)).toBeCloseTo(list.reduce((sum, b) => sum + b.cost, 0))
+  })
+  it('donne le nombre des autres à un nouveau cocktail', () => {
+    expect(withNew({})).toEqual(START_GLASSES)
+    expect(withNew({ painkiller: 4, daiquiri: 4 }).planteur).toBe(4)
+    expect(withNew({ painkiller: 0, daiquiri: 4 })).toMatchObject({ painkiller: 0, planteur: 8 })
+  })
+  it('calcule verres, prix, glaçons et alcool', () => {
+    expect(glassesFrom(mary.lines[0], 70)).toBe(17)
+    expect(costOf(mary).price).toBeGreaterThan(0)
+    const free: Recipe = { ...mary, lines: INGREDIENTS.filter((i) => !i.pack).slice(0, 1).map((i) => ({ id: i.id, amount: 1 })) }
+    if (free.lines.length) expect(costOf(free)).toEqual({ price: 0, partial: true })
+    expect(standardDrinks(mary)).toBeCloseTo(1.26, 2)
+    expect(alcoholOf(recipeOf('summertime')!)).toBe(0)
+    expect(totalIce({ 'bloody-mary': 2 })).toBe(2 * iceOf(mary))
+  })
+  it('dessine des couches qui remplissent le verre', () => {
+    for (const r of RECIPES) expect(layersOf(r).reduce((sum, l) => sum + l.share, 0)).toBeCloseTo(1)
+  })
+  it('garde des constantes cohérentes', () => {
+    expect(new Set(NAMES).size).toBe(NAMES.length)
+    expect(NAMES.every((n) => n.length <= 20)).toBe(true)
+    expect(Object.keys(AT_HOME).every((id) => INGREDIENTS.some((i) => i.id === id))).toBe(true)
+    expect(searchUrl('jus d’orange')).toMatch(/^https:\/\/www\.carrefour\.fr\/.*orange/)
+  })
+})
+
+describe('textes', () => {
+  it('écrit prix, quantités et accords', () => {
+    expect(plain(euros(1.5))).toBe('1,50 €')
+    expect(decimal(1.25)).toBe('1,3')
+    expect(quantity(4, 'cl')).toBe('4 cl')
+    expect(quantity(1.2, 'blanc')).toBe('2 blancs')
+    expect(quantity(1, 'blanc')).toBe('1 blanc')
+    expect([glassWord(1), glassWord(2)]).toEqual(['1 verre', '2 verres'])
+    expect(iceText({ shaker: 5, glass: 3 })).toBe('5 dans le shaker + 3 dans le verre')
+    expect(iceText({ shaker: 0, glass: 3 })).toBe('3 dans le verre')
+  })
+  it('liste les courses, avec ou sans paquet', () => {
+    const [sold] = INGREDIENTS.filter((i) => i.pack)
+    const text = listText([{ ingredient: sold, packs: 2 }, { ingredient: { ...sold, name: 'Rien', pack: undefined }, packs: 0 }])
+    expect(text).toContain(`- 2 × ${sold.pack!.name}`)
+    expect(text).toContain('- Rien')
+  })
+  it('dit depuis combien de temps', () => {
+    expect(minutes(59_000)).toBe('à l’instant')
+    expect(minutes(125_000)).toBe('il y a 2 min')
+  })
+  it('ne lit que quatre chiffres comme code', () => {
+    expect(['#1234', '1234', '123', '12345', 'abcd', ''].map(codeFrom)).toEqual(['1234', '1234', '', '', '', ''])
+  })
+})
+
+describe('stats', () => {
+  const night = [
+    orderOf('bloody-mary', { name: 'Titi', at: 0, servedAt: 120_000 }),
+    orderOf('summertime', { name: 'Titi', at: 600_000, servedAt: 660_000 }),
+    orderOf('bloody-mary', { name: 'Manou', at: 700_000, servedAt: 1_000_000 }),
+    orderOf('daiquiri', { name: 'Manou', at: 900_000, status: 'todo', servedAt: undefined }),
+    orderOf('licorne', { name: 'Titi', at: 950_000, status: 'cancelled' }),
+  ]
+  const stats = statsOf(night)
+  it('ne compte que les verres servis', () => {
+    expect(stats).toMatchObject({ glasses: 3, soft: 1, guests: 2, bar: 2 * BAR.strong + BAR.soft, wait: { average: 160_000, best: 60_000 }, rush: { count: 3 } })
+    expect(stats.ranking[0]).toMatchObject({ count: 2, recipe: { id: 'bloody-mary' } })
+    expect(stats.alcohol).toBeCloseTo(2 * 40 * 0.4 * 0.789)
+  })
+  it('remet des prix sans rapport avec l’alcool bu', () => {
+    expect(stats.awards.map((a) => [a.title, a.name])).toEqual([['Premier au bar', 'Titi'], ['Roi ou reine du sans-alcool', 'Titi'], ['Patience en or', 'Manou']])
+    expect(statsOf([orderOf('summertime'), orderOf('summertime')]).awards[1].why).toContain('2 verres')
+    expect(statsOf([orderOf('daiquiri', { servedAt: undefined })]).awards).toHaveLength(1)
+    expect(statsOf(['Titi', 'Manou', 'Manou'].map((name) => orderOf('summertime', { name }))).awards[1].name).toBe('Manou')
+  })
+  it('reste vide sans verre servi', () => {
+    expect(statsOf([])).toMatchObject({ glasses: 0, awards: [], wait: undefined, rush: undefined })
+    expect(averageDrinks(statsOf([]))).toBe(0)
+  })
+  it('compte les verres avec alcool de la personne, même commandés par le bar', () => {
+    expect(strongRank(night[3], night)).toBe(2)
+    expect(strongRank({ ...night[3], uid: 'bar' }, night)).toBe(2)
+    expect(strongRank(night[1], night)).toBe(0)
+    expect(strongRank(orderOf('licorne'), [])).toBe(0)
+  })
+  it('classe au nombre de verres, ex æquo compris', () => {
+    const extra = [...night, orderOf('summertime', { name: 'Lorou' })]
+    expect(leaderboard(extra)).toEqual([{ name: 'Titi', count: 2, rank: 1 }, { name: 'Lorou', count: 1, rank: 2 }, { name: 'Manou', count: 1, rank: 2 }])
+  })
+  it('fait la moyenne des notes', () => {
+    expect(scoresOf([ratingOf('daiquiri', 5), ratingOf('daiquiri', 2, 'autre'), ratingOf('planteur', 3)])).toEqual({ daiquiri: { count: 2, average: 3.5 }, planteur: { count: 1, average: 3 } })
+  })
+  it('écrit les chiffres, avec leurs accords', () => {
+    const many = factsOf(statsOf([...night, ...['daiquiri', 'clover-club', 'daiquiri', 'daiquiri', 'daiquiri', 'bloody-mary', 'bloody-mary'].map((c) => orderOf(c))])).map((f) => `${f.value} ${f.label} ${f.joke}`).join('\n')
+    expect(many).toMatch(/citrons pressés/)
+    expect(many).toMatch(/jaunes, \d+ verts/)
+    expect(factsOf(statsOf([orderOf('daiquiri', { servedAt: undefined })])).map((f) => f.label)).not.toContain('d’attente en moyenne')
+    expect(factsOf(statsOf([])).map((f) => f.label)).not.toContain('à secouer le shaker')
+  })
+  it('écrit les chiffres d’une personne', () => {
+    expect(personalFacts(statsOf([orderOf('daiquiri'), orderOf('daiquiri')])).some((f) => f.label === 'le préféré' && f.joke === '2 fois')).toBe(true)
+    expect(personalFacts(statsOf([orderOf('daiquiri', { servedAt: undefined })])).map((f) => f.label)).not.toContain('le préféré')
+  })
+  it('résume la soirée en texte', () => {
+    const report = reportText(stats)
+    for (const part of ['Bilan de la soirée', 'Classement : Bloody Mary 2', 'Premier au bar : Titi', 'Prix de bar supposés']) expect(report).toContain(part)
+  })
+})
+
+describe('hauts faits', () => {
+  const done = (...args: Parameters<typeof achievementsOf>) => achievementsOf(...args).filter((a) => a.done).map((a) => a.id)
+  const noon = new Date(2026, 0, 1, 12).getTime()
+  const at = (cocktail: string, more = {}) => orderOf(cocktail, { at: noon, servedAt: noon + 60_000, ...more })
+  const soft = ['summertime', 'virgin-sunrise', 'virgin-colada']
+  it('n’en donne aucun au départ', () => expect(done([], [])).toEqual([]))
+  it('« Tout est parfait » : cinq étoiles partout, trois notes au moins', () => {
+    expect(done([], soft.map((c) => ratingOf(c, 5)))).toContain('perfect')
+    expect(done([], soft.slice(1).map((c) => ratingOf(c, 5)))).not.toContain('perfect')
+    expect(done([], soft.map((c, i) => ratingOf(c, i ? 5 : 4)))).not.toContain('perfect')
+  })
+  it('« Palais difficile » : une étoile', () => expect(done([], [ratingOf('daiquiri', 1)])).toEqual(['harsh']))
+  it('« Critique officiel » : tout noter', () => {
+    const notes = soft.map((c) => ratingOf(c, 3))
+    expect(done(soft.map((c) => at(c)), notes)).toContain('critic')
+    expect(done([...soft, 'daiquiri'].map((c) => at(c)), notes)).not.toContain('critic')
+  })
+  it('« Arc-en-ciel » et « Capitaine de soirée » : le sans-alcool', () => {
+    expect(done(soft.map((c) => at(c)), [])).toEqual(['colours', 'driver'])
+    expect(done([at('summertime'), at('daiquiri')], [])).toEqual([])
+  })
+  it('« Zen » : plus de dix minutes d’attente', () => {
+    expect(done([at('daiquiri', { servedAt: noon + 11 * 60_000 })], [])).toEqual(['patient'])
+    expect(done([at('daiquiri', { servedAt: undefined })], [])).toEqual([])
+  })
+  it('« Oiseau de nuit » : sans alcool seulement', () => {
+    const late = { at: new Date(2026, 0, 1, 1).getTime(), servedAt: undefined }
+    expect(done([orderOf('summertime', late)], [])).toEqual(['night'])
+    expect(done([orderOf('daiquiri', late)], [])).toEqual([])
+  })
+})

@@ -1,7 +1,8 @@
 import { signInAnonymously } from 'firebase/auth'
 import { collection, deleteDoc, deleteField, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch, type DocumentData, type DocumentSnapshot, type Query } from 'firebase/firestore'
-import { BAR_UID, MAX_SHOWN, PARTY_HOURS } from '@/constants'
-import type { Blocked, Order, OrderStatus, Party, Rating } from '@/types'
+import { BAR_UID, HELPED, MAX_SHOWN, MAX_VISITS, PARTY_HOURS, STORAGE } from '@/constants'
+import type { Blocked, Order, OrderStatus, Party, Rating, Visit } from '@/types'
+import { thisDevice } from './device'
 import { firebase } from './firebase'
 
 type Stop = () => void
@@ -28,6 +29,7 @@ const watch = (source: Query, onOrders: OnOrders, onError: Fail): Stop =>
 const orders = () => collection(firebase().db, 'orders')
 const parties = () => collection(firebase().db, 'parties')
 const ratings = () => collection(firebase().db, 'ratings')
+const visits = () => collection(firebase().db, 'visits')
 const members = () => collection(firebase().db, 'members')
 const blocked = () => collection(firebase().db, 'blocked')
 
@@ -57,12 +59,31 @@ export const watchParty = (code: string, onParty: (party: Party | null) => void,
 
 export const watchMine = (uid: string, onOrders: OnOrders, onError: Fail): Stop => watch(query(orders(), where('uid', '==', uid)), onOrders, onError)
 
-/** Le bon code donne accès aux commandes et aux notes de la soirée. */
-export const joinParty = (uid: string, code: string): Promise<void> => setDoc(doc(members(), uid), { code })
+/** Le bon code donne accès à la soirée. Deux téléphones peuvent prendre le même pseudo : le journal le montre. */
+export const joinParty = (uid: string, code: string, name: string): Promise<void> => setDoc(doc(members(), uid), { code, name })
+
+/** Le téléphone garde son identifiant : ses commandes restent les siennes. */
+export const leaveParty = (uid: string): Promise<void> => deleteDoc(doc(members(), uid))
+
+/** Note une arrivée pour le bar. Numérotées, donc limitées ; un échec ne gêne pas l'invité. */
+export const logVisit = async (uid: string, code: string, name: string): Promise<void> => {
+  try {
+    const n = Number(localStorage.getItem(STORAGE.visits) ?? 0)
+    if (n >= MAX_VISITS) return
+    localStorage.setItem(STORAGE.visits, String(n + 1))
+    await setDoc(doc(visits(), `${uid}_${n}`), { uid, code, name, device: await thisDevice(), at: serverTimestamp() })
+  } catch {
+    // Journal seulement.
+  }
+}
 
 /** Ce que le bar a commandé pour ce pseudo. */
 export const watchFor = (name: string, onOrders: OnOrders, onError: Fail): Stop =>
   watch(query(orders(), where('uid', '==', BAR_UID), where('name', '==', name), limit(MAX_SHOWN)), onOrders, onError)
+
+/** Les commandes de qui n'a pas de téléphone, qui que ce soit qui les ait passées. */
+export const watchHelped = (onOrders: OnOrders, onError: Fail): Stop =>
+  watch(query(orders(), where('name', 'in', HELPED), limit(MAX_SHOWN)), onOrders, onError)
 
 export const watchRatings = (onRatings: (list: Rating[]) => void, onError: Fail): Stop =>
   onSnapshot(query(ratings(), limit(MAX_SHOWN)), (snap) => onRatings(snap.docs.map((d) => d.data() as Rating)), onError)
@@ -84,9 +105,15 @@ export const cancel = (id: string): Promise<void> => updateDoc(doc(orders(), id)
 /** Le mot de passe est vérifié par les règles de la base ; ensuite, cet appareil reste du bar. */
 export const joinBar = (uid: string, password: string): Promise<void> => setDoc(doc(firebase().db, 'hosts', uid), { password })
 
-export const watchHost = (uid: string, onHost: (host: boolean) => void, onError: Fail): Stop =>
-  // Tant que le serveur n'a pas vérifié le mot de passe, l'appareil n'est pas du bar.
-  onSnapshot(doc(firebase().db, 'hosts', uid), { includeMetadataChanges: true }, (snap) => onHost(snap.exists() && !snap.metadata.hasPendingWrites), onError)
+/** Tant que le serveur n'a pas vérifié le mot de passe, l'appareil n'a pas accès. */
+const watchAccess = (list: string) => (uid: string, onAccess: (ok: boolean) => void, onError: Fail): Stop =>
+  onSnapshot(doc(firebase().db, list, uid), { includeMetadataChanges: true }, (snap) => onAccess(snap.exists() && !snap.metadata.hasPendingWrites), onError)
+
+export const watchHost = watchAccess('hosts')
+
+/** Le journal a son propre code, vérifié de la même façon. */
+export const joinLogs = (uid: string, password: string): Promise<void> => setDoc(doc(firebase().db, 'readers', uid), { password })
+export const watchReader = watchAccess('readers')
 
 export const watchOrders = (onOrders: OnOrders, onError: Fail): Stop => watch(query(orders(), orderBy('at', 'desc'), limit(MAX_SHOWN)), onOrders, onError)
 
@@ -116,6 +143,10 @@ export const renewCode = async (old: string, code: string): Promise<void> => {
 export const watchBlocked = (onBlocked: (list: Blocked[]) => void, onError: Fail): Stop =>
   onSnapshot(blocked(), (snap) => onBlocked(snap.docs.map((d) => ({ uid: d.id, name: d.get('name') }))), onError)
 
+export const watchVisits = (onVisits: (list: Visit[]) => void, onError: Fail): Stop =>
+  onSnapshot(query(visits(), orderBy('at', 'desc'), limit(MAX_VISITS)), (snap) =>
+    onVisits(snap.docs.map((d) => ({ id: d.id, uid: d.get('uid'), name: d.get('name'), device: d.get('device'), at: millis(d, 'at') ?? Date.now() }))), onError)
+
 export const block = async (order: Order): Promise<void> => {
   await setDoc(doc(blocked(), order.uid), { name: order.name })
   await setStatus(order.id, 'cancelled')
@@ -126,7 +157,7 @@ export const unblock = (uid: string): Promise<void> => deleteDoc(doc(blocked(), 
 /** Efface la soirée : son code d'abord, pour que plus rien n'arrive, puis les commandes, les notes et les pseudos. */
 export const eraseParty = async (): Promise<void> => {
   const { db } = firebase()
-  for (const source of [parties(), orders(), ratings(), members(), blocked()]) {
+  for (const source of [parties(), orders(), ratings(), members(), visits(), blocked()]) {
     const { docs } = await getDocs(source)
     for (let i = 0; i < docs.length; i += BATCH) {
       const batch = writeBatch(db)

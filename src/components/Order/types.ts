@@ -5,8 +5,8 @@ export type Guest = { name: string; code: string }
 
 export type EntryProps = { guest: Guest; problem?: string; /** Faux si la connexion n'a pas marché. */ onEnter: (guest: Guest) => Promise<boolean> }
 
-export type MenuProps = { uid: string; guest: Guest; onLeave: (problem?: string) => void }
+export type MenuProps = { uid: string; guest: Guest; /** Retour à l'entrée, avec la raison. */ onLeave: (problem: string) => void; onLogout: () => void }
 
-export type DrinkProps = { recipe: Recipe; score?: Score; blocked: boolean; onOrder: () => void }
+export type DrinkProps = { recipe: Recipe; score?: Score; blocked: boolean; /** Avec alcool, pour qui n'en prend pas. */ refused: boolean; onOrder: () => void }
 
-export type MineProps = { orders: Order[]; ratings: Rating[]; onCancel: (id: string) => void; onRate: (order: Order, stars: number) => void }
+export type MineProps = { title: string; orders: Order[]; ratings: Rating[]; onCancel: (id: string) => void; /** Absent : ces verres ne se notent pas ici. */ onRate?: (order: Order, stars: number) => void }

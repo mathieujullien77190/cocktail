@@ -6,6 +6,7 @@ Page des cocktails de l'utilisateur : recettes, quantités, courses, prix. React
 |---|---|
 | `npm run dev` | Site local, port 5180 |
 | `npm run check`, `npm run build` | **Après tout changement** : recettes et calculs, puis types et construction |
+| `npm test` | **Après tout changement** : tests unitaires (`tests/`), couverture de `src/` à 100 % exigée, aussi avant la mise en ligne |
 | `npm run emulators` | Fausse base locale, pour les pages de commande en `npm run dev` (demande Java) |
 | `npm run check:rules` | Après un changement de `firestore.rules` : l'essaie sur la fausse base, qui ne doit pas déjà tourner. Puis publier les règles à la main dans la console |
 
@@ -19,11 +20,14 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 | `src/helpers/calc.ts` | Besoins, paquets entiers, prix, verres standard d'alcool |
 | `src/components/` | Un dossier par composant, avec `index.ts` ; pièces partagées dans `ui/` |
 | `commande.html`, `src/components/Order/` | Page des invités |
-| `hote.html`, `src/components/Host/`, `Stats/` | Page du bar : commandes en direct, puis bilan |
+| `hote.html`, `src/components/Host/` | Page du bar : commandes en direct, commander pour quelqu'un |
+| `src/components/Stats/` | Stats, chez les invités |
+| `journal.html`, `src/components/Logs/` | Journal des connexions, page cachée |
 | `src/helpers/orders.ts`, `firestore.rules` | Lectures et écritures de la base ; ce que chacun a le droit de faire |
 | `src/helpers/stats.ts` | Chiffres du bilan, sur les verres servis seulement |
 | `src/constants/firebase.ts` | Configuration web, publique. `null` : les pages de commande disent « Bientôt » |
 | `public/sw.js` | Garde la page pour un magasin sans réseau. Changer `CACHE` si son format change |
+| `tests/` | Vitest ; `fake-firebase.ts` est une base en mémoire, sans les règles : elles ont `check:rules` |
 | `scripts/check.mjs` | Contrôles : à compléter avec toute nouvelle règle de calcul |
 
 ## Règles
@@ -51,8 +55,12 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 
 - Le mot de passe du bar n'est écrit nulle part dans le dépôt, qui est public : il est dans la base, `secrets/bar`, illisible, et les règles le comparent. Demandé une seule fois par appareil, dans un champ où il se lit, à sa demande.
 - Invités sans compte : un pseudo choisi dans sa liste (`NAMES`), gardé dans l'appareil, puis deux boutons, Valider et Confirmer, à sa demande ; et le code de la soirée, dans le lien ou tapé.
+- Deux téléphones peuvent prendre le même pseudo, à sa demande : pas de blocage, le journal le montre en rouge. Chacun a sa commande en cours.
+- Journal des connexions, à sa demande (`visits`, page `journal.html`) : jour, heure, pseudo, modèle et version du téléphone (`helpers/device`), signature courte de l'identifiant Firebase. Le modèle aide à savoir qui c'est, il ne donne aucun droit : il se copie. Page cachée : **aucun lien vers elle, nulle part**, ni README, ni site. Son code de quatre chiffres est dans `secrets/logs`, jamais écrit ici. L'écran d'entrée dit aux invités que leurs connexions sont notées : ne pas le retirer. « Effacer la soirée » le vide.
+- Ellanou, Cyielou et Charlinou n'ont pas de téléphone (`HELPED`), à sa demande : absents du choix des pseudos, n'importe quel invité commande à leur place. Pour eux et Aliçou (`SOFT_ONLY`), sans alcool seulement : le reste s'affiche en gris, au bar aussi, et les règles le refusent. Jamais d'œuf cru dans un sans-alcool. Un cocktail sans alcool ajouté va aussi dans `firestore.rules`, à publier (`npm run check` le rappelle).
 - Code : quatre chiffres différents, choisis au bar et changeables ; pavé de 0 à 9 où un chiffre touché se verrouille (`ui/Keypad`), à sa demande. Le code en cours n'est que dans la base.
 - Une seule commande à la fois, à sa demande : la suivante attend que la précédente soit servie. Les règles l'imposent, pas seulement le bouton.
+- Le pseudo seul, sans « Salut », collé en haut de la page, avec une croix qui déconnecte, à sa demande : le téléphone oublie pseudo et code.
 - Chez l'invité, trois onglets, à sa demande : Cocktails, Commandes (ouvert après une commande), Stats.
 - Au bar, onglet Commander, à sa demande : pour qui et quoi, tout sur un écran de téléphone sans défiler (`Host/Take`). Garder ça en ajoutant un pseudo ou un cocktail.
 - Au bar, à sa demande : Prendre ou Refuser, puis Servi ; Annuler revient d'un pas en arrière. Une commande passée par le bar se voit aussi chez l'invité du même pseudo.

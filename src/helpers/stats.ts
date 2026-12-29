@@ -34,7 +34,7 @@ export type Stats = {
 
 export const tally = (keys: string[]): Counts => keys.reduce<Counts>((all, k) => ({ ...all, [k]: (all[k] ?? 0) + 1 }), {})
 const topOf = (counts: Counts): [string, number] | undefined => Object.entries(counts).sort((a, b) => b[1] - a[1])[0]
-const waitOf = (o: Order): number => Math.max(0, (o.servedAt ?? o.at) - o.at)
+const waitOf = (o: Order): number => Math.max(0, o.servedAt! - o.at)
 
 /** Verres avec alcool déjà pris ou demandés avant cette commande, elle comprise : pour l'hôte qui sert. */
 export const strongRank = (order: Order, orders: Order[]): number => {
@@ -46,7 +46,7 @@ export const strongRank = (order: Order, orders: Order[]): number => {
 const awardsOf = (served: Order[]): Award[] => {
   const awards: Award[] = []
   const first = served.toSorted((a, b) => a.at - b.at)[0]
-  if (first) awards.push({ title: 'Premier au bar', name: first.name, why: recipeOf(first.cocktail)?.name ?? '' })
+  if (first) awards.push({ title: 'Premier au bar', name: first.name, why: recipeOf(first.cocktail)!.name })
   const soft = topOf(tally(served.filter((o) => alcoholOf(recipeOf(o.cocktail)!) === 0).map((o) => o.name)))
   if (soft) awards.push({ title: 'Roi ou reine du sans-alcool', name: soft[0], why: `${soft[1]} verre${soft[1] > 1 ? 's' : ''}, zéro mal de tête` })
   const patient = served.filter((o) => o.servedAt).toSorted((a, b) => waitOf(b) - waitOf(a))[0]

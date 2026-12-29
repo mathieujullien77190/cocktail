@@ -6,11 +6,11 @@ import { decimal } from '@/helpers/format'
 import { layersOf } from '@/helpers/layers'
 import type { DrinkProps } from './types'
 
-export const Drink = ({ recipe, score, blocked, onOrder }: DrinkProps) => {
+export const Drink = ({ recipe, score, blocked, refused, onOrder }: DrinkProps) => {
   const drinks = standardDrinks(recipe)
   const egg = recipe.lines.some((l) => l.id === 'egg')
   return (
-    <article className={`card drink${drinks > 0 ? '' : ' soft'}${recipe.extra ? ' extra' : ''}`} id={recipe.id}>
+    <article className={`card drink${drinks > 0 ? '' : ' soft'}${recipe.extra ? ' extra' : ''}${refused ? ' refused' : ''}`} id={recipe.id}>
       <header>
         <Glass shape={recipe.shape} layers={layersOf(recipe)} id={recipe.id} />
         <div>
@@ -22,7 +22,7 @@ export const Drink = ({ recipe, score, blocked, onOrder }: DrinkProps) => {
       </header>
       {egg && recipe.warning && <Warning {...recipe.warning} />}
       {drinks > 0 && <Warning {...ALCOHOL} />}
-      <button type="button" className="action main" disabled={blocked} onClick={onOrder}>Commander</button>
+      <button type="button" className="action main" disabled={blocked || refused} onClick={onOrder}>{refused ? 'Sans alcool seulement' : 'Commander'}</button>
     </article>
   )
 }

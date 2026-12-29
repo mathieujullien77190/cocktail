@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { NAMES, STORAGE } from '@/constants'
-import { enter } from '@/helpers/orders'
+import { PHONE_NAMES, STORAGE } from '@/constants'
+import { enter, leaveParty } from '@/helpers/orders'
 import { useStored } from '@/helpers/useStored'
 import { useUser } from '@/helpers/useUser'
 import { Entry } from './Entry'
@@ -13,7 +13,7 @@ export const Order = () => {
   const user = useUser()
   const [guest, setGuest] = useStored<Guest>(STORAGE.guest, { name: '', code: '' })
   const [linked] = useState(() => codeFrom(location.hash))
-  const [inside, setInside] = useState(NAMES.includes(guest.name) && (linked || codeFrom(guest.code)) !== '')
+  const [inside, setInside] = useState(PHONE_NAMES.includes(guest.name) && (linked || codeFrom(guest.code)) !== '')
   const [problem, setProblem] = useState<string>()
 
   // Un nouveau lien remplace le code de la soirée d'avant.
@@ -23,7 +23,14 @@ export const Order = () => {
 
   if (user === undefined || (inside && linked && guest.code === '')) return <main><p>Connexion…</p></main>
   if (user && inside)
-    return <Menu uid={user.uid} guest={guest} onLeave={(why) => { setProblem(why); setInside(false) }} />
+    return <Menu uid={user.uid} guest={guest} onLeave={(why) => { setProblem(why); setInside(false) }}
+      onLogout={() => {
+        // Même sans réseau, ce téléphone oublie tout de suite.
+        leaveParty(user.uid).catch(() => undefined)
+        setProblem(undefined)
+        setGuest({ name: '', code: '' })
+        setInside(false)
+      }} />
   return (
     <Entry
       guest={guest}

@@ -14,12 +14,46 @@ service cloud.firestore {
         && exists(/databases/$(db)/documents/parties/$(get(/databases/$(db)/documents/members/$(request.auth.uid)).data.code));
     }
 
+    function pseudo() { return get(/databases/$(db)/documents/members/$(request.auth.uid)).data.name; }
+
+    // Sans téléphone : n'importe quel invité de la soirée commande à leur place.
+    function helped() { return ['Ellanou', 'Cyielou', 'Charlinou']; }
+    // Sans alcool seulement, même au bar.
+    function softOnly() { return ['Ellanou', 'Cyielou', 'Charlinou', 'Aliçou']; }
+    function helps(who) { return who in helped() && isMember(); }
+
     match /members/{uid} {
-      allow read, delete: if isHost();
+      allow read: if isHost();
+      allow delete: if isHost() || (signed() && request.auth.uid == uid);
       allow create, update: if signed() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['code']) && request.resource.data.code is string
+        && request.resource.data.keys().hasOnly(['code', 'name']) && request.resource.data.code is string
         && request.resource.data.code.matches('[0-9]{4}')
-        && exists(/databases/$(db)/documents/parties/$(request.resource.data.code));
+        && exists(/databases/$(db)/documents/parties/$(request.resource.data.code))
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && !(request.resource.data.name in helped());
+    }
+
+    // Le journal a son code à lui, dans `secrets/logs`, champ `password`, créé à la main lui aussi.
+    match /readers/{uid} {
+      allow get: if signed() && request.auth.uid == uid;
+      allow create: if signed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['password']) && request.resource.data.password is string
+        && request.resource.data.password == get(/databases/$(db)/documents/secrets/logs).data.password;
+    }
+
+    // Journal des arrivées : cent au plus par téléphone. Le bar ne le lit que pour l'effacer avec la soirée.
+    match /visits/{id} {
+      function visit() { return request.resource.data; }
+      allow read: if isHost() || (signed() && exists(/databases/$(db)/documents/readers/$(request.auth.uid)));
+      allow delete: if isHost();
+      allow create: if signed() && id.matches(request.auth.uid + '_[0-9]{1,2}')
+        && visit().keys().hasOnly(['uid', 'code', 'name', 'device', 'at'])
+        && visit().keys().hasAll(['uid', 'code', 'name', 'device', 'at'])
+        && visit().uid == request.auth.uid && visit().at == request.time
+        && visit().name is string && visit().name.size() <= 20
+        && visit().device is string && visit().device.size() <= 60
+        && visit().code is string && visit().code.matches('[0-9]{4}')
+        && exists(/databases/$(db)/documents/parties/$(visit().code));
     }
 
     // Une note par cocktail et par appareil, seulement pour un verre servi à ce pseudo.
@@ -34,6 +68,7 @@ service cloud.firestore {
       allow create, update: if isMember()
         && note().keys().hasOnly(['uid', 'name', 'cocktail', 'stars', 'order'])
         && note().keys().hasAll(['uid', 'name', 'cocktail', 'stars', 'order'])
+        && note().name == pseudo()
         && note().uid == request.auth.uid && note().cocktail is string && id == request.auth.uid + '_' + note().cocktail
         && note().stars is int && note().stars >= 1 && note().stars <= 5
         && note().order is string && note().order.matches('[A-Za-z0-9]+_[A-Za-z0-9]+')
@@ -80,9 +115,9 @@ service cloud.firestore {
 
       // Une seule commande à la fois : elles sont numérotées, et celle d'avant doit être servie ou annulée.
       function number() { return int(id.split('_')[1]); }
-      function previousDone() {
+      function previousDone(who) {
         return number() == 1
-          || get(/databases/$(db)/documents/orders/$(request.auth.uid + '_' + string(number() - 1))).data.status in ['served', 'cancelled'];
+          || get(/databases/$(db)/documents/orders/$(who + '_' + string(number() - 1))).data.status in ['served', 'cancelled'];
       }
 
       function valid() {
@@ -90,6 +125,7 @@ service cloud.firestore {
           && data().keys().hasAll(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
           && data().name is string && data().name.size() <= 20 && data().name.trim().size() > 0
           && data().cocktail is string && data().cocktail.matches('[a-z0-9-]{1,40}')
+          && (!(data().name in softOnly()) || data().cocktail in ['summertime', 'virgin-sunrise', 'virgin-colada', 'rose-des-vergers', 'planteur-doux'])
           && data().status == 'todo'
           && data().at == request.time
           && data().code is string && data().code.matches('[0-9]{4}');
@@ -99,8 +135,17 @@ service cloud.firestore {
       allow create: if signed()
         && id.matches(request.auth.uid + '_([1-9]|1[0-9]|20)')
         && !exists(/databases/$(db)/documents/blocked/$(request.auth.uid))
-        && previousDone()
+        && previousDone(request.auth.uid)
         && data().uid == request.auth.uid
+        && data().name == pseudo()
+        && valid()
+        && partyOpen();
+
+      allow create: if helps(data().uid)
+        && id.matches(data().uid + '_([1-9]|1[0-9]|20)')
+        && !exists(/databases/$(db)/documents/blocked/$(request.auth.uid))
+        && previousDone(data().uid)
+        && data().name == data().uid
         && valid()
         && partyOpen();
 
@@ -113,7 +158,7 @@ service cloud.firestore {
           && data().diff(resource.data).affectedKeys().hasOnly(['status', 'servedAt'])
           && data().status in ['todo', 'taken', 'served', 'cancelled']
           && (data().status == 'served' ? data().servedAt == request.time : !('servedAt' in data())))
-        || (signed() && resource.data.uid == request.auth.uid && resource.data.status == 'todo'
+        || (signed() && (resource.data.uid == request.auth.uid || helps(resource.data.uid)) && resource.data.status == 'todo'
           && data().status == 'cancelled' && data().diff(resource.data).affectedKeys().hasOnly(['status']));
 
       allow delete: if isHost();

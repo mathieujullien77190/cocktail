@@ -59,6 +59,9 @@ export type Order = { id: string; uid: string; name: string; cocktail: string; s
 /** La note d'un invité pour un cocktail, de 1 à 5. */
 export type Rating = { uid: string; name: string; cocktail: string; stars: number }
 
+/** Une arrivée d'un invité. */
+export type Visit = { id: string; uid: string; name: string; device: string; at: number }
+
 export type Blocked = { uid: string; name: string }
 
 export type Party = { code: string; open: boolean; at: number }

@@ -10,8 +10,18 @@ export const MAX_SHOWN = 400
 /** Pseudos proposés aux invités ; 20 lettres au plus, comme dans les règles. */
 export const NAMES = ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Ellanou', 'Cyielou', 'Gregou', 'Alicianou', 'Aliçou', 'Jackou', 'Aurianou', 'Charlinou']
 
+/** Sans téléphone : n'importe quel invité commande à leur place. Comme dans les règles. */
+export const HELPED = ['Ellanou', 'Cyielou', 'Charlinou']
+/** Sans alcool seulement : le reste s'affiche en gris. Comme dans les règles. */
+export const SOFT_ONLY = [...HELPED, 'Aliçou']
+/** Pseudos à choisir sur son téléphone. */
+export const PHONE_NAMES = NAMES.filter((n) => !HELPED.includes(n))
+
 /** `uid` des commandes passées par le bar pour quelqu'un, comme dans les règles. */
 export const BAR_UID = 'bar'
+
+/** Connexions notées au plus par téléphone, comme dans les règles, et montrées au bar. */
+export const MAX_VISITS = 100
 
 export const MAX_STARS = 5
 

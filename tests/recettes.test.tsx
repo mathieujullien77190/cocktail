@@ -1,0 +1,97 @@
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import App from '@/components/App'
+import RecipeCard from '@/components/RecipeCard'
+import Shopping from '@/components/Shopping'
+import { INGREDIENTS, RECIPES, STORAGE } from '@/constants'
+import { shoppingOf } from '@/helpers/calc'
+import type { Buy } from '@/types'
+import { article, button, click, text } from './tools'
+import { clipboard } from './setup'
+
+const stored = (key: string) => JSON.parse(localStorage.getItem(key)!)
+
+describe('page des recettes', () => {
+  it('s’ouvre sur huit verres de chaque, bouton 8 allumé', () => {
+    render(<App />)
+    expect(button('8').getAttribute('aria-pressed')).toBe('true')
+    for (const r of RECIPES) expect(within(article(r.name)).getByRole('status').textContent).toBe('8')
+  })
+  it('change un verre, puis tous', () => {
+    render(<App />)
+    click('Un verre de plus', article('Daiquiri'))
+    expect(stored(STORAGE.glasses).daiquiri).toBe(9)
+    expect(button('8').getAttribute('aria-pressed')).toBe('false')
+    click('Un verre de moins', article('Daiquiri'))
+    click('0')
+    expect(button('Un verre de moins', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
+    expect(text()).toContain('Rien à acheter')
+  })
+  it('passe des recettes aux courses', () => {
+    const { container } = render(<App />)
+    click('Courses')
+    expect(container.querySelector('main')!.dataset.view).toBe('courses')
+  })
+  it('coche, décoche, et retient', () => {
+    render(<App />)
+    const box = screen.getAllByRole('checkbox')[0]
+    fireEvent.click(box)
+    expect(Object.keys(stored(STORAGE.done))).toHaveLength(1)
+    fireEvent.click(box)
+    expect(stored(STORAGE.done)).toEqual({})
+    fireEvent.click(box)
+    click('Tout décocher')
+    expect(stored(STORAGE.done)).toEqual({})
+  })
+  it('n’affiche la soirée que si les commandes sont prêtes', async () => {
+    render(<App />)
+    expect(screen.getByRole('link', { name: 'commander' }).getAttribute('href')).toBe('./commande.html')
+    vi.resetModules()
+    vi.doMock('@/constants/firebase', () => ({ ORDERS_READY: false }))
+    const { App: Closed } = await import('@/components/App/App')
+    document.body.innerHTML = ''
+    render(<Closed />)
+    expect(screen.queryByRole('link', { name: 'commander' })).toBeNull()
+    vi.doUnmock('@/constants/firebase')
+  })
+})
+
+describe('courses', () => {
+  it('copie la liste, ou dit que c’est refusé', async () => {
+    render(<Shopping list={shoppingOf({ daiquiri: 8 }, {})} done={{}} onDone={() => undefined} />)
+    click('Copier la liste')
+    await screen.findByText('Liste copiée')
+    expect(clipboard.text).toMatch(/^- 1 ×/)
+    clipboard.refuse = true
+    click('Copier la liste')
+    await screen.findByText('Copie refusée par le navigateur')
+  })
+  it('sépare ce qui est déjà là, ce qui n’a pas de prix et ce qui est introuvable', () => {
+    const sold = INGREDIENTS.find((i) => i.pack)!
+    const buy = (more: Partial<Buy>, item = {}): Buy => ({ ingredient: { ...sold, ...item }, need: 5, stock: 0, missing: 5, packs: 1, cost: 2, ...more })
+    render(<Shopping done={{}} onDone={() => undefined} list={[
+      buy({ missing: 0, stock: 9 }, { id: 'a', name: 'Déjà là' }),
+      buy({ packs: 0 }, { id: 'b', name: 'Au rayon', pack: undefined, status: 'unpriced', note: undefined }),
+      buy({ packs: 0 }, { id: 'c', name: 'Ailleurs', pack: undefined, status: 'missing', note: 'Chez le fleuriste' }),
+    ]} />)
+    for (const part of ['Déjà assez chez toi : Déjà là', 'Prix à voir en rayon', 'À trouver ailleurs', 'Chez le fleuriste']) expect(text()).toContain(part)
+  })
+})
+
+describe('fiche', () => {
+  it('garde ses avertissements', () => {
+    render(<App />)
+    for (const r of RECIPES.filter((x) => x.warning)) expect(article(r.name).textContent).toContain(r.warning!.text)
+    expect(within(article('Daiquiri')).getAllByRole('note').at(-1)!.textContent).toMatch(/enceinte/)
+    expect(article('Summertime').textContent).toContain('Sans alcool')
+  })
+  it('dit ce que la réserve permet, et ce qui n’a pas de prix', () => {
+    const base = RECIPES.find((r) => r.id === 'daiquiri')!
+    const priceless = INGREDIENTS.find((i) => !i.pack)
+    const recipe = { ...base, extra: undefined, garnish: 'Zeste', lines: [...base.lines, ...(priceless ? [{ id: priceless.id, amount: 1, garnish: true }] : [])] }
+    render(<RecipeCard recipe={recipe} glasses={0} stock={{ [base.lines[0].id]: 50 }} onGlasses={() => undefined} />)
+    expect(text()).toContain('en réserve')
+    expect(text()).toContain('Déco : Zeste')
+    if (priceless) expect(text()).toContain('sans ce qui n’a pas de prix')
+  })
+})

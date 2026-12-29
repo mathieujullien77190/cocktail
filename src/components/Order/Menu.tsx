@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import PartyStats, { Achievements, Personal } from '@/components/Stats'
 import Tabs from '@/components/ui/Tabs'
-import { GUEST_VIEWS, MAX_ORDERS, RECIPES } from '@/constants'
+import { GUEST_VIEWS, HELPED, MAX_ORDERS, RECIPES, SOFT_ONLY } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
 import { achievementsOf } from '@/helpers/achievements'
-import { cancel, isOpen, joinParty, nextId, rate, reasonOf, send, watchFor, watchMine, watchParty, watchRatings } from '@/helpers/orders'
+import { cancel, isOpen, joinParty, logVisit, nextId, rate, reasonOf, send, watchFor, watchMine, watchHelped, watchParty, watchRatings } from '@/helpers/orders'
 import { scoresOf } from '@/helpers/stats'
 import type { Order, Party, Rating } from '@/types'
 import { Drink } from './Drink'
@@ -17,10 +17,12 @@ const SECTIONS = [
   { title: 'Avec alcool', recipes: RECIPES.filter((r) => standardDrinks(r) > 0) },
 ]
 
-export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
+export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const [party, setParty] = useState<Party>()
   const [mine, setMine] = useState<Order[]>()
   const [forMe, setForMe] = useState<Order[]>([])
+  const [helped, setHelped] = useState<Order[]>([])
+  const [other, setOther] = useState<string>()
   const [ratings, setRatings] = useState<Rating[]>()
   const [member, setMember] = useState(false)
   const [feat, setFeat] = useState<string>()
@@ -34,12 +36,16 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
 
   const found = Boolean(party)
   useEffect(() => {
-    if (found) joinParty(uid, guest.code).then(() => setMember(true), (e) => setProblem(reasonOf(e)))
-  }, [found, uid, guest.code])
+    if (!found) return
+    joinParty(uid, guest.code, guest.name).then(() => {
+      setMember(true)
+      void logVisit(uid, guest.code, guest.name)
+    }, (e) => setProblem(reasonOf(e)))
+  }, [found, uid, guest.code, guest.name])
   useEffect(() => {
     if (!member) return
     const fail = (e: { code?: string }) => setProblem(reasonOf(e))
-    const stops = [watchFor(guest.name, setForMe, fail), watchRatings(setRatings, fail)]
+    const stops = [watchFor(guest.name, setForMe, fail), watchHelped(setHelped, fail), watchRatings(setRatings, fail)]
     return () => stops.forEach((stop) => stop())
   }, [member, guest.name])
 
@@ -55,14 +61,17 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
     known.current = [...(known.current ?? []), ...done.map((a) => a.id)]
   }, [doneIds, !mine, !ratings])
 
-  if (!party || !mine) return <main><p>{problem ?? 'Chargement…'}</p></main>
+  // Sans réseau, un invité déjà entré garde sa carte.
+  if (!party || !mine || (!member && live)) return <main><p>{problem ?? 'Chargement…'}</p></main>
 
-  const waiting = mine.find((o) => o.status === 'todo' || o.status === 'taken')
+  // Pour soi, ou pour qui n'a pas de téléphone : chacun sa commande en cours.
+  const target = other ? { uid: other, name: other, orders: helped.filter((o) => o.uid === other) } : { uid, name: guest.name, orders: mine }
+  const waiting = target.orders.some((o) => o.status === 'todo' || o.status === 'taken')
   // Une commande refusée ou annulée reste visible jusqu'à la suivante.
-  const shown = all.filter((o) => o.status !== 'cancelled' || o === all.at(-1))
+  const visible = (list: Order[]) => list.filter((o) => o.status !== 'cancelled' || o === list.at(-1))
   const scores = scoresOf(ratings ?? [])
   const open = isOpen(party)
-  const full = mine.length >= MAX_ORDERS
+  const full = target.orders.length >= MAX_ORDERS
   const act = (work: Promise<void>) => {
     setProblem(undefined)
     work.catch((e) => setProblem(reasonOf(e)))
@@ -73,30 +82,37 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
     window.scrollTo(0, 0)
   }
   const order = (cocktail: string) => {
-    act(send(nextId(uid, mine), uid, guest.name, guest.code, cocktail))
+    act(send(nextId(target.uid, target.orders), target.uid, target.name, guest.code, cocktail))
     show('commandes')
   }
 
   return (
     <main className="order" data-view={view}>
+      <div className="pseudo">
+        <h1>{guest.name}</h1>
+        <button type="button" className="action" aria-label="Me déconnecter" onClick={onLogout}>✕</button>
+      </div>
       <header className="top">
-        <h1>Salut {guest.name}</h1>
-        <p><button type="button" className="action" onClick={() => onLeave()}>Changer de pseudo ou de code</button></p>
         {!live && <p role="status" className="problem">Pas de réseau : ta commande partira quand il revient. Laisse la page ouverte.</p>}
         {!open && <p role="status" className="problem">Le bar ne prend plus de commandes.</p>}
         {problem && <p role="alert" className="problem">{problem}</p>}
         {feat && <p role="status" className="feat">{feat}</p>}
       </header>
       <div className="commandes">
-        <Mine orders={shown} ratings={myRatings} onCancel={(id) => act(cancel(id))} onRate={(o, stars) => act(rate(uid, o, stars))} />
+        <Mine title="Mes commandes" orders={visible(all)} ratings={myRatings} onCancel={(id) => act(cancel(id))} onRate={(o, stars) => act(rate(uid, o, stars))} />
+        {HELPED.map((n) => ({ n, orders: helped.filter((o) => o.name === n) })).filter((x) => x.orders.length > 0).map((x) => <Mine key={x.n} title={`Pour ${x.n}`} orders={visible(x.orders)} ratings={[]} onCancel={(id) => act(cancel(id))} />)}
       </div>
       <div className="cocktails">
-      {waiting && <p>Une commande à la fois : tu pourras recommander quand celle-ci sera servie.</p>}
-      {full && <p role="status" className="problem">Tu as atteint {MAX_ORDERS} commandes, annulées comprises. Pour la suite, demande au bar.</p>}
+      <p className="buttons" role="group" aria-label="Commander pour">
+        <button type="button" className="action" aria-pressed={!other} onClick={() => setOther(undefined)}>Pour moi</button>
+        {HELPED.map((n) => <button type="button" className="action" key={n} aria-pressed={n === other} onClick={() => setOther(n)}>Pour {n}</button>)}
+      </p>
+      {waiting && <p>Une commande à la fois{other && ` pour ${other}`} : la suivante quand celle-ci sera servie.</p>}
+      {full && <p role="status" className="problem">Limite atteinte : {MAX_ORDERS} commandes, annulées comprises. Pour la suite, demande au bar.</p>}
       {SECTIONS.map(({ title, recipes }) => (
         <section key={title}>
           <h2>{title}</h2>
-          {recipes.map((r) => <Drink key={r.id} recipe={r} score={scores[r.id]} blocked={Boolean(waiting) || !open || full} onOrder={() => order(r.id)} />)}
+          {recipes.map((r) => <Drink key={r.id} recipe={r} score={scores[r.id]} blocked={waiting || !open || full} refused={SOFT_ONLY.includes(target.name) && standardDrinks(r) > 0} onOrder={() => order(r.id)} />)}
         </section>
       ))}
       </div>
