@@ -7,8 +7,10 @@
   --line: #cfdcd4;
   --accent: #b3213f;
   --good: #17653f;
-  --soft: #0b5c8a;
-  --soft-paper: #e6f3fb;
+  --soft: #6b5600;
+  --soft-paper: #fff6bf;
+  --strong: #e0a36c;
+  --strong-paper: #ffe6d1;
   --warn: #8a4b00;
 }
 * { box-sizing: border-box; }
@@ -54,7 +56,8 @@ td small.have { color: var(--good); }
 .total strong { font-size: 1.8rem; }
 .done { opacity: .5; text-decoration: line-through; }
 input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--good); }
-/* Sans alcool : bleu, partout. */
+/* Avec alcool : orange pâle ; sans alcool : jaune pâle. */
+.card, nav a.strong { background: var(--strong-paper); border-color: var(--strong); }
 .card.soft, nav a.soft { background: var(--soft-paper); border-color: var(--soft); }
 .card.soft { border-width: 2px; }
 .card.soft h3, nav a.soft, nav a.soft b { color: var(--soft); }

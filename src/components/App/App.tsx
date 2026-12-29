@@ -17,7 +17,7 @@ export const App = () => {
         <h1>Cocktails</h1>
         <p>Choisis combien de verres tu veux de chacun : les quantités et les courses suivent.</p>
         <nav>
-          {RECIPES.map((r) => <a key={r.id} href={`#${r.id}`} className={standardDrinks(r) > 0 ? '' : 'soft'}>{r.name} <b>{glasses[r.id] ?? 0}</b></a>)}
+          {RECIPES.map((r) => <a key={r.id} href={`#${r.id}`} className={standardDrinks(r) > 0 ? 'strong' : 'soft'}>{r.name} <b>{glasses[r.id] ?? 0}</b></a>)}
           <a href="#courses">Courses</a>
         </nav>
         <p className="quick">
