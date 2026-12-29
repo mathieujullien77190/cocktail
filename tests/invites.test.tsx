@@ -107,6 +107,17 @@ describe('commander', () => {
     expect(text()).toContain('Une commande à la fois')
     expect(button('Commander', article('Planteur')).hasAttribute('disabled')).toBe(true)
   })
+  it('estime l’attente avant et après la commande, file comprise', async () => {
+    await enter()
+    expect(article('Vodka Sunrise').textContent).toContain('Prêt dans ≈ 3 min, estimé')
+    await change(() => fake.seed('orders/a_1', stored('a', 'Manou', 'daiquiri', 'todo', 100)))
+    expect(article('Vodka Sunrise').textContent).toContain('≈ 9 min')
+    click('Commander', article('Vodka Sunrise'))
+    await waitFor(() => expect(mine().textContent).toContain('≈ 9 min'))
+    expect(article('Vodka Sunrise').textContent).not.toContain('Prêt dans')
+    await change(() => fake.drop('orders/a_1'))
+    expect(mine().textContent).toContain('≈ 3 min')
+  })
   it('suit la commande, et ne se débloque qu’une fois servie', async () => {
     await enter()
     await status('moi_1', 'taken')

@@ -44,6 +44,8 @@ export type Recipe = {
   steps: string[]
   garnish?: string
   warning?: Danger
+  /** Minutes pour en faire un, supposées : jamais chronométrées. */
+  prep: number
   /** Ajouté après coup avec les produits déjà dans la liste : bordure orange. */
   extra?: boolean
 }

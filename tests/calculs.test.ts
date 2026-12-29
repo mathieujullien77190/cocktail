@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { AT_HOME, BAR, INGREDIENTS, NAMES, RECIPES, searchUrl, START_GLASSES } from '@/constants'
+import { AT_HOME, BAR, INGREDIENTS, NAMES, RECIPES, searchUrl, SLACK, START_GLASSES } from '@/constants'
 import { achievementsOf } from '@/helpers/achievements'
 import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helpers/format'
 import { layersOf } from '@/helpers/layers'
 import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
+import { waitFor, waitOf } from '@/helpers/wait'
 import { averageDrinks, factsOf, personalFacts, reportText } from '@/components/Stats/helpers'
 import { minutes } from '@/components/Host/helpers'
 import { codeFrom } from '@/components/Order/helpers'
@@ -138,6 +139,23 @@ describe('stats', () => {
     const report = reportText(stats)
     for (const part of ['Bilan de la soirée', 'Classement : Bloody Mary 2', 'Premier au bar : Titi', 'Prix de bar supposés']) expect(report).toContain(part)
   })
+})
+
+describe('attente', () => {
+  const [slow, quick] = [recipeOf('clover-club')!, recipeOf('vodka-sunrise')!]
+  const todo = (id: string, cocktail: string, at: number, status: 'todo' | 'taken' = 'todo') => orderOf(cocktail, { id, at, status, servedAt: undefined })
+  const queue = [todo('a', 'clover-club', 1), todo('b', 'vodka-sunrise', 2), todo('c', 'licorne', 3)]
+  it('ajoute la file, le verre et la marge', () => {
+    expect(waitFor(quick, [])).toBe(Math.ceil(quick.prep * SLACK))
+    expect(waitFor(quick, queue)).toBe(Math.ceil((slow.prep + quick.prep + 3 + quick.prep) * SLACK))
+  })
+  it('ne compte que ce qui passe devant', () => {
+    expect(waitOf(queue[0], queue)).toBe(Math.ceil(slow.prep * SLACK))
+    expect(waitOf(queue[1], queue)).toBe(Math.ceil((slow.prep + quick.prep) * SLACK))
+    expect(waitOf(queue[0], [queue[0], todo('d', 'vodka-sunrise', 9, 'taken')])).toBe(Math.ceil((slow.prep + quick.prep) * SLACK))
+  })
+  it('ne garde que la préparation une fois prise', () => expect(waitOf(todo('b', 'vodka-sunrise', 2, 'taken'), queue)).toBe(Math.ceil(quick.prep * SLACK)))
+  it('suppose un temps plausible pour chaque cocktail', () => expect(RECIPES.every((r) => r.prep >= 1 && r.prep <= 10)).toBe(true))
 })
 
 describe('hauts faits', () => {

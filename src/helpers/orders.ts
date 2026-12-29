@@ -85,6 +85,10 @@ export const watchFor = (name: string, onOrders: OnOrders, onError: Fail): Stop 
 export const watchHelped = (onOrders: OnOrders, onError: Fail): Stop =>
   watch(query(orders(), where('name', 'in', HELPED), limit(MAX_SHOWN)), onOrders, onError)
 
+/** Ce que le bar a encore à faire, pour estimer l'attente. */
+export const watchQueue = (onOrders: OnOrders, onError: Fail): Stop =>
+  watch(query(orders(), where('status', 'in', ['todo', 'taken']), limit(MAX_SHOWN)), onOrders, onError)
+
 export const watchRatings = (onRatings: (list: Rating[]) => void, onError: Fail): Stop =>
   onSnapshot(query(ratings(), limit(MAX_SHOWN)), (snap) => onRatings(snap.docs.map((d) => d.data() as Rating)), onError)
 

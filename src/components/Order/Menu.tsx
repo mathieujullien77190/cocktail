@@ -4,8 +4,9 @@ import Tabs from '@/components/ui/Tabs'
 import { GUEST_VIEWS, HELPED, MAX_ORDERS, RECIPES, SOFT_ONLY } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
 import { achievementsOf } from '@/helpers/achievements'
-import { cancel, isOpen, joinParty, logVisit, nextId, rate, reasonOf, send, watchFor, watchMine, watchHelped, watchParty, watchRatings } from '@/helpers/orders'
+import { cancel, isOpen, joinParty, logVisit, nextId, rate, reasonOf, send, watchFor, watchMine, watchHelped, watchParty, watchQueue, watchRatings } from '@/helpers/orders'
 import { scoresOf } from '@/helpers/stats'
+import { waitFor } from '@/helpers/wait'
 import type { Order, Party, Rating } from '@/types'
 import { Drink } from './Drink'
 import { Mine } from './Mine'
@@ -21,6 +22,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const [party, setParty] = useState<Party>()
   const [mine, setMine] = useState<Order[]>()
   const [forMe, setForMe] = useState<Order[]>([])
+  const [queue, setQueue] = useState<Order[]>([])
   const [helped, setHelped] = useState<Order[]>([])
   const [other, setOther] = useState<string>()
   const [ratings, setRatings] = useState<Rating[]>()
@@ -45,7 +47,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   useEffect(() => {
     if (!member) return
     const fail = (e: { code?: string }) => setProblem(reasonOf(e))
-    const stops = [watchFor(guest.name, setForMe, fail), watchHelped(setHelped, fail), watchRatings(setRatings, fail)]
+    const stops = [watchFor(guest.name, setForMe, fail), watchHelped(setHelped, fail), watchQueue(setQueue, fail), watchRatings(setRatings, fail)]
     return () => stops.forEach((stop) => stop())
   }, [member, guest.name])
 
@@ -72,6 +74,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const scores = scoresOf(ratings ?? [])
   const open = isOpen(party)
   const full = target.orders.length >= MAX_ORDERS
+  const blocked = waiting || !open || full
   const act = (work: Promise<void>) => {
     setProblem(undefined)
     work.catch((e) => setProblem(reasonOf(e)))
@@ -99,8 +102,8 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
         {feat && <p role="status" className="feat">{feat}</p>}
       </header>
       <div className="commandes">
-        <Mine title="Mes commandes" orders={visible(all)} ratings={myRatings} onCancel={(id) => act(cancel(id))} onRate={(o, stars) => act(rate(uid, o, stars))} />
-        {HELPED.map((n) => ({ n, orders: helped.filter((o) => o.name === n) })).filter((x) => x.orders.length > 0).map((x) => <Mine key={x.n} title={`Pour ${x.n}`} orders={visible(x.orders)} ratings={[]} onCancel={(id) => act(cancel(id))} />)}
+        <Mine title="Mes commandes" orders={visible(all)} queue={queue} ratings={myRatings} onCancel={(id) => act(cancel(id))} onRate={(o, stars) => act(rate(uid, o, stars))} />
+        {HELPED.map((n) => ({ n, orders: helped.filter((o) => o.name === n) })).filter((x) => x.orders.length > 0).map((x) => <Mine key={x.n} title={`Pour ${x.n}`} orders={visible(x.orders)} queue={queue} ratings={[]} onCancel={(id) => act(cancel(id))} />)}
       </div>
       <div className="cocktails">
       <p className="buttons" role="group" aria-label="Commander pour">
@@ -112,7 +115,10 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       {SECTIONS.map(({ title, recipes }) => (
         <section key={title}>
           <h2>{title}</h2>
-          {recipes.map((r) => <Drink key={r.id} recipe={r} score={scores[r.id]} blocked={waiting || !open || full} refused={SOFT_ONLY.includes(target.name) && standardDrinks(r) > 0} onOrder={() => order(r.id)} />)}
+          {recipes.map((r) => {
+            const refused = SOFT_ONLY.includes(target.name) && standardDrinks(r) > 0
+            return <Drink key={r.id} recipe={r} score={scores[r.id]} wait={blocked || refused ? undefined : waitFor(r, queue)} blocked={blocked} refused={refused} onOrder={() => order(r.id)} />
+          })}
         </section>
       ))}
       </div>

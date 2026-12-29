@@ -23,6 +23,9 @@ export const BAR_UID = 'bar'
 /** Connexions notées au plus par téléphone, comme dans les règles, et montrées au bar. */
 export const MAX_VISITS = 100
 
+/** Marge sur les temps de préparation, à sa demande : le bar n'est pas tenu par des pros. */
+export const SLACK = 1.5
+
 export const MAX_STARS = 5
 
 export const CODE_SIZE = 4
