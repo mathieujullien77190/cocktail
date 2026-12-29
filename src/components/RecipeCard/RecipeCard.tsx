@@ -1,0 +1,62 @@
+import Badge from '@/components/ui/Badge'
+import Glass from '@/components/ui/Glass'
+import Stepper from '@/components/ui/Stepper'
+import { COLOURS, MAX_GLASSES } from '@/constants'
+import { costOf, glassesFrom, ingredientOf, standardDrinks } from '@/helpers/calc'
+import { decimal, euros, glassWord, quantity } from '@/helpers/format'
+import { layersOf } from './helpers'
+import type { RecipeCardProps } from './types'
+
+export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProps) => {
+  const { price, partial } = costOf(recipe)
+  const drinks = standardDrinks(recipe)
+  const shown = Math.max(1, glasses)
+  return (
+    <article className="card" id={recipe.id}>
+      <header>
+        <Glass shape={recipe.shape} layers={layersOf(recipe)} id={recipe.id} />
+        <div>
+          <h3>{recipe.name}</h3>
+          <p className="muted">{recipe.kind} · {recipe.glass} · {recipe.method}</p>
+          <p className="facts">
+            <span><strong>{euros(price)}</strong> le verre{partial && ', sans ce qui n’a pas de prix'}</span>
+            <span>{drinks > 0 ? <><strong>{decimal(drinks)}</strong> verres standard d’alcool</> : <strong>Sans alcool</strong>}</span>
+          </p>
+        </div>
+        <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={MAX_GLASSES} onChange={onGlasses} />
+      </header>
+
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr><th>Ingrédient</th><th>1 verre</th><th>{glassWord(shown)}</th><th>Un paquet en fait</th></tr>
+          </thead>
+          <tbody>
+            {recipe.lines.map((line) => {
+              const item = ingredientOf(line.id)
+              const have = stock[line.id] ?? 0
+              return (
+                <tr key={line.id}>
+                  <td>
+                    {COLOURS[line.id] && <i className="dot" style={{ background: COLOURS[line.id] }} />}
+                    {item.name}
+                    {line.garnish && <small> déco</small>}
+                    {item.status !== 'found' && <> <Badge status={item.status} /></>}
+                    {have > 0 && <small className="have"> en réserve : {glassWord(glassesFrom(line, have))}</small>}
+                  </td>
+                  <td>{line.text ?? quantity(line.amount, item.unit)}</td>
+                  <td>{quantity(line.amount * shown, item.unit)}</td>
+                  <td>{item.pack ? <>{item.pack.about && '≈ '}{glassWord(glassesFrom(line, item.pack.size))} <small>({item.pack.label})</small></> : '—'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      {recipe.garnish && <p><strong>Déco :</strong> {recipe.garnish}</p>}
+      {recipe.warning && <p className="warning">{recipe.warning}</p>}
+    </article>
+  )
+}
