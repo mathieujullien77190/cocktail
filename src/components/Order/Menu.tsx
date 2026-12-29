@@ -94,7 +94,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const pay = (mineNow: Order) => {
     const passed = queue.filter((o) => o.status === 'todo' && o.at > mineNow.at).length
     setPaying(false)
-    setJoke(`💸 Merci pour les 100 € ! ${passed > 0 ? `Dans ta précipitation, tu as trébuché : tu viens de passer dernier de la file, derrière ${passed} commande${passed > 1 ? 's' : ''} de plus.` : 'Tu étais déjà dernier de la file. Tu le restes, mais avec 100 € de moins.'} (Pour rire : rien n’est débité.)`)
+    setJoke(`💸 Merci pour les 100 € ! ${passed > 0 ? `Dans ta précipitation, tu as trébuché : tu viens de passer dernier de la file, derrière ${passed} commande${passed > 1 ? 's' : ''} de plus.` : 'Tu étais déjà dernier de la file. Tu le restes, mais avec 100 € de moins.'}`)
     act(payToSkip(mineNow.id))
   }
   const order = (cocktail: string) => {

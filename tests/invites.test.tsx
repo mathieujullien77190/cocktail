@@ -186,7 +186,6 @@ describe('commander', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ paid: true, status: 'todo' }))
     expect(text()).toContain('tu viens de passer dernier de la file, derrière 1 commande de plus')
-    expect(text()).toContain('rien n’est débité')
     expect(text()).toContain('Haut fait débloqué : Pigeon de luxe')
     expect(mine().textContent).toContain('≈ 12 min')
     expect(screen.queryByRole('button', { name: 'Passer devant tout le monde' })).toBeNull()
