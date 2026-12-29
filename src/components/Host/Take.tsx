@@ -11,7 +11,6 @@ const DRINKS = [RECIPES.filter((r) => standardDrinks(r) === 0), RECIPES.filter((
 export const Take = ({ party, onSent, onError }: TakeProps) => {
   const [name, setName] = useState('')
   const [drink, setDrink] = useState('')
-  const [sent, setSent] = useState('')
   if (!party) return <section className="take"><p>Ouvre d’abord une soirée, dans Commandes.</p></section>
 
   const chosen = RECIPES.find((r) => r.id === drink)?.name
@@ -21,13 +20,12 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
     if (SOFT_ONLY.includes(who) && !isSoft(drink)) setDrink('')
   }
   const send = () => {
-    sendFor(name, party.code, drink).catch((e) => { setSent(''); onError(reasonOf(e)) })
-    setSent(`Envoyé : ${chosen} pour ${name}`)
+    sendFor(name, party.code, drink).catch((e) => onError(reasonOf(e)))
     setName('')
     setDrink('')
     onSent()
   }
-  const label = name && chosen ? `Commander : ${chosen} pour ${name}` : name || chosen ? (name ? `Pour ${name} : quel cocktail ?` : `${chosen} : pour qui ?`) : sent || 'Choisis qui et quoi'
+  const label = name && chosen ? `Commander : ${chosen} pour ${name}` : name || chosen ? (name ? `Pour ${name} : quel cocktail ?` : `${chosen} : pour qui ?`) : 'Choisis qui et quoi'
   return (
     <section className="take">
       <h2>Pour qui ?</h2>

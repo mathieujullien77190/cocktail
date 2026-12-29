@@ -180,7 +180,7 @@ describe('commander pour quelqu’un', () => {
     expect(button('Pour Titi : quel cocktail ?')).toBeTruthy()
     click('Daiquiri', take())
     click('Commander : Daiquiri pour Titi')
-    await screen.findByText('Envoyé : Daiquiri pour Titi')
+    await screen.findByText('Choisis qui et quoi')
     expect(document.querySelector('main')!.dataset.view).toBe('commandes')
     const [path] = fake.paths('orders')
     expect(path).toMatch(/^orders\/bar_[A-Za-z0-9]{20}$/)
@@ -200,14 +200,13 @@ describe('commander pour quelqu’un', () => {
     click('Ellanou', take())
     expect(button('Commander : Summertime pour Ellanou')).toBeTruthy()
   })
-  it('n’annonce pas « envoyé » si c’est refusé', async () => {
+  it('dit pourquoi si c’est refusé', async () => {
     await open()
     click('Titi', take())
     click('Daiquiri', take())
     fake.failNext('orders')
     click('Commander : Daiquiri pour Titi')
     await screen.findByRole('alert')
-    expect(text()).not.toContain('Envoyé')
   })
   it('oublie un onglet qui n’existe plus', async () => {
     localStorage.setItem(STORAGE.bar, '"bilan"')
