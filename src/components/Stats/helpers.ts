@@ -1,4 +1,4 @@
-import { BAR, FUN } from '@/constants'
+import { BAR, FUN, RECIPES } from '@/constants'
 import { decimal, euros, glassWord } from '@/helpers/format'
 import type { Stats } from '@/helpers/stats'
 import type { Fact } from './types'
@@ -23,6 +23,21 @@ export const factsOf = (s: Stats): Fact[] => {
   if (s.lemons + s.limes > 0) facts.push({ value: plural(s.lemons + s.limes, 'citron'), label: 'pressés ou pilés', joke: `${s.lemons} jaune${s.lemons > 1 ? 's' : ''}, ${s.limes} vert${s.limes > 1 ? 's' : ''}` })
   if (s.wait) facts.push({ value: minutes(s.wait.average), label: 'd’attente en moyenne', joke: `record du bar : ${minutes(s.wait.best)}` })
   if (s.rush) facts.push({ value: clock(s.rush.at), label: 'le quart d’heure de folie', joke: `${plural(s.rush.count, 'commande')} d’un coup` })
+  return facts
+}
+
+/** Les mêmes chiffres, pour une seule personne. */
+export const personalFacts = (s: Stats): Fact[] => {
+  const [favourite] = s.ranking
+  const facts: Fact[] = [
+    { value: glassWord(s.glasses), label: 'servis', joke: `dont ${s.soft} sans alcool` },
+    { value: `${s.ranking.length} sur ${RECIPES.length}`, label: 'cocktails de la carte goûtés' },
+    { value: euros(s.bar), label: 'au bar, à peu près', joke: `Ici : ${euros(s.cost)}. Économisé : ${euros(s.bar - s.cost)}` },
+    { value: `${decimal(s.litres * 100)} cl`, label: 'de liquide, en tout' },
+    { value: plural(s.cubes, 'glaçon'), label: 'utilisés' },
+  ]
+  if (favourite && favourite.count > 1) facts.push({ value: favourite.recipe.name, label: 'le préféré', joke: `${favourite.count} fois` })
+  if (s.wait) facts.push({ value: minutes(s.wait.average), label: 'd’attente en moyenne' })
   return facts
 }
 

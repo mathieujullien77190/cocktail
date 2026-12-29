@@ -55,6 +55,12 @@ const awardsOf = (served: Order[]): Award[] => {
   return awards
 }
 
+/** Commandes de chacun, par ordre alphabétique : jamais classées par verres bus. */
+export const byPerson = (orders: Order[]): { name: string; orders: Order[] }[] =>
+  [...new Set(orders.filter((o) => o.status === 'served').map((o) => o.name))]
+    .sort((a, b) => a.localeCompare(b, 'fr'))
+    .map((name) => ({ name, orders: orders.filter((o) => o.name === name) }))
+
 /** Bilan des verres servis. */
 export const statsOf = (orders: Order[]): Stats => {
   const served = orders.filter((o) => o.status === 'served' && recipeOf(o.cocktail))
@@ -67,7 +73,7 @@ export const statsOf = (orders: Order[]): Stats => {
   return {
     glasses: served.length,
     soft: sum((r) => (isSoft(r) ? 1 : 0)),
-    guests: new Set(served.map((o) => o.uid)).size,
+    guests: new Set(served.map((o) => o.name)).size,
     ranking,
     alcohol: sum(alcoholOf),
     cost: sum((r) => costOf(r).price),

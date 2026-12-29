@@ -14,6 +14,7 @@ export const CODE_SIZE = 4
 
 export const ORDER_STATUS: Record<OrderStatus, string> = { todo: 'À faire', ready: 'Prêt', served: 'Servi', cancelled: 'Annulée' }
 
+export const GUEST_VIEWS = [{ id: 'commandes', label: 'Carte' }, { id: 'bilan', label: 'Mon bilan' }]
 export const HOST_VIEWS = [{ id: 'commandes', label: 'Commandes' }, { id: 'bilan', label: 'Bilan' }]
 
 /** Prix d'un verre dans un bar : supposés, pour comparer. */

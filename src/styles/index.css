@@ -104,7 +104,7 @@ progress { display: block; width: 100%; height: 10px; accent-color: var(--good);
 .drink header { grid-template-columns: 74px 1fr; }
 .drink p { margin: 4px 0; }
 .drink .action { width: 100%; margin-top: 12px; }
-:is(.mine, .host) ul { padding: 0; list-style: none; }
+:is(.mine, .host, .bilan) ul { padding: 0; list-style: none; }
 .mine li, .queue > li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .mine .action { margin-left: auto; }
 .state.ready { color: var(--good); font-weight: 700; }
@@ -121,7 +121,7 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .tiles b { font: 700 1.6rem/1.2 Georgia, 'Times New Roman', serif; }
 .tiles small, .awards small { color: var(--muted); }
 .bilan h3 { font-size: 1.25rem; margin: 26px 0 8px; }
-.host .ranking { list-style: none; padding: 0; }
+.bilan .ranking { list-style: none; padding: 0; }
 .ranking li { display: grid; grid-template-columns: minmax(110px, 200px) 1fr 32px; gap: 10px; align-items: center; padding: 4px 0; }
 .ranking meter { width: 100%; }
 .awards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }

@@ -53,6 +53,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Invités sans compte : un pseudo choisi dans sa liste (`NAMES`), gardé dans l'appareil, puis deux boutons, Valider et Confirmer, à sa demande ; et le code de la soirée, dans le lien ou tapé.
 - Code : quatre chiffres différents, choisis au bar et changeables ; pavé de 0 à 9 où un chiffre touché se verrouille (`ui/Keypad`), à sa demande. Le code en cours n'est que dans la base.
 - Une seule commande à la fois, à sa demande : la suivante attend que la précédente soit prête. Les règles l'imposent, pas seulement le bouton.
+- Bilan aussi par personne, à sa demande : « Mon bilan » chez l'invité, le détail au bar, en ordre alphabétique (`Stats/Personal`).
 - Bilan : jamais de classement de qui boit le plus d'alcool, et garder le repère santé. Les prix de bar (`BAR`) sont supposés : le dire.
 - Avertissements d'alcool et d'œuf cru avant le bouton Commander ; sans alcool en premier.
 - Garde-fous, légers, à sa demande : 20 commandes par appareil, annulées comprises (une annulation n'efface pas) ; soirée fermée au bout de 24 h ; refuser, bloquer, nouveau code ; le bar lit 400 commandes au plus. Offre gratuite : 50 000 lectures et 20 000 écritures par jour, puis tout s'arrête, sans facture.

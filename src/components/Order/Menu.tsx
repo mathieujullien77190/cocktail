@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { MAX_ORDERS, RECIPES } from '@/constants'
+import { Personal } from '@/components/Stats'
+import Tabs from '@/components/ui/Tabs'
+import { GUEST_VIEWS, MAX_ORDERS, RECIPES } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
 import { cancel, isOpen, nextId, reasonOf, send, watchMine, watchParty } from '@/helpers/orders'
 import type { Order, Party } from '@/types'
@@ -17,6 +19,7 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
   const [party, setParty] = useState<Party>()
   const [mine, setMine] = useState<Order[]>()
   const [live, setLive] = useState(true)
+  const [view, setView] = useState(GUEST_VIEWS[0].id)
   const [problem, setProblem] = useState<string>()
 
   useEffect(() => watchParty(guest.code, (found) => (found ? setParty(found) : onLeave('Aucune soirée avec ce code.')), (e) => setProblem(reasonOf(e))), [guest.code])
@@ -38,7 +41,7 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
   }
 
   return (
-    <main className="order">
+    <main className="order" data-view={view}>
       <header className="top">
         <h1>Salut {guest.name}</h1>
         <p><button type="button" className="action" onClick={() => onLeave()}>Changer de pseudo ou de code</button></p>
@@ -46,6 +49,7 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
         {!open && <p role="status" className="problem">Le bar ne prend plus de commandes.</p>}
         {problem && <p role="alert" className="problem">{problem}</p>}
       </header>
+      <div className="commandes">
       {shown.length > 0 && <Mine orders={shown} onCancel={(id) => act(cancel(id))} />}
       {waiting && <p>Une commande à la fois : tu pourras recommander quand celle-ci sera prête.</p>}
       {full && <p role="status" className="problem">Tu as atteint {MAX_ORDERS} commandes, annulées comprises. Pour la suite, demande au bar.</p>}
@@ -56,6 +60,12 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
         </section>
       ))}
       <p className="muted">Une allergie ? Lis les ingrédients, et demande au bar en cas de doute.</p>
+      </div>
+      <section className="bilan">
+        <h2>Mon bilan</h2>
+        <Personal orders={mine} />
+      </section>
+      <Tabs tabs={GUEST_VIEWS} value={view} onChange={(id) => { setView(id); window.scrollTo(0, 0) }} />
     </main>
   )
 }

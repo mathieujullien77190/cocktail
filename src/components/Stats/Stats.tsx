@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { BAR } from '@/constants'
 import { decimal } from '@/helpers/format'
-import { statsOf } from '@/helpers/stats'
+import { byPerson, statsOf } from '@/helpers/stats'
 import { averageDrinks, factsOf, reportText } from './helpers'
+import { Personal } from './Personal'
+import { Tiles } from './Tiles'
 import type { StatsProps } from './types'
 
 /** Bilan de la soirée, en direct : seulement les verres servis. */
@@ -15,9 +17,7 @@ export const Stats = ({ orders }: StatsProps) => {
   return (
     <section className="bilan">
       <h2>Bilan</h2>
-      <ul className="tiles">
-        {factsOf(stats).map(({ value, label, joke }) => <li key={label}><b>{value}</b><span>{label}</span>{joke && <small>{joke}</small>}</li>)}
-      </ul>
+      <Tiles facts={factsOf(stats)} />
 
       <h3>Classement des cocktails</h3>
       <ol className="ranking">
@@ -27,6 +27,9 @@ export const Stats = ({ orders }: StatsProps) => {
       </ol>
 
       {stats.awards.length > 0 && <><h3>Remise des prix</h3><ul className="awards">{stats.awards.map((a) => <li key={a.title}><small>{a.title}</small><b>{a.name}</b><span>{a.why}</span></li>)}</ul></>}
+
+      <h3>Par personne</h3>
+      {byPerson(orders).map((p) => <details key={p.name}><summary>{p.name}</summary><Personal orders={p.orders} /></details>)}
 
       {stats.bottles.length > 0 && <><h3>Bouteilles vidées</h3><ul>{stats.bottles.map((b) => <li key={b.name}>{b.name} : {decimal(b.count)}</li>)}</ul></>}
 

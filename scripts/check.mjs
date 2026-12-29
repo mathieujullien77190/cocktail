@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { BAR, NAMES, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
 import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf, withNew } from '../src/helpers/calc.ts'
-import { statsOf, strongRank } from '../src/helpers/stats.ts'
+import { byPerson, statsOf, strongRank } from '../src/helpers/stats.ts'
 
 const ids = INGREDIENTS.map((i) => i.id)
 assert.equal(new Set(ids).size, ids.length, 'identifiant en double')
@@ -46,6 +46,7 @@ assert.equal(stats.awards.find((a) => a.title === 'Patience en or').name, 'bob')
 assert.equal(strongRank(night[3], night), 2)
 assert.equal(strongRank(night[1], night), 0)
 assert.equal(statsOf([]).glasses, 0)
+assert.deepEqual(byPerson(night).map((p) => [p.name, statsOf(p.orders).glasses]), [['ana', 2], ['bob', 1]])
 
 for (const r of RECIPES) console.log(r.name, costOf(r).price.toFixed(2), '€', standardDrinks(r).toFixed(1), 'verre(s) standard')
 console.log('Départ :', totalOf(shoppingOf(START_GLASSES, AT_HOME)).toFixed(2), '€')
