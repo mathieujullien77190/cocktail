@@ -6,8 +6,11 @@ export type Status = 'found' | 'swap' | 'missing'
 /** Ce qu'on achète : `size` est compté dans l'unité de l'ingrédient. `about` : contenu estimé, pas lu sur le site. */
 export type Pack = { name: string; size: number; price: number; label: string; about?: boolean }
 
+export type Aisle = 'Alcools' | 'Jus et sirops' | 'Fruits et légumes' | 'Épicerie' | 'Ailleurs'
+
 export type Ingredient = {
   id: string
+  aisle: Aisle
   name: string
   unit: Unit
   status: Status

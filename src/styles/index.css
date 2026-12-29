@@ -45,16 +45,12 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-size: .85rem; font-weight: 600; }
 td small { color: var(--muted); }
-.note { display: block; max-width: 46ch; }
 td small.have { color: var(--good); }
 .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--muted); margin-right: 8px; }
 .badge { font-size: .78rem; font-weight: 600; white-space: nowrap; border: 1px solid; border-radius: 99px; padding: 1px 8px; color: var(--good); }
 .badge.swap { color: var(--warn); }
 .badge.missing { color: var(--accent); }
 .warning { border: 1px solid var(--warn); border-radius: 8px; padding: 10px 12px; }
-.total { font-size: 1.15rem; margin: 0; }
-.total strong { font-size: 1.8rem; }
-.done { opacity: .5; text-decoration: line-through; }
 input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--good); }
 /* Avec alcool : gris clair ; sans alcool : bleu. */
 .card, nav a.strong { background: var(--strong-paper); border-color: var(--strong); }
@@ -63,9 +59,41 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--good); }
 #sans-alcool h2, .card.soft h3, nav a.soft, nav a.soft b { color: var(--soft); }
 .soft-tag { background: var(--soft); color: var(--card); border-radius: 99px; padding: 2px 12px; }
 footer { margin-top: 40px; color: var(--muted); }
-@media (max-width: 600px) {
+/* Liste de courses */
+.progress { position: sticky; top: 0; z-index: 1; background: var(--paper); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.progress p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin: 0 0 6px; }
+progress { display: block; width: 100%; height: 10px; accent-color: var(--good); }
+.aisle h3 { font-size: 1.2rem; margin: 22px 0 6px; }
+.aisle ul { list-style: none; margin: 0; padding: 0; }
+.aisle li { border-bottom: 1px solid var(--line); padding: 6px 0; }
+.aisle label { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; min-height: 56px; cursor: pointer; }
+.aisle input { width: 28px; height: 28px; margin: 0; }
+.what > span:not(.badge) { display: block; }
+.aisle small { color: var(--muted); }
+.price { font-variant-numeric: tabular-nums; font-weight: 600; }
+.more { padding-left: 42px; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: .9rem; }
+.more small { max-width: 70ch; }
+.taken { opacity: .55; }
+.taken .what b, .taken .what > span { text-decoration: line-through; }
+.taken .more { display: none; }
+.tabs { display: none; }
+
+@media (max-width: 700px) {
+  main { padding: 14px 14px calc(90px + env(safe-area-inset-bottom)); }
+  h2 { font-size: 1.6rem; margin-top: 24px; }
+  nav { display: none; }
+  .quick button { min-width: 44px; min-height: 44px; }
+  .card { padding: 14px; }
   .card header { grid-template-columns: 56px 1fr; }
   .glass { width: 56px; }
   .stepper { grid-column: 1 / -1; }
+  .stepper button { width: 52px; height: 48px; font-size: 1.3rem; }
+  /* « Un paquet en fait » : sur grand écran seulement. */
+  .card th:last-child, .card td:last-child { display: none; }
+  th, td { font-size: .92rem; }
+  [data-view='courses'] :is(.top, .recipes), [data-view='recettes'] #courses { display: none; }
+  #courses h2 { margin-top: 4px; }
+  .tabs { position: fixed; inset: auto 0 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+  .tabs button { min-height: 50px; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

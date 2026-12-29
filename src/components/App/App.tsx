@@ -1,6 +1,7 @@
 import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
-import { AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE } from '@/constants'
+import Tabs from '@/components/ui/Tabs'
+import { AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
 import { shoppingOf, standardDrinks } from '@/helpers/calc'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
@@ -12,12 +13,16 @@ const SECTIONS = [
 
 export const App = () => {
   const [glasses, setGlasses] = useStored<Counts>(STORAGE.glasses, START_GLASSES)
-  const [done, setDone] = useStored<string[]>(STORAGE.done, [])
+  const [done, setDone] = useStored<Counts>(STORAGE.done, {})
+  const [view, setView] = useStored(STORAGE.view, VIEWS[0].id)
   const all = (n: number) => setGlasses(Object.fromEntries(RECIPES.map((r) => [r.id, n])))
-  const toggle = (id: string) => setDone(done.includes(id) ? done.filter((d) => d !== id) : [...done, id])
+  const show = (id: string) => {
+    setView(id)
+    window.scrollTo(0, 0)
+  }
 
   return (
-    <main>
+    <main data-view={view}>
       <header className="top">
         <h1>Cocktails</h1>
         <p>Choisis combien de verres tu veux de chacun : les quantités et les courses suivent.</p>
@@ -30,18 +35,19 @@ export const App = () => {
         </p>
       </header>
       {SECTIONS.map(({ id, title, recipes }) => (
-        <section key={id} id={id}>
+        <section key={id} id={id} className="recipes">
           <h2>{title}</h2>
           {recipes.map((r) => (
             <RecipeCard key={r.id} recipe={r} glasses={glasses[r.id] ?? 0} stock={AT_HOME} onGlasses={(n) => setGlasses({ ...glasses, [r.id]: n })} />
           ))}
         </section>
       ))}
-      <Shopping list={shoppingOf(glasses, AT_HOME)} done={done} onDone={toggle} />
+      <Shopping list={shoppingOf(glasses, AT_HOME)} done={done} onDone={setDone} />
       <footer>
         <p>Le signe ≈ marque une estimation : jus d’un citron, tranches d’une orange, framboises d’une barquette. Un verre standard contient 10 g d’alcool pur.</p>
         <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Pas pour les mineurs, ni avant de conduire.</p>
       </footer>
+      <Tabs tabs={VIEWS} value={view} onChange={show} />
     </main>
   )
 }

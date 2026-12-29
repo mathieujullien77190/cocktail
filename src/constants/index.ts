@@ -1,10 +1,16 @@
-import type { Counts, Status } from '../types/index.ts'
+import type { Aisle, Counts, Status } from '../types/index.ts'
 import { RECIPES } from './recipes.ts'
 
 export * from './ingredients.ts'
 export * from './recipes.ts'
 
-export const STORAGE = { glasses: 'cocktail.glasses.2', done: 'cocktail.done' }
+export const STORAGE = { glasses: 'cocktail.glasses.2', done: 'cocktail.done.2', view: 'cocktail.view' }
+
+/** Rayons, dans l'ordre de la liste. */
+export const AISLES: Aisle[] = ['Fruits et légumes', 'Épicerie', 'Jus et sirops', 'Alcools', 'Ailleurs']
+
+/** Les deux vues sur téléphone ; sur grand écran, tout se suit. */
+export const VIEWS = [{ id: 'courses', label: 'Courses' }, { id: 'recettes', label: 'Recettes' }]
 
 export const MAX_GLASSES = 50
 
