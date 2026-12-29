@@ -14,7 +14,7 @@ export const Password = ({ uid }: PasswordProps) => {
     <main className="entry">
       <h1>Bar</h1>
       <form onSubmit={(e) => { e.preventDefault(); join() }}>
-        <label>Mot de passe du bar<input type="password" value={password} autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} /></label>
+        <label>Mot de passe du bar<input type="text" value={password} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} onChange={(e) => setPassword(e.target.value)} /></label>
         <button type="submit" className="action main" disabled={password === ''}>Voir les commandes</button>
         {problem && <p role="alert" className="problem">{problem}</p>}
       </form>
