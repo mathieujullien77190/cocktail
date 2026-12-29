@@ -1,5 +1,5 @@
 import { BAR, FUN, INGREDIENTS, RECIPES } from '../constants/index.ts'
-import type { Counts, Order, Recipe } from '../types/index.ts'
+import type { Counts, Order, Rating, Recipe } from '../types/index.ts'
 import { alcoholOf, costOf, needOf, totalIce } from './calc.ts'
 
 const QUARTER = 15 * 60_000
@@ -54,11 +54,19 @@ const awardsOf = (served: Order[]): Award[] => {
   return awards
 }
 
-/** Commandes de chacun, par ordre alphabétique : jamais classées par verres bus. */
-export const byPerson = (orders: Order[]): { name: string; orders: Order[] }[] =>
-  [...new Set(orders.filter((o) => o.status === 'served').map((o) => o.name))]
-    .sort((a, b) => a.localeCompare(b, 'fr'))
-    .map((name) => ({ name, orders: orders.filter((o) => o.name === name) }))
+/** Classement au nombre de verres servis, avec ou sans alcool ; à égalité, même rang. */
+export const leaderboard = (orders: Order[]): { name: string; count: number; rank: number }[] => {
+  const counts = Object.entries(tally(orders.filter((o) => o.status === 'served').map((o) => o.name)))
+  return counts
+    .map(([name, count]) => ({ name, count, rank: 1 + counts.filter(([, other]) => other > count).length }))
+    .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'fr'))
+}
+
+export type Score = { average: number; count: number }
+
+/** Note moyenne par cocktail. */
+export const scoresOf = (ratings: Rating[]): Record<string, Score> =>
+  Object.fromEntries(Object.entries(tally(ratings.map((r) => r.cocktail))).map(([id, count]) => [id, { count, average: ratings.reduce((sum, r) => sum + (r.cocktail === id ? r.stars : 0), 0) / count }]))
 
 /** Bilan des verres servis. */
 export const statsOf = (orders: Order[]): Stats => {

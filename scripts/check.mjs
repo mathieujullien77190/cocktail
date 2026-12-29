@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { BAR, NAMES, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
 import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf, withNew } from '../src/helpers/calc.ts'
-import { byPerson, statsOf, strongRank } from '../src/helpers/stats.ts'
+import { achievementsOf } from '../src/helpers/achievements.ts'
+import { leaderboard, scoresOf, statsOf, strongRank } from '../src/helpers/stats.ts'
 
 const ids = INGREDIENTS.map((i) => i.id)
 assert.equal(new Set(ids).size, ids.length, 'identifiant en double')
@@ -46,7 +47,13 @@ assert.equal(stats.awards.find((a) => a.title === 'Patience en or').name, 'bob')
 assert.equal(strongRank(night[3], night), 2)
 assert.equal(strongRank(night[1], night), 0)
 assert.equal(statsOf([]).glasses, 0)
-assert.deepEqual(byPerson(night).map((p) => [p.name, statsOf(p.orders).glasses]), [['ana', 2], ['bob', 1]])
+assert.deepEqual(leaderboard(night), [{ name: 'ana', count: 2, rank: 1 }, { name: 'bob', count: 1, rank: 2 }])
+const note = (cocktail, stars, uid = 'ana') => ({ uid, name: uid, cocktail, stars })
+assert.deepEqual(scoresOf([note('daiquiri', 5), note('daiquiri', 2, 'bob')]), { daiquiri: { count: 2, average: 3.5 } })
+const feats = (orders, ratings) => achievementsOf(orders, ratings).filter((a) => a.done).map((a) => a.id)
+assert.deepEqual(feats([], []), [])
+assert(feats([], ['daiquiri', 'planteur', 'summertime'].map((c) => note(c, 5))).includes('perfect'))
+assert(!feats([], [note('daiquiri', 5), note('planteur', 5), note('summertime', 4)]).includes('perfect'))
 
 for (const r of RECIPES) console.log(r.name, costOf(r).price.toFixed(2), '€', standardDrinks(r).toFixed(1), 'verre(s) standard')
 console.log('Départ :', totalOf(shoppingOf(START_GLASSES, AT_HOME)).toFixed(2), '€')

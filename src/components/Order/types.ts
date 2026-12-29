@@ -1,4 +1,5 @@
-import type { Order, Recipe } from '@/types'
+import type { Score } from '@/helpers/stats'
+import type { Order, Rating, Recipe } from '@/types'
 
 export type Guest = { name: string; code: string }
 
@@ -6,6 +7,6 @@ export type EntryProps = { guest: Guest; problem?: string; /** Faux si la connex
 
 export type MenuProps = { uid: string; guest: Guest; onLeave: (problem?: string) => void }
 
-export type DrinkProps = { recipe: Recipe; blocked: boolean; onOrder: () => void }
+export type DrinkProps = { recipe: Recipe; score?: Score; blocked: boolean; onOrder: () => void }
 
-export type MineProps = { orders: Order[]; onCancel: (id: string) => void }
+export type MineProps = { orders: Order[]; ratings: Rating[]; onCancel: (id: string) => void; onRate: (order: Order, stars: number) => void }

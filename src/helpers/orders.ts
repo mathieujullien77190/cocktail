@@ -1,7 +1,7 @@
 import { signInAnonymously } from 'firebase/auth'
 import { collection, deleteDoc, deleteField, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch, type DocumentData, type DocumentSnapshot, type Query } from 'firebase/firestore'
 import { BAR_UID, MAX_SHOWN, PARTY_HOURS } from '@/constants'
-import type { Blocked, Order, OrderStatus, Party } from '@/types'
+import type { Blocked, Order, OrderStatus, Party, Rating } from '@/types'
 import { firebase } from './firebase'
 
 type Stop = () => void
@@ -27,6 +27,8 @@ const watch = (source: Query, onOrders: OnOrders, onError: Fail): Stop =>
 
 const orders = () => collection(firebase().db, 'orders')
 const parties = () => collection(firebase().db, 'parties')
+const ratings = () => collection(firebase().db, 'ratings')
+const members = () => collection(firebase().db, 'members')
 const blocked = () => collection(firebase().db, 'blocked')
 
 /** Comme dans les règles : une soirée se ferme seule au bout d'un jour. */
@@ -54,6 +56,20 @@ export const watchParty = (code: string, onParty: (party: Party | null) => void,
   }, onError)
 
 export const watchMine = (uid: string, onOrders: OnOrders, onError: Fail): Stop => watch(query(orders(), where('uid', '==', uid)), onOrders, onError)
+
+/** Le bon code donne accès aux commandes et aux notes de la soirée. */
+export const joinParty = (uid: string, code: string): Promise<void> => setDoc(doc(members(), uid), { code })
+
+/** Ce que le bar a commandé pour ce pseudo. */
+export const watchFor = (name: string, onOrders: OnOrders, onError: Fail): Stop =>
+  watch(query(orders(), where('uid', '==', BAR_UID), where('name', '==', name), limit(MAX_SHOWN)), onOrders, onError)
+
+export const watchRatings = (onRatings: (list: Rating[]) => void, onError: Fail): Stop =>
+  onSnapshot(query(ratings(), limit(MAX_SHOWN)), (snap) => onRatings(snap.docs.map((d) => d.data() as Rating)), onError)
+
+/** Une note par cocktail et par appareil, changeable. Les règles vérifient que ce verre a été servi. */
+export const rate = (uid: string, order: Order, stars: number): Promise<void> =>
+  setDoc(doc(ratings(), `${uid}_${order.cocktail}`), { uid, name: order.name, cocktail: order.cocktail, stars, order: order.id })
 
 /** Commandes numérotées à la suite : les règles vérifient que celle d'avant est servie ou annulée. */
 export const nextId = (uid: string, mine: Order[]): string => `${uid}_${Math.max(0, ...mine.map((o) => Number(o.id.split('_')[1]))) + 1}`
@@ -107,10 +123,10 @@ export const block = async (order: Order): Promise<void> => {
 
 export const unblock = (uid: string): Promise<void> => deleteDoc(doc(blocked(), uid))
 
-/** Efface la soirée : son code d'abord, pour que plus rien n'arrive, puis les commandes et les prénoms. */
+/** Efface la soirée : son code d'abord, pour que plus rien n'arrive, puis les commandes, les notes et les pseudos. */
 export const eraseParty = async (): Promise<void> => {
   const { db } = firebase()
-  for (const source of [parties(), orders(), blocked()]) {
+  for (const source of [parties(), orders(), ratings(), members(), blocked()]) {
     const { docs } = await getDocs(source)
     for (let i = 0; i < docs.length; i += BATCH) {
       const batch = writeBatch(db)

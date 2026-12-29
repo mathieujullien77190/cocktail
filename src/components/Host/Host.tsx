@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import Stats from '@/components/Stats'
 import Tabs from '@/components/ui/Tabs'
 import { HOST_VIEWS, STORAGE } from '@/constants'
 import { enter, reasonOf, watchBlocked, watchHost, watchOrders, watchParties } from '@/helpers/orders'
@@ -21,7 +20,8 @@ export const Host = () => {
   const [blocked, setBlocked] = useState<Blocked[]>([])
   const [live, setLive] = useState(true)
   const [problem, setProblem] = useState<string>()
-  const [view, setView] = useStored(STORAGE.bar, HOST_VIEWS[0].id)
+  const [stored, setView] = useStored(STORAGE.bar, HOST_VIEWS[0].id)
+  const view = HOST_VIEWS.some((v) => v.id === stored) ? stored : HOST_VIEWS[0].id
   const uid = user?.uid
 
   useEffect(() => {
@@ -56,7 +56,6 @@ export const Host = () => {
         <BlockedList list={blocked} onError={setProblem} />
       </div>
       <Take party={party} onError={setProblem} />
-      <Stats orders={orders} />
       <Tabs tabs={HOST_VIEWS} value={view} onChange={(id) => { setView(id); window.scrollTo(0, 0) }} />
     </main>
   )

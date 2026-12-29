@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { initializeApp } from 'firebase/app'
 import { connectAuthEmulator, getAuth, signInAnonymously } from 'firebase/auth'
-import { collection, connectFirestoreEmulator, deleteDoc, deleteField, doc, getDoc, getDocs, getFirestore, query, serverTimestamp, setDoc, setLogLevel, terminate, updateDoc, where } from 'firebase/firestore'
+import { collection, connectFirestoreEmulator, deleteDoc, deleteField, doc, getDoc, getDocs, getFirestore, limit, query, serverTimestamp, setDoc, setLogLevel, terminate, updateDoc, where } from 'firebase/firestore'
 
 setLogLevel('silent')
 const PROJECT = 'demo-cocktail'
@@ -52,7 +52,18 @@ await no(put(ana, 1), 'une commande ne se change pas')
 await no(updateDoc(at(ana, `${ana.uid}_1`), { status: 'taken' }), 'l’invité ne change pas l’état')
 await no(getDoc(at(bob, `${ana.uid}_1`)), 'pas la commande d’un autre')
 await no(deleteDoc(at(bob, `${ana.uid}_1`)), 'pas d’annulation pour un autre')
-await no(getDocs(collection(ana.db, 'orders')), 'pas toutes les commandes')
+const some = (who, name) => getDocs(query(collection(who.db, name), limit(400)))
+const join = (who, code, uid = who.uid) => setDoc(doc(who.db, 'members', uid), { code })
+await no(some(ana, 'orders'), 'pas les commandes des autres sans le code')
+await no(some(ana, 'ratings'), 'ni les notes')
+await no(join(ana, '9999'), 'mauvais code')
+await no(join(bob, CODE, ana.uid), 'pas pour un autre')
+await join(ana, CODE)
+assert.equal((await some(ana, 'orders')).size, 1)
+await no(getDocs(collection(ana.db, 'orders')), 'jamais sans limite')
+await no(some(bob, 'orders'), 'le code donné par un autre ne compte pas')
+const star = (who, order, more = {}) => setDoc(doc(who.db, 'ratings', `${who.uid}_daiquiri`), { uid: who.uid, name: 'Ana', cocktail: 'daiquiri', stars: 5, order, ...more })
+await no(star(ana, `${ana.uid}_1`), 'pas de note avant le service')
 assert.equal((await getDocs(query(collection(ana.db, 'orders'), where('uid', '==', ana.uid)))).size, 1)
 await no(deleteDoc(at(ana, `${ana.uid}_1`)), 'une commande ne s’efface pas, elle s’annule')
 await no(updateDoc(at(bob, `${ana.uid}_1`), { status: 'cancelled' }), 'pas d’annulation pour un autre')
@@ -66,6 +77,12 @@ await no(updateDoc(at(ana, `${ana.uid}_2`), { status: 'cancelled' }), 'trop tard
 await no(put(ana, 3), 'prise, mais pas servie')
 await no(updateDoc(at(host, `${ana.uid}_2`), { status: 'served' }), 'servi sans heure')
 await updateDoc(at(host, `${ana.uid}_2`), { status: 'served', servedAt: serverTimestamp() })
+for (const [why, more] of Object.entries({ 'six étoiles': { stars: 6 }, 'zéro étoile': { stars: 0 }, 'demi-étoile': { stars: 2.5 }, 'autre cocktail': { cocktail: 'planteur' }, 'autre pseudo': { name: 'Bob' }, 'pour un autre': { uid: bob.uid } })) await no(star(ana, `${ana.uid}_2`, more), why)
+await star(ana, `${ana.uid}_2`)
+await star(ana, `${ana.uid}_2`, { stars: 2 })
+await join(bob, CODE)
+await no(star(bob, `${ana.uid}_2`), 'pas le verre d’un autre')
+assert.equal((await some(bob, 'ratings')).size, 1)
 await put(ana, 3)
 await updateDoc(at(host, `${ana.uid}_2`), { status: 'taken', servedAt: deleteField() })
 
@@ -94,8 +111,10 @@ await no(put(bob, 2), 'soirée d’hier')
 await updateDoc(doc(host.db, 'parties', CODE), { open: true, at: serverTimestamp() })
 await put(bob, 2)
 await no(setDoc(doc(host.db, 'parties', 'ABC234'), { open: true, at: serverTimestamp() }), 'quatre chiffres')
-for (const d of (await getDocs(collection(host.db, 'orders'))).docs) await deleteDoc(d.ref)
+for (const name of ['orders', 'ratings']) for (const d of (await getDocs(collection(host.db, name))).docs) await deleteDoc(d.ref)
 await deleteDoc(doc(host.db, 'parties', CODE))
+await no(some(ana, 'orders'), 'l’ancien code ne donne plus rien')
+for (const d of (await getDocs(collection(host.db, 'members'))).docs) await deleteDoc(d.ref)
 
 console.log('Règles : tout est bon')
 await Promise.all([ana, bob, host].map((w) => terminate(w.db)))

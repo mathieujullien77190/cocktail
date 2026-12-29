@@ -1,6 +1,12 @@
-import type { Order } from '@/types'
+import type { Order, Rating } from '@/types'
 
-export type StatsProps = { orders: Order[] }
+export type PersonalProps = { orders: Order[] }
+
+export type StatsProps = { orders: Order[]; ratings: Rating[] }
+
+export type AchievementsProps = StatsProps
+
+export type PartyStatsProps = { shown: boolean; ratings: Rating[]; onError: (text: string) => void }
 
 export type TilesProps = { facts: Fact[] }
 

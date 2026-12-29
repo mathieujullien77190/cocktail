@@ -56,6 +56,9 @@ export type OrderStatus = 'todo' | 'taken' | 'served' | 'cancelled'
 /** Une commande : un verre. Heures en millisecondes ; `pending` : pas encore reçue par le serveur. */
 export type Order = { id: string; uid: string; name: string; cocktail: string; status: OrderStatus; at: number; servedAt?: number; pending: boolean }
 
+/** La note d'un invité pour un cocktail, de 1 à 5. */
+export type Rating = { uid: string; name: string; cocktail: string; stars: number }
+
 export type Blocked = { uid: string; name: string }
 
 export type Party = { code: string; open: boolean; at: number }

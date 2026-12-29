@@ -8,6 +8,39 @@ service cloud.firestore {
     function signed() { return request.auth != null; }
     function isHost() { return signed() && exists(/databases/$(db)/documents/hosts/$(request.auth.uid)); }
 
+    // Un invité qui a donné le bon code voit les commandes et les notes de la soirée. Un nouveau code le fait ressortir.
+    function isMember() {
+      return signed() && exists(/databases/$(db)/documents/members/$(request.auth.uid))
+        && exists(/databases/$(db)/documents/parties/$(get(/databases/$(db)/documents/members/$(request.auth.uid)).data.code));
+    }
+
+    match /members/{uid} {
+      allow read, delete: if isHost();
+      allow create, update: if signed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['code']) && request.resource.data.code is string
+        && request.resource.data.code.matches('[0-9]{4}')
+        && exists(/databases/$(db)/documents/parties/$(request.resource.data.code));
+    }
+
+    // Une note par cocktail et par appareil, seulement pour un verre servi à ce pseudo.
+    match /ratings/{id} {
+      function note() { return request.resource.data; }
+      function tasted() {
+        let glass = get(/databases/$(db)/documents/orders/$(note().order)).data;
+        return glass.status == 'served' && glass.cocktail == note().cocktail && glass.name == note().name
+          && glass.uid in [request.auth.uid, 'bar'];
+      }
+      allow list: if isHost() || (isMember() && request.query.limit <= 400);
+      allow create, update: if isMember()
+        && note().keys().hasOnly(['uid', 'name', 'cocktail', 'stars', 'order'])
+        && note().keys().hasAll(['uid', 'name', 'cocktail', 'stars', 'order'])
+        && note().uid == request.auth.uid && note().cocktail is string && id == request.auth.uid + '_' + note().cocktail
+        && note().stars is int && note().stars >= 1 && note().stars <= 5
+        && note().order is string && note().order.matches('[A-Za-z0-9]+_[A-Za-z0-9]+')
+        && tasted();
+      allow delete: if isHost();
+    }
+
     match /hosts/{uid} {
       allow get: if signed() && request.auth.uid == uid;
       allow create: if signed() && request.auth.uid == uid
@@ -42,7 +75,8 @@ service cloud.firestore {
         return party.open == true && request.time < party.at + duration.value(24, 'h');
       }
 
-      allow read: if signed() && (resource.data.uid == request.auth.uid || isHost());
+      allow get: if signed() && (resource.data.uid == request.auth.uid || isHost());
+      allow list: if signed() && (resource.data.uid == request.auth.uid || isHost() || (isMember() && request.query.limit <= 400));
 
       // Une seule commande à la fois : elles sont numérotées, et celle d'avant doit être servie ou annulée.
       function number() { return int(id.split('_')[1]); }

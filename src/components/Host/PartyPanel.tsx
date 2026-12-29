@@ -48,7 +48,7 @@ export const PartyPanel = ({ party, onError }: PartyPanelProps) => {
       )}
       {sure && (
         <p className="problem">
-          Toutes les commandes, les pseudos et le bilan disparaissent pour de bon. Copie le bilan avant si tu veux le garder.{' '}
+          Toutes les commandes, les pseudos, les notes et les stats disparaissent pour de bon. Pour garder le bilan, copie-le avant : page des invités, onglet Stats.{' '}
           <button type="button" className="action" onClick={() => { setSure(false); act(eraseParty()) }}>Oui, tout effacer</button>{' '}
           <button type="button" className="action" onClick={() => setSure(false)}>Garder</button>
         </p>

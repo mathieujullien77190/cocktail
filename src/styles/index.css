@@ -129,6 +129,18 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .bilan .ranking { list-style: none; padding: 0; }
 .ranking li { display: grid; grid-template-columns: minmax(110px, 200px) 1fr 32px; gap: 10px; align-items: center; padding: 4px 0; }
 .ranking meter { width: 100%; }
+.people { list-style: none; padding: 0; }
+.people li { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.stars { display: flex; flex-basis: 100%; }
+.stars button { width: 44px; font-weight: 400; min-height: 44px; padding: 0; font-size: 1.7rem; line-height: 1; background: none; border: 0; color: var(--line); }
+.stars button.on { color: #c77700; font-weight: 400; }
+.feats { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.feats li { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 104px; padding: 10px 6px; text-align: center; border: 1px solid var(--line); border-radius: 10px; }
+.feats span { font-size: 2rem; line-height: 1.2; filter: grayscale(1); opacity: .35; }
+.feats .done { border-color: #c77700; }
+.feats .done span { filter: none; opacity: 1; }
+.feats small { color: var(--muted); }
+.feat { padding: 10px 14px; border: 1px solid #c77700; border-radius: 8px; font-weight: 700; }
 .awards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
 @media (max-width: 700px) {
