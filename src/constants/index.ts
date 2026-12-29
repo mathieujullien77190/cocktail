@@ -3,7 +3,7 @@ import type { Counts, Status } from '../types/index.ts'
 export * from './ingredients.ts'
 export * from './recipes.ts'
 
-export const STORAGE = { glasses: 'cocktail.glasses', stock: 'cocktail.stock', done: 'cocktail.done' }
+export const STORAGE = { glasses: 'cocktail.glasses', done: 'cocktail.done' }
 
 export const MAX_GLASSES = 50
 
@@ -13,7 +13,7 @@ export const EACH = Array.from({ length: 13 }, (_, n) => n)
 export const START_GLASSES: Counts = { amarillo: 4, '1862': 4, summertime: 4, 'bloody-mary': 4, 'clover-club': 4 }
 
 /** Bouteilles déjà à la maison : ce qu'il reste est estimé sur photo. */
-export const START_STOCK: Counts = { vermouth: 65, gin: 30 }
+export const AT_HOME: Counts = { vermouth: 65, gin: 30 }
 
 export const STATUS: Record<Status, string> = { found: 'Trouvé', season: 'Hors saison', swap: 'Remplacé', missing: 'Pas trouvé' }
 

@@ -50,7 +50,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
           <p><button type="button" className="action" onClick={copy}>Copier la liste</button> <span role="status">{copied}</span></p>
         </>
       )}
-      {ready.length > 0 && <p>Déjà assez chez toi : {ready.map((b) => b.ingredient.name).join(', ')}.</p>}
+      {ready.length > 0 && <p>Déjà assez chez toi : {ready.map((b) => `${b.ingredient.name} (environ ${quantity(b.stock, b.ingredient.unit)})`).join(', ')}.</p>}
     </section>
   )
 }
