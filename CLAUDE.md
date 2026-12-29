@@ -40,7 +40,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 ### Affichage
 
 - Fond blanc, thème clair seulement. Deux sections : avec alcool en gris très clair, sans alcool en bleu.
-- 8 verres de chaque au départ ; « De chaque » va de 0 à 12, et le choix reste allumé.
+- 8 verres de chaque au départ ; « De chaque » va de 0 à 12, de 2 en 2, et le choix reste allumé.
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
-- Téléphone, sous 700 px : deux vues, Courses d'abord. Grandes lignes à toucher, sans défilement de côté.
+- Téléphone, sous 700 px : deux vues, Recettes d'abord, puis Courses, à sa demande. Grandes lignes à toucher, sans défilement de côté.
 - Verres et coches restent dans le navigateur (`STORAGE`). Une coche garde le nombre de paquets pris : s'il en faut plus, la ligne se décoche. Changer la forme d'une donnée : changer sa clé.

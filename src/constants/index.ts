@@ -4,18 +4,18 @@ import { RECIPES } from './recipes.ts'
 export * from './ingredients.ts'
 export * from './recipes.ts'
 
-export const STORAGE = { glasses: 'cocktail.glasses.2', done: 'cocktail.done.2', view: 'cocktail.view' }
+export const STORAGE = { glasses: 'cocktail.glasses.2', done: 'cocktail.done.2', view: 'cocktail.view.2' }
 
 /** Rayons, dans l'ordre de la liste. */
 export const AISLES: Aisle[] = ['Fruits et légumes', 'Épicerie', 'Jus et sirops', 'Alcools', 'Ailleurs']
 
 /** Les deux vues sur téléphone ; sur grand écran, tout se suit. */
-export const VIEWS = [{ id: 'courses', label: 'Courses' }, { id: 'recettes', label: 'Recettes' }]
+export const VIEWS = [{ id: 'recettes', label: 'Recettes' }, { id: 'courses', label: 'Courses' }]
 
 export const MAX_GLASSES = 50
 
-/** Choix rapides, pareils pour toutes les recettes : de 0 à 12 verres. */
-export const EACH = Array.from({ length: 13 }, (_, n) => n)
+/** Choix rapides, pareils pour toutes les recettes : de 0 à 12 verres, de 2 en 2. */
+export const EACH = Array.from({ length: 7 }, (_, n) => n * 2)
 
 /** Verres de chaque au départ. */
 export const START_EACH = 8
