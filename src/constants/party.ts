@@ -6,7 +6,10 @@ export const MAX_ORDERS = 20
 export const PARTY_HOURS = 24
 /** Commandes lues au plus par le bar, les dernières : protège le quota gratuit. */
 export const MAX_SHOWN = 400
-export const MAX_NAME = 20
+
+/** Pseudos proposés aux invités ; 20 lettres au plus, comme dans les règles. */
+export const NAMES = ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Ellanou', 'Cyielou', 'Gregou', 'Alicianou', 'Aliçou', 'Jackou', 'Aurianou', 'Charlinou']
+
 export const CODE_SIZE = 4
 
 export const ORDER_STATUS: Record<OrderStatus, string> = { todo: 'À faire', ready: 'Prêt', served: 'Servi', cancelled: 'Annulée' }

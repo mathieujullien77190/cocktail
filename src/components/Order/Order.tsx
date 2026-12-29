@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { STORAGE } from '@/constants'
+import { NAMES, STORAGE } from '@/constants'
 import { enter } from '@/helpers/orders'
 import { useStored } from '@/helpers/useStored'
 import { useUser } from '@/helpers/useUser'
@@ -13,7 +13,7 @@ export const Order = () => {
   const user = useUser()
   const [guest, setGuest] = useStored<Guest>(STORAGE.guest, { name: '', code: '' })
   const [linked] = useState(() => codeFrom(location.hash))
-  const [inside, setInside] = useState(guest.name !== '' && (linked || codeFrom(guest.code)) !== '')
+  const [inside, setInside] = useState(NAMES.includes(guest.name) && (linked || codeFrom(guest.code)) !== '')
   const [problem, setProblem] = useState<string>()
 
   // Un nouveau lien remplace le code de la soirée d'avant.

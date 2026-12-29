@@ -1,23 +1,39 @@
 import { useState } from 'react'
 import Keypad from '@/components/ui/Keypad'
-import { CODE_SIZE, MAX_NAME } from '@/constants'
+import { CODE_SIZE, NAMES } from '@/constants'
 import { codeFrom } from './helpers'
 import type { EntryProps } from './types'
 
+/** Un pseudo dans la liste, le code, puis deux boutons : valider, et confirmer. */
 export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
-  const [name, setName] = useState(guest.name)
+  const [name, setName] = useState(NAMES.includes(guest.name) ? guest.name : '')
   const [code, setCode] = useState(codeFrom(guest.code))
-  const ready = name.trim() !== '' && code.length === CODE_SIZE
+  const [asking, setAsking] = useState(false)
+
+  if (asking)
+    return (
+      <main className="entry">
+        <h1>Tu es {name} ?</h1>
+        <p>Tes commandes seront à ce nom.</p>
+        <p className="buttons">
+          <button type="button" className="action main" onClick={() => { setAsking(false); onEnter({ name, code }) }}>Confirmer</button>
+          <button type="button" className="action" onClick={() => setAsking(false)}>Corriger</button>
+        </p>
+      </main>
+    )
   return (
     <main className="entry">
       <h1>Un cocktail ?</h1>
-      <form onSubmit={(e) => { e.preventDefault(); if (ready) onEnter({ name: name.trim(), code }) }}>
-        <label>Ton pseudo<input value={name} maxLength={MAX_NAME} autoComplete="nickname" onChange={(e) => setName(e.target.value)} /></label>
-        <Keypad label="Code de la soirée" value={code} onChange={setCode} />
-        <button type="submit" className="action main" disabled={!ready}>Entrer</button>
-        {problem && <p role="alert" className="problem">{problem}</p>}
-      </form>
-      <p className="muted">Pas de compte à créer, et ton pseudo reste gardé dans ce téléphone. Seul le bar voit ton pseudo et tes commandes, et peut tout effacer après la soirée.</p>
+      {problem && <p role="alert" className="problem">{problem}</p>}
+      <div role="group" aria-label="Ton pseudo">
+        <span>Ton pseudo</span>
+        <div className="names">
+          {NAMES.map((n) => <button type="button" key={n} aria-pressed={n === name} onClick={() => setName(n)}>{n}</button>)}
+        </div>
+      </div>
+      <Keypad label="Code de la soirée" value={code} onChange={setCode} />
+      <button type="button" className="action main" disabled={name === '' || code.length < CODE_SIZE} onClick={() => setAsking(true)}>Valider</button>
+      <p className="muted">Pas de compte à créer, et ton pseudo reste gardé dans ce téléphone. Seul le bar voit tes commandes, et peut tout effacer après la soirée.</p>
     </main>
   )
 }
