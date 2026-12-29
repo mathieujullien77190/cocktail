@@ -51,7 +51,7 @@ export type Recipe = {
 /** Quantités par identifiant : verres voulus par recette, ou réserve par ingrédient. */
 export type Counts = Record<string, number>
 
-export type OrderStatus = 'todo' | 'ready' | 'served' | 'cancelled'
+export type OrderStatus = 'todo' | 'taken' | 'served' | 'cancelled'
 
 /** Une commande : un verre. Heures en millisecondes ; `pending` : pas encore reçue par le serveur. */
 export type Order = { id: string; uid: string; name: string; cocktail: string; status: OrderStatus; at: number; servedAt?: number; pending: boolean }

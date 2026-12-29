@@ -52,7 +52,8 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Le mot de passe du bar n'est écrit nulle part dans le dépôt, qui est public : il est dans la base, `secrets/bar`, illisible, et les règles le comparent. Demandé une seule fois par appareil, dans un champ où il se lit, à sa demande.
 - Invités sans compte : un pseudo choisi dans sa liste (`NAMES`), gardé dans l'appareil, puis deux boutons, Valider et Confirmer, à sa demande ; et le code de la soirée, dans le lien ou tapé.
 - Code : quatre chiffres différents, choisis au bar et changeables ; pavé de 0 à 9 où un chiffre touché se verrouille (`ui/Keypad`), à sa demande. Le code en cours n'est que dans la base.
-- Une seule commande à la fois, à sa demande : la suivante attend que la précédente soit prête. Les règles l'imposent, pas seulement le bouton.
+- Une seule commande à la fois, à sa demande : la suivante attend que la précédente soit servie. Les règles l'imposent, pas seulement le bouton.
+- Au bar, à sa demande : Prendre ou Refuser, puis Servi ; Annuler revient d'un pas en arrière.
 - Bilan aussi par personne, à sa demande : « Mon bilan » chez l'invité, le détail au bar, en ordre alphabétique (`Stats/Personal`).
 - Bilan : jamais de classement de qui boit le plus d'alcool, et garder le repère santé. Les prix de bar (`BAR`) sont supposés : le dire.
 - Avertissements d'alcool et d'œuf cru avant le bouton Commander ; sans alcool en premier.

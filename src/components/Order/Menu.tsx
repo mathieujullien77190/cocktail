@@ -27,8 +27,9 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
 
   if (!party || !mine) return <main><p>{problem ?? 'Chargement…'}</p></main>
 
-  const waiting = mine.find((o) => o.status === 'todo')
-  const shown = mine.filter((o) => o.status !== 'cancelled')
+  const waiting = mine.find((o) => o.status === 'todo' || o.status === 'taken')
+  // Une commande refusée ou annulée reste visible jusqu'à la suivante.
+  const shown = mine.filter((o) => o.status !== 'cancelled' || o === mine.at(-1))
   const open = isOpen(party)
   const full = mine.length >= MAX_ORDERS
   const act = (work: Promise<void>) => {
@@ -51,7 +52,7 @@ export const Menu = ({ uid, guest, onLeave }: MenuProps) => {
       </header>
       <div className="commandes">
       {shown.length > 0 && <Mine orders={shown} onCancel={(id) => act(cancel(id))} />}
-      {waiting && <p>Une commande à la fois : tu pourras recommander quand celle-ci sera prête.</p>}
+      {waiting && <p>Une commande à la fois : tu pourras recommander quand celle-ci sera servie.</p>}
       {full && <p role="status" className="problem">Tu as atteint {MAX_ORDERS} commandes, annulées comprises. Pour la suite, demande au bar.</p>}
       {SECTIONS.map(({ title, recipes }) => (
         <section key={title}>

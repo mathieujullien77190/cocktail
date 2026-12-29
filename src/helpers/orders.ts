@@ -14,9 +14,10 @@ const BATCH = 500
 
 const millis = (snap: DocumentSnapshot, field: string): number | undefined => snap.get(field, { serverTimestamps: 'estimate' })?.toMillis()
 
+/** « ready » : ancien nom de « taken », gardé pour les commandes déjà en base. */
 const orderOf = (snap: DocumentSnapshot<DocumentData>): Order => {
   const { uid, name, cocktail, status } = snap.data() as Order
-  return { id: snap.id, uid, name, cocktail, status, at: millis(snap, 'at') ?? Date.now(), servedAt: millis(snap, 'servedAt'), pending: snap.metadata.hasPendingWrites }
+  return { id: snap.id, uid, name, cocktail, status: (status as string) === 'ready' ? 'taken' : status, at: millis(snap, 'at') ?? Date.now(), servedAt: millis(snap, 'servedAt'), pending: snap.metadata.hasPendingWrites }
 }
 
 const partyOf = (snap: DocumentSnapshot<DocumentData>): Party => ({ code: snap.id, open: snap.get('open') === true, at: millis(snap, 'at') ?? Date.now() })
@@ -54,7 +55,7 @@ export const watchParty = (code: string, onParty: (party: Party | null) => void,
 
 export const watchMine = (uid: string, onOrders: OnOrders, onError: Fail): Stop => watch(query(orders(), where('uid', '==', uid)), onOrders, onError)
 
-/** Commandes numérotées à la suite : les règles vérifient que celle d'avant est préparée. */
+/** Commandes numérotées à la suite : les règles vérifient que celle d'avant est servie ou annulée. */
 export const nextId = (uid: string, mine: Order[]): string => `${uid}_${Math.max(0, ...mine.map((o) => Number(o.id.split('_')[1]))) + 1}`
 
 export const send = (id: string, uid: string, name: string, code: string, cocktail: string): Promise<void> =>

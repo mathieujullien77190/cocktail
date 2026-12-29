@@ -10,7 +10,7 @@ export const Mine = ({ orders, onCancel }: MineProps) => (
       {orders.toReversed().map((o) => (
         <li key={o.id} className={o.status}>
           <b>{recipeOf(o.cocktail)?.name ?? 'Cocktail inconnu'}</b>
-          <span className={`state ${o.status}`}>{o.pending ? 'Envoi en cours…' : o.status === 'ready' ? 'Prêt, viens le chercher !' : ORDER_STATUS[o.status]}</span>
+          <span className={`state ${o.status}`}>{o.pending ? 'Envoi en cours…' : ORDER_STATUS[o.status]}</span>
           {o.status === 'todo' && !o.pending && <button type="button" className="action" onClick={() => onCancel(o.id)}>Annuler</button>}
         </li>
       ))}

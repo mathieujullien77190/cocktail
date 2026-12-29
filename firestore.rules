@@ -44,11 +44,11 @@ service cloud.firestore {
 
       allow read: if signed() && (resource.data.uid == request.auth.uid || isHost());
 
-      // Une seule commande à la fois : elles sont numérotées, et celle d'avant doit être préparée.
+      // Une seule commande à la fois : elles sont numérotées, et celle d'avant doit être servie ou annulée.
       function number() { return int(id.split('_')[1]); }
       function previousDone() {
         return number() == 1
-          || get(/databases/$(db)/documents/orders/$(request.auth.uid + '_' + string(number() - 1))).data.status != 'todo';
+          || get(/databases/$(db)/documents/orders/$(request.auth.uid + '_' + string(number() - 1))).data.status in ['served', 'cancelled'];
       }
 
       // Vingt au plus par appareil, annulées comprises : personne ne peut vider le quota gratuit en boucle.
@@ -67,10 +67,10 @@ service cloud.firestore {
         && partyOpen();
 
       // L'hôte ne change que l'état ; l'heure du service est celle du serveur.
-      // Un invité annule tant que rien n'est préparé, et la commande annulée garde son numéro.
+      // Un invité annule tant que le bar ne l'a pas prise, et la commande annulée garde son numéro.
       allow update: if (isHost()
           && data().diff(resource.data).affectedKeys().hasOnly(['status', 'servedAt'])
-          && data().status in ['todo', 'ready', 'served', 'cancelled']
+          && data().status in ['todo', 'taken', 'served', 'cancelled']
           && (data().status == 'served' ? data().servedAt == request.time : !('servedAt' in data())))
         || (signed() && resource.data.uid == request.auth.uid && resource.data.status == 'todo'
           && data().status == 'cancelled' && data().diff(resource.data).affectedKeys().hasOnly(['status']));

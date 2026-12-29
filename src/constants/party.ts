@@ -12,7 +12,7 @@ export const NAMES = ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Ellanou', 
 
 export const CODE_SIZE = 4
 
-export const ORDER_STATUS: Record<OrderStatus, string> = { todo: 'À faire', ready: 'Prêt', served: 'Servi', cancelled: 'Annulée' }
+export const ORDER_STATUS: Record<OrderStatus, string> = { todo: 'En attente', taken: 'En préparation', served: 'Servi', cancelled: 'Annulée' }
 
 export const GUEST_VIEWS = [{ id: 'commandes', label: 'Carte' }, { id: 'bilan', label: 'Mon bilan' }]
 export const HOST_VIEWS = [{ id: 'commandes', label: 'Commandes' }, { id: 'bilan', label: 'Bilan' }]
@@ -21,4 +21,4 @@ export const HOST_VIEWS = [{ id: 'commandes', label: 'Commandes' }, { id: 'bilan
 export const BAR = { strong: 12, soft: 7 }
 
 /** Pour les comparaisons du bilan : ordres de grandeur. */
-export const FUN = { cubeGrams: 20, shakeSeconds: 12, glassCm: 12, giraffeCm: 550, wineGrams: 74, beerGrams: 10, lemonCl: 4, limeCl: 2.5 }
+export const FUN = { cubeGrams: 20, shakeSeconds: 12, wineGrams: 74, beerGrams: 10, lemonCl: 4, limeCl: 2.5 }
