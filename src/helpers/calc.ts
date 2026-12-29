@@ -46,5 +46,7 @@ export const totalIce = (glasses: Counts): number => RECIPES.reduce((sum, r) => 
 const DENSITY = 0.789
 const STANDARD = 10
 
-export const standardDrinks = (recipe: Recipe): number =>
-  recipe.lines.reduce((sum, l) => sum + (l.amount * 10 * (ingredientOf(l.id).proof ?? 0) * DENSITY) / 100, 0) / STANDARD
+/** Grammes d'alcool pur dans un verre. */
+export const alcoholOf = (recipe: Recipe): number => recipe.lines.reduce((sum, l) => sum + (l.amount * 10 * (ingredientOf(l.id).proof ?? 0) * DENSITY) / 100, 0)
+
+export const standardDrinks = (recipe: Recipe): number => alcoholOf(recipe) / STANDARD

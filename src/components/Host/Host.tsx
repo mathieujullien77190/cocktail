@@ -1,0 +1,59 @@
+import { useEffect, useState } from 'react'
+import Stats from '@/components/Stats'
+import Tabs from '@/components/ui/Tabs'
+import { HOST_VIEWS, STORAGE } from '@/constants'
+import { enter, watchHost, watchOrders, watchParties } from '@/helpers/orders'
+import { useStored } from '@/helpers/useStored'
+import { useUser } from '@/helpers/useUser'
+import type { Order, Party } from '@/types'
+import { REFUSED } from './constants'
+import { Password } from './Password'
+import { PartyPanel } from './PartyPanel'
+import { Queue } from './Queue'
+
+/** Page du bar, pour qui a le mot de passe : les règles de la base refusent tout aux autres. */
+export const Host = () => {
+  const user = useUser()
+  const [host, setHost] = useState<boolean>()
+  const [party, setParty] = useState<Party | null>()
+  const [orders, setOrders] = useState<Order[]>()
+  const [live, setLive] = useState(true)
+  const [problem, setProblem] = useState<string>()
+  const [view, setView] = useStored(STORAGE.bar, HOST_VIEWS[0].id)
+  const uid = user?.uid
+
+  useEffect(() => {
+    if (user === null) enter().catch(() => setProblem(REFUSED))
+  }, [user])
+  useEffect(() => {
+    if (uid) return watchHost(uid, setHost, () => setProblem(REFUSED))
+  }, [uid])
+  useEffect(() => {
+    if (!host) return
+    const fail = () => setProblem(REFUSED)
+    const stops = [watchParties(setParty, fail), watchOrders((next, fresh) => { setOrders(next); setLive(fresh) }, fail)]
+    return () => stops.forEach((stop) => stop())
+  }, [host])
+
+  const todo = orders?.filter((o) => o.status === 'todo').length ?? 0
+  useEffect(() => {
+    document.title = todo > 0 ? `(${todo}) Bar` : 'Bar'
+  }, [todo])
+
+  if (host === false && uid) return <Password uid={uid} />
+  if (!host || party === undefined || !orders) return <main><p>{problem ?? 'Chargement…'}</p></main>
+
+  return (
+    <main className="host" data-view={view}>
+      <h1>Bar</h1>
+      {!live && <p role="status" className="problem">Pas de réseau : les nouvelles commandes n’arrivent pas.</p>}
+      {problem && <p role="alert" className="problem">{problem}</p>}
+      <div className="commandes">
+        <PartyPanel party={party} onError={setProblem} />
+        <Queue orders={orders} onError={setProblem} />
+      </div>
+      <Stats orders={orders} />
+      <Tabs tabs={HOST_VIEWS} value={view} onChange={(id) => { setView(id); window.scrollTo(0, 0) }} />
+    </main>
+  )
+}

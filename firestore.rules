@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// Commandes d'une soirée. Le dépôt est public : le mot de passe du bar n'est jamais écrit ici ni dans le code.
+// Il est dans le document `secrets/bar`, champ `password`, créé à la main dans la console : personne ne peut le lire.
+// Qui le donne juste crée son document `hosts/<uid>` : son appareil est du bar, sans le retaper.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function isHost() { return signed() && exists(/databases/$(db)/documents/hosts/$(request.auth.uid)); }
+
+    match /hosts/{uid} {
+      allow get: if signed() && request.auth.uid == uid;
+      allow create: if signed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['password']) && request.resource.data.password is string
+        && request.resource.data.password == get(/databases/$(db)/documents/secrets/bar).data.password;
+    }
+
+    // L'identifiant est le code de la soirée : qui le connaît la trouve, personne ne peut la chercher.
+    match /parties/{code} {
+      allow get: if signed();
+      allow list, delete: if isHost();
+      allow create, update: if isHost() && code.matches('[A-Z0-9]{6}')
+        && request.resource.data.keys().hasOnly(['open', 'at']) && request.resource.data.open is bool;
+    }
+
+    match /orders/{id} {
+      function data() { return request.resource.data; }
+
+      allow read: if signed() && (resource.data.uid == request.auth.uid || isHost());
+
+      // Une seule commande à la fois : elles sont numérotées, et celle d'avant doit être préparée.
+      function number() { return int(id.split('_')[1]); }
+      function previousDone() {
+        return number() == 1
+          || get(/databases/$(db)/documents/orders/$(request.auth.uid + '_' + string(number() - 1))).data.status != 'todo';
+      }
+
+      allow create: if signed()
+        && id.matches(request.auth.uid + '_[1-9][0-9]?')
+        && previousDone()
+        && data().keys().hasOnly(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
+        && data().keys().hasAll(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
+        && data().uid == request.auth.uid
+        && data().name is string && data().name.size() <= 20 && data().name.trim().size() > 0
+        && data().cocktail is string && data().cocktail.matches('[a-z0-9-]{1,40}')
+        && data().status == 'todo'
+        && data().at == request.time
+        && data().code is string && data().code.matches('[A-Z0-9]{6}')
+        && get(/databases/$(db)/documents/parties/$(data().code)).data.open == true;
+
+      // L'hôte ne change que l'état ; l'heure du service est celle du serveur.
+      allow update: if isHost()
+        && data().diff(resource.data).affectedKeys().hasOnly(['status', 'servedAt'])
+        && data().status in ['todo', 'ready', 'served']
+        && (data().status == 'served' ? data().servedAt == request.time : !('servedAt' in data()));
+
+      // Un invité annule tant que rien n'est préparé.
+      allow delete: if isHost() || (signed() && resource.data.uid == request.auth.uid && resource.data.status == 'todo');
+    }
+  }
+}

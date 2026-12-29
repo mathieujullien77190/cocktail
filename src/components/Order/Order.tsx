@@ -1,0 +1,38 @@
+import { useEffect, useState } from 'react'
+import { STORAGE } from '@/constants'
+import { enter } from '@/helpers/orders'
+import { useStored } from '@/helpers/useStored'
+import { useUser } from '@/helpers/useUser'
+import { Entry } from './Entry'
+import { codeFrom } from './helpers'
+import { Menu } from './Menu'
+import type { Guest } from './types'
+
+/** Page des invités : un pseudo, gardé d'une fois sur l'autre, le code de la soirée, puis la carte. */
+export const Order = () => {
+  const user = useUser()
+  const [guest, setGuest] = useStored<Guest>(STORAGE.guest, { name: '', code: '' })
+  const [linked] = useState(() => codeFrom(location.hash))
+  const [inside, setInside] = useState(guest.name !== '' && (linked || guest.code) !== '')
+  const [problem, setProblem] = useState<string>()
+
+  // Un nouveau lien remplace le code de la soirée d'avant.
+  useEffect(() => {
+    if (linked && linked !== guest.code) setGuest({ ...guest, code: linked })
+  }, [])
+
+  if (user === undefined || (inside && linked && guest.code === '')) return <main><p>Connexion…</p></main>
+  if (user && inside)
+    return <Menu uid={user.uid} guest={guest} onLeave={(why) => { setProblem(why); setInside(false) }} />
+  return (
+    <Entry
+      guest={guest}
+      problem={problem}
+      onEnter={(next) => {
+        setProblem(undefined)
+        setGuest(next)
+        enter().then(() => setInside(true), () => setProblem('Connexion impossible. Vérifie ton réseau et réessaie.'))
+      }}
+    />
+  )
+}

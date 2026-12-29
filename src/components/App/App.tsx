@@ -2,6 +2,7 @@ import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
 import Tabs from '@/components/ui/Tabs'
 import { AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
+import { ORDERS_READY } from '@/constants/firebase'
 import { shoppingOf, standardDrinks, totalIce } from '@/helpers/calc'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
@@ -26,8 +27,9 @@ export const App = () => {
       <header className="top">
         <h1>Cocktails</h1>
         <p>Choisis combien de verres tu veux de chacun : les quantités et les courses suivent.</p>
+        {ORDERS_READY && <p className="party">Soirée : <a href="./commande.html">commander</a> · <a href="./hote.html">bar et bilan</a></p>}
         <nav>
-          {SECTIONS.flatMap((s) => s.recipes).map((r) => <a key={r.id} href={`#${r.id}`} className={standardDrinks(r) > 0 ? 'strong' : 'soft'}>{r.name} <b>{glasses[r.id] ?? 0}</b></a>)}
+          {SECTIONS.flatMap((s) => s.recipes).map((r) => <a key={r.id} href={`#${r.id}`} className={`${standardDrinks(r) > 0 ? 'strong' : 'soft'}${r.extra ? ' extra' : ''}`}>{r.name} <b>{glasses[r.id] ?? 0}</b></a>)}
           <a href="#courses">Courses</a>
         </nav>
         <p className="quick">

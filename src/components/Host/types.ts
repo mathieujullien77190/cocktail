@@ -1,0 +1,9 @@
+import type { Order, Party } from '@/types'
+
+export type PasswordProps = { uid: string }
+
+export type PartyPanelProps = { party: Party | null; onError: (text: string) => void }
+
+export type QueueProps = { orders: Order[]; onError: (text: string) => void }
+
+export type RowProps = { order: Order; rank: number; now: number; onError: (text: string) => void }

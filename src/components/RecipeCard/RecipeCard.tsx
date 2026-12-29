@@ -5,7 +5,7 @@ import Warning from '@/components/ui/Warning'
 import { ALCOHOL, COLOURS, MAX_GLASSES } from '@/constants'
 import { costOf, glassesFrom, iceOf, ingredientOf, standardDrinks } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
-import { layersOf } from './helpers'
+import { layersOf } from '@/helpers/layers'
 import type { RecipeCardProps } from './types'
 
 export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProps) => {
@@ -13,7 +13,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
   const drinks = standardDrinks(recipe)
   const shown = Math.max(1, glasses)
   return (
-    <article className={drinks > 0 ? 'card' : 'card soft'} id={recipe.id}>
+    <article className={`card${drinks > 0 ? '' : ' soft'}${recipe.extra ? ' extra' : ''}`} id={recipe.id}>
       <header>
         <Glass shape={recipe.shape} layers={layersOf(recipe)} id={recipe.id} />
         <div>

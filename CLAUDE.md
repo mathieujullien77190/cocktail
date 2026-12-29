@@ -1,11 +1,13 @@
 # Cocktails
 
-Page des cocktails de l'utilisateur : recettes, quantités, courses, prix. React, TypeScript, Vite, sans serveur. En ligne : https://mathieujullien77190.github.io/cocktail/
+Page des cocktails de l'utilisateur : recettes, quantités, courses, prix. React, TypeScript, Vite, sans serveur ; commandes d'une soirée par Firestore. En ligne : https://mathieujullien77190.github.io/cocktail/
 
 | Commande | Rôle |
 |---|---|
 | `npm run dev` | Site local, port 5180 |
 | `npm run check`, `npm run build` | **Après tout changement** : recettes et calculs, puis types et construction |
+| `npm run emulators` | Fausse base locale, pour les pages de commande en `npm run dev` (demande Java) |
+| `npm run check:rules` | Après un changement de `firestore.rules` : l'essaie sur la fausse base, qui ne doit pas déjà tourner. Puis publier les règles à la main dans la console |
 
 Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La branche `gh-pages` ne sert plus.
 
@@ -16,6 +18,11 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 | `src/constants/index.ts` | Réglages : verres au départ (`START_EACH`), bouteilles déjà chez l'utilisateur (`AT_HOME`), clés de stockage, couleurs des liquides |
 | `src/helpers/calc.ts` | Besoins, paquets entiers, prix, verres standard d'alcool |
 | `src/components/` | Un dossier par composant, avec `index.ts` ; pièces partagées dans `ui/` |
+| `commande.html`, `src/components/Order/` | Page des invités |
+| `hote.html`, `src/components/Host/`, `Stats/` | Page du bar : commandes en direct, puis bilan |
+| `src/helpers/orders.ts`, `firestore.rules` | Lectures et écritures de la base ; ce que chacun a le droit de faire |
+| `src/helpers/stats.ts` | Chiffres du bilan, sur les verres servis seulement |
+| `src/constants/firebase.ts` | Configuration web, publique. Vide : les pages de commande disent « Bientôt » |
 | `public/sw.js` | Garde la page pour un magasin sans réseau. Changer `CACHE` si son format change |
 | `scripts/check.mjs` | Contrôles : à compléter avec toute nouvelle règle de calcul |
 
@@ -25,7 +32,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Commits en anglais, Conventional Commits, au nom de l'utilisateur, sans mention d'assistant.
 - `README.md` : l'adresse du site, rien d'autre, à sa demande.
 - Dépôt et site publics : aucune donnée personnelle, ni le magasin de l'utilisateur.
-- Pas de dépendance de plus que React sans raison.
+- Pas de dépendance de plus que React sans raison : `firebase` (commandes) et `uqr` (carré à scanner) ne servent qu'aux pages de soirée, la page des recettes ne les charge pas.
 
 ### Recettes et produits
 
@@ -39,9 +46,18 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Ne jamais retirer les avertissements : œuf cru, champagne jamais dans le shaker, alcool (femme enceinte, mineurs, volant). En bas de chaque recette, discrets : fond jaune très pâle, bordure de 1 px, sans icône, à sa demande (`ui/Warning`) ; celui de l'alcool se met tout seul.
 - Glaçons (`ice`) : combien par verre, au shaker et dans le verre, estimés. Jamais dans les courses, à sa demande : il les fait.
 
+### Soirée
+
+- Le mot de passe du bar n'est écrit nulle part dans le dépôt, qui est public : il est dans la base, `secrets/bar`, illisible, et les règles le comparent. Demandé une seule fois par appareil, à sa demande.
+- Invités sans compte : un pseudo, gardé dans l'appareil, à sa demande, et le code de la soirée, dans le lien.
+- Une seule commande à la fois, à sa demande : la suivante attend que la précédente soit prête. Les règles l'imposent, pas seulement le bouton.
+- Bilan : jamais de classement de qui boit le plus d'alcool, et garder le repère santé. Les prix de bar (`BAR`) sont supposés : le dire.
+- Avertissements d'alcool et d'œuf cru avant le bouton Commander ; sans alcool en premier.
+- « Effacer la soirée » supprime commandes et pseudos : garder sa confirmation.
+
 ### Affichage
 
-- Fond blanc, thème clair seulement. Deux sections : avec alcool en gris très clair, sans alcool en bleu.
+- Fond blanc, thème clair seulement. Deux sections : avec alcool en gris très clair, sans alcool en bleu. Cocktails ajoutés après coup (`extra`) : bordure orange, à sa demande.
 - 8 verres de chaque au départ ; « De chaque » va de 0 à 12, de 2 en 2, et le choix reste allumé.
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
 - Téléphone, sous 700 px : deux vues, Recettes d'abord, puis Courses, à sa demande. Grandes lignes à toucher, sans défilement de côté.

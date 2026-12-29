@@ -1,7 +1,8 @@
 // Contrôle des recettes et des calculs : npm run check
 import assert from 'node:assert/strict'
-import { INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
+import { BAR, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
 import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf } from '../src/helpers/calc.ts'
+import { statsOf, strongRank } from '../src/helpers/stats.ts'
 
 const ids = INGREDIENTS.map((i) => i.id)
 assert.equal(new Set(ids).size, ids.length, 'identifiant en double')
@@ -22,6 +23,23 @@ assert.equal(shoppingOf({}, {}).length, 0)
 const mary = RECIPES.find((r) => r.id === 'bloody-mary')
 assert.equal(glassesFrom(mary.lines[0], 70), 17)
 assert(Math.abs(standardDrinks(mary) - 1.262) < 0.01)
+
+// Bilan : seuls les verres servis comptent.
+const served = (n, uid, cocktail, at, wait) => ({ id: `${uid}_${n}`, uid, name: uid, cocktail, status: 'served', at, servedAt: at + wait, pending: false })
+const night = [served(1, 'ana', 'bloody-mary', 0, 120_000), served(2, 'ana', 'summertime', 600_000, 60_000), served(1, 'bob', 'bloody-mary', 700_000, 300_000), { ...served(2, 'bob', 'daiquiri', 900_000, 0), status: 'todo' }]
+const stats = statsOf(night)
+assert.equal(stats.glasses, 3)
+assert.equal(stats.soft, 1)
+assert.equal(stats.guests, 2)
+assert.equal(stats.bar, 2 * BAR.strong + BAR.soft)
+assert(Math.abs(stats.alcohol - 2 * 40 * 0.4 * 0.789) < 0.01, 'deux fois 4 cl à 40 %')
+assert.equal(stats.ranking[0].recipe.id, 'bloody-mary')
+assert.equal(stats.wait.average, 160_000)
+assert.equal(stats.rush.count, 3)
+assert.equal(stats.awards.find((a) => a.title === 'Patience en or').name, 'bob')
+assert.equal(strongRank(night[3], night), 2)
+assert.equal(strongRank(night[1], night), 0)
+assert.equal(statsOf([]).glasses, 0)
 
 for (const r of RECIPES) console.log(r.name, costOf(r).price.toFixed(2), '€', standardDrinks(r).toFixed(1), 'verre(s) standard')
 console.log('Départ :', totalOf(shoppingOf(START_GLASSES, AT_HOME)).toFixed(2), '€')
