@@ -44,3 +44,5 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
 - Téléphone, sous 700 px : deux vues, Recettes d'abord, puis Courses, à sa demande. Grandes lignes à toucher, sans défilement de côté.
 - Verres et coches restent dans le navigateur (`STORAGE`). Une coche garde le nombre de paquets pris : s'il en faut plus, la ligne se décoche. Changer la forme d'une donnée : changer sa clé.
+
+Ajouter, remplacer ou retirer un cocktail : skill `ajouter-cocktail`, à tenir à jour avec ses nouvelles demandes.
