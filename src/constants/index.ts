@@ -7,6 +7,9 @@ export const STORAGE = { glasses: 'cocktail.glasses', stock: 'cocktail.stock', d
 
 export const MAX_GLASSES = 50
 
+/** Choix rapides, pareils pour toutes les recettes : de 0 à 12 verres. */
+export const EACH = Array.from({ length: 13 }, (_, n) => n)
+
 export const START_GLASSES: Counts = { amarillo: 4, '1862': 4, summertime: 4, 'bloody-mary': 4, 'clover-club': 4 }
 
 /** Bouteilles déjà à la maison : ce qu'il reste est estimé sur photo. */

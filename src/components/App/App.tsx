@@ -1,7 +1,7 @@
 import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
 import Stock from '@/components/Stock'
-import { RECIPES, START_GLASSES, START_STOCK, STORAGE } from '@/constants'
+import { EACH, RECIPES, START_GLASSES, START_STOCK, STORAGE } from '@/constants'
 import { shoppingOf } from '@/helpers/calc'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
@@ -24,7 +24,7 @@ export const App = () => {
           <a href="#reserve">Déjà chez toi</a>
         </nav>
         <p className="quick">
-          De chaque : {[0, 1, 2, 4, 6, 8, 10].map((n) => <button type="button" key={n} onClick={() => all(n)}>{n}</button>)}
+          De chaque : {EACH.map((n) => <button type="button" key={n} aria-pressed={RECIPES.every((r) => (glasses[r.id] ?? 0) === n)} onClick={() => all(n)}>{n}</button>)}
         </p>
       </header>
       <section className="cards">
