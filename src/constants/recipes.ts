@@ -27,6 +27,17 @@ export const RECIPES: Recipe[] = [
     garnish: 'Une branche de céleri, facultative.',
   },
   {
+    id: 'barbotage', name: 'Barbotage', kind: 'Au champagne', glass: 'Verre à fizz ou verre à pied', shape: 'flute', method: 'Shaker',
+    lines: [
+      { id: 'cognac', amount: 2, text: '1 baby (2 cl)' }, { id: 'lemon', amount: 4, text: '1 maxi (4 cl)' }, { id: 'grenadine', amount: 2, text: '1 baby (2 cl)' },
+      { id: 'orange', amount: 8, text: '2 maxis (8 cl)' }, { id: 'champagne', amount: 8, text: 'compléter, ≈ 8 cl' },
+      { id: 'orangeSlice', amount: 1, garnish: true },
+    ],
+    steps: ['Remplis le shaker de glace, et verse tout sauf le champagne.', 'Agite une dizaine de secondes.', 'Verse dans le verre et complète avec le champagne.'],
+    garnish: 'Une tranche d’orange.',
+    warning: 'Jamais de champagne dans le shaker : la pression le ferait s’ouvrir.',
+  },
+  {
     id: 'clover-club', name: 'Andrea’s Clover Club', kind: 'Short drink', glass: 'Verre à martini, rafraîchi', shape: 'martini', method: 'Shaker',
     lines: [
       { id: 'gin', amount: 4 }, { id: 'cordial', amount: 2 }, { id: 'lemon', amount: 1 }, { id: 'lime', amount: 1 },

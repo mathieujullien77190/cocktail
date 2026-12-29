@@ -23,7 +23,7 @@ export type Ingredient = {
 
 export type Line = { id: string; amount: number; /** Texte du livre, quand il ne donne pas une vraie mesure. */ text?: string; garnish?: boolean }
 
-export type Shape = 'tumbler' | 'martini'
+export type Shape = 'tumbler' | 'martini' | 'flute'
 
 export type Recipe = {
   id: string
