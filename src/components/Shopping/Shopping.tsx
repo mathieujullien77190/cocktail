@@ -53,7 +53,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
         </>
       )}
       <p className="muted">
-        Prix lus sur carrefour.fr le {READ_ON}, dans un magasin précis : prix et stock changent d’un magasin à l’autre, et les promotions finissent. Les coches restent dans ce téléphone.
+        Prix lus sur carrefour.fr le {READ_ON}, dans un magasin précis : prix et stock changent d’un magasin à l’autre, et les promotions finissent. Les coches restent dans ce téléphone. Photos : <a href="https://fr.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noreferrer">CC BY-SA</a> ; l’emballage peut avoir changé.
       </p>
     </section>
   )

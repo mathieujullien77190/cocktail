@@ -79,6 +79,14 @@ describe('courses', () => {
     expect(sums.length).toBeGreaterThan(2)
     expect(sums.reduce((a, b) => a + b, 0)).toBeCloseTo(list.reduce((sum, b) => sum + b.cost, 0))
   })
+  it('montre la photo du produit, un dessin pour un fruit, ou rien', () => {
+    render(<Shopping list={shoppingOf({ 'clover-club': 8 }, {})} done={{}} onDone={() => undefined} />)
+    const photo = (name: string) => screen.getByText(name).closest('li')!.querySelector('.photo')!
+    expect(photo('Gin Bombay Sapphire').querySelector('img')!.src).toMatch(/^https:\/\/images\.openfoodfacts\.org\/.+\.200\.jpg$/)
+    expect(photo('Citron jaune, pour le jus').textContent).toBe('🍋')
+    expect(photo('Cordial rose et framboise Belvoir').innerHTML).toBe('')
+    expect(text()).toContain('Open Food Facts, licence CC BY-SA')
+  })
   it('dit la quantité entière, et ce qu’on a déjà', () => {
     render(<Shopping list={shoppingOf({ 'clover-club': 8, 'french-75': 8 }, { gin: 35 })} done={{}} onDone={() => undefined} />)
     expect(text()).toContain('1 × Bombay Sapphire, 70 clil en faut 56 cl, on a déjà 35 cl')
