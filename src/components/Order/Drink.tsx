@@ -3,6 +3,7 @@ import { MAX_STARS } from '@/constants'
 import { ingredientOf, standardDrinks } from '@/helpers/calc'
 import { decimal } from '@/helpers/format'
 import { layersOf } from '@/helpers/layers'
+import { waitText } from '@/helpers/wait'
 import type { DrinkProps } from './types'
 
 export const Drink = ({ recipe, score, wait, blocked, refused, onOrder }: DrinkProps) => {
@@ -18,7 +19,7 @@ export const Drink = ({ recipe, score, wait, blocked, refused, onOrder }: DrinkP
           <p>{drinks > 0 ? `${decimal(drinks)} verres standard d’alcool` : <strong className="soft-tag">Sans alcool</strong>}</p>
         </div>
       </header>
-      {wait !== undefined && <p className="muted">Prêt dans ≈ {wait} min, estimé</p>}
+      {wait !== undefined && <p className="muted">Attente estimée {waitText(wait)}</p>}
       <button type="button" className="action main" disabled={Boolean(refused ?? blocked)} onClick={onOrder}>{refused ?? blocked ?? 'Commander'}</button>
     </article>
   )

@@ -14,6 +14,9 @@ export const Stats = ({ orders, ratings }: StatsProps) => {
   return (
     <section className="bilan">
       <h2>La soirée</h2>
+      <h3>En chiffres</h3>
+      <Tiles facts={factsOf(stats)} />
+
       <h3>Classement des invités</h3>
       <ol className="people">
         {leaderboard(orders).map((p) => <li key={p.name}><b>{p.rank}</b><span>{p.name}</span><span>{glassWord(p.count)}</span></li>)}
@@ -21,9 +24,6 @@ export const Stats = ({ orders, ratings }: StatsProps) => {
       <p className="muted">Au nombre de verres, avec ou sans alcool : les sans-alcool comptent autant.</p>
 
       {scores.length > 0 && <><h3>Les mieux notés</h3><ol className="people">{scores.map(([id, s], i) => <li key={id}><b>{i + 1}</b><span>{recipeOf(id)?.name}</span><span>★ {decimal(s.average)} ({s.count})</span></li>)}</ol></>}
-
-      <h3>En chiffres</h3>
-      <Tiles facts={factsOf(stats)} />
 
       <h3>Classement des cocktails</h3>
       <ol className="ranking">

@@ -5,13 +5,22 @@ import { recipeOf } from './stats.ts'
 /** Pour un cocktail retiré de la carte. */
 const USUAL = 3
 const prepOf = (o: Order): number => recipeOf(o.cocktail)?.prep ?? USUAL
-const total = (orders: Order[]): number => orders.reduce((sum, o) => sum + prepOf(o), 0)
+/** `people` : combien de personnes différentes passent devant. */
+export type Wait = { minutes: number; people: number }
 
-/** Minutes avant d'avoir ce cocktail si on le commande maintenant : un verre à la fois, marge comprise. */
-export const waitFor = (recipe: Recipe, queue: Order[]): number => Math.ceil((total(queue) + recipe.prep) * SLACK)
+/** Un verre à la fois, marge comprise. */
+const after = (ahead: Order[], prep: number): Wait => ({
+  minutes: Math.ceil((ahead.reduce((sum, o) => sum + prepOf(o), 0) + prep) * SLACK),
+  people: new Set(ahead.map((o) => o.name)).size,
+})
 
-/** Minutes avant cette commande déjà passée. Prise : seulement sa préparation. */
-export const waitOf = (order: Order, queue: Order[]): number => {
+/** Avant d'avoir ce cocktail, si on le commande maintenant. */
+export const waitFor = (recipe: Recipe, queue: Order[]): Wait => after(queue, recipe.prep)
+
+export const waitText = ({ minutes, people }: Wait): string => `≈ ${minutes} min${people > 0 ? ` / ${people} pers.` : ''}`
+
+/** Avant cette commande déjà passée. Prise : seulement sa préparation. */
+export const waitOf = (order: Order, queue: Order[]): Wait => {
   const ahead = order.status === 'taken' ? [] : queue.filter((o) => o.id !== order.id && (o.status === 'taken' || o.at < order.at))
-  return Math.ceil((total(ahead) + prepOf(order)) * SLACK)
+  return after(ahead, prepOf(order))
 }

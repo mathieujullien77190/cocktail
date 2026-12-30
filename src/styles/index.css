@@ -16,6 +16,7 @@
   --plain-paper: #f6f7f7;
   --warn: #8a4b00;
   --extra: #f07c00;
+  --band: #d9ebe1;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -145,8 +146,7 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .pseudo { position: sticky; top: 0; z-index: 3; margin: 0 -14px; display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .pseudo h1 { font-size: 1.5rem; }
 .order { padding-top: 0; }
-.order .pseudo { background: var(--ink); color: var(--card); border: 0; }
-.order .pseudo .action { background: none; border-color: currentcolor; color: inherit; }
+.order .pseudo { background: var(--band); }
 .pseudo > .code { margin-left: auto; margin-right: 8px; font-size: 1.2rem; }
 .visits { padding: 0; list-style: none; }
 .visits li { display: grid; grid-template-columns: 52px 1fr; gap: 0 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -196,9 +196,7 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
   #courses h2 { margin-top: 4px; }
   .tabs { position: fixed; inset: auto 0 0; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
   .tabs button { min-height: 50px; font-weight: 600; }
-  .order .tabs { background: var(--ink); border: 0; }
-  .order .tabs button { background: none; border-color: currentcolor; color: var(--card); }
-  .order .tabs button[aria-pressed='true'] { background: var(--card); border-color: var(--card); color: var(--ink); }
+  .order .tabs { background: var(--band); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .skip { width: 100%; margin: 4px 0 12px; }
