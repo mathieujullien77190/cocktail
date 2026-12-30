@@ -15,5 +15,6 @@ export const LOOKS: Record<string, Look> = {
   daiquiri: { fill: ['#f3f3dc', '#e6e9c0'], foam: '#fcfcf3', deco: ['limeSlice'] },
   planteur: { fill: ['#f4ac3e', '#e0832a', '#cf5a2c'], ice: 'cubes', deco: ['mint'] },
   'vodka-sunrise': { fill: ['#ffc83c', '#f98f24', '#d4263c'], ice: 'cubes', deco: [] },
+  'fish-house-punch': { fill: ['#fbc36b', '#f59a52', '#d94a3c'], ice: 'cubes', deco: ['mint', 'orange', 'nutmeg'] },
   'french-75': { fill: ['#faf0bd', '#efdb88'], bubbles: true, deco: ['lemonSlice'] },
 }

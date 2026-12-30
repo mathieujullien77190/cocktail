@@ -51,9 +51,9 @@ describe('commandes dans la base', () => {
   })
   it('ferme seule la soirée au bout d’un jour', () => {
     const day = 24 * 3_600_000
-    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day + 5000 })).toBe(true)
-    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day - 1 })).toBe(false)
-    expect(api.isOpen({ code: '1234', open: false, at: Date.now() })).toBe(false)
+    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day + 5000, out: [] })).toBe(true)
+    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day - 1, out: [] })).toBe(false)
+    expect(api.isOpen({ code: '1234', open: false, at: Date.now(), out: [] })).toBe(false)
   })
   it('explique un refus', () => {
     expect(api.reasonOf({ code: 'resource-exhausted' })).toContain('limite gratuite')
@@ -71,10 +71,11 @@ describe('commandes dans la base', () => {
   it('change le code sans toucher aux commandes', async () => {
     fake.seed('orders/a_1', stored('a', 'Titi', 'daiquiri'))
     await api.startParty('1234')
-    await api.renewCode('1234', '1234')
+    await api.renewCode({ code: '1234', open: true, at: 0, out: ['daiquiri'] }, '1234')
     expect(fake.paths('parties')).toEqual(['parties/1234'])
-    await api.renewCode('1234', '5678')
+    await api.renewCode({ code: '1234', open: true, at: 0, out: ['daiquiri'] }, '5678')
     expect(fake.paths('parties')).toEqual(['parties/5678'])
+    expect(fake.get('parties/5678')).toMatchObject({ out: ['daiquiri'] })
     expect(fake.paths('orders')).toHaveLength(1)
   })
   it('efface tout, par lots, sauf le mot de passe et les appareils du bar', async () => {

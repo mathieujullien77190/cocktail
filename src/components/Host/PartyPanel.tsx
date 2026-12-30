@@ -40,7 +40,7 @@ export const PartyPanel = ({ party, onError }: PartyPanelProps) => {
       {changing && (
         <div>
           <Keypad label="Nouveau code" value={code} onChange={setCode} />
-          <p><button type="button" className="action main" disabled={code.length < CODE_SIZE} onClick={() => choose(renewCode(party.code, code))}>Enregistrer ce code</button></p>
+          <p><button type="button" className="action main" disabled={code.length < CODE_SIZE} onClick={() => choose(renewCode(party, code))}>Enregistrer ce code</button></p>
           <p className="muted">Les commandes restent, mais les invités doivent scanner le nouveau carré ou taper le nouveau code.</p>
         </div>
       )}

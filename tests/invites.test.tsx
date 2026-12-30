@@ -335,6 +335,35 @@ it('range la carte en deux onglets, le sans-alcool d’abord et pour chaque enfa
   expect(shown()).toEqual(['Sans alcool'])
 })
 
+describe('cocktail à débloquer', () => {
+  const punch = 'Fish House Punch'
+  const drunk = (list: string[]) => change(() => list.forEach((c, i) => fake.seed(`orders/bar_${c}`, stored('bar', 'Titi', c, 'served', i, { servedAt: i + 1 }))))
+  const six = ['summertime', 'virgin-sunrise', 'virgin-colada', 'daiquiri', 'planteur', 'bloody-mary']
+  it('demande six cocktails différents, puis se prend une fois', async () => {
+    await enter()
+    await drunk(six.slice(1))
+    expect(article(punch).className).toContain('bonus')
+    expect(article(punch).textContent).not.toContain('Tu en es à')
+    click('Commander', article(punch))
+    expect(article(punch).textContent).toContain('Il faut avoir bu 6 cocktails différents, avec ou sans alcool. Tu en es à 5.')
+    expect(fake.get('orders/Titi_1')).toBeUndefined()
+    await drunk(six)
+    expect(article(punch).textContent).not.toContain('Tu en es à')
+    click('Commander', article(punch))
+    await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ cocktail: 'fish-house-punch' }))
+    expect(button('Une seule fois par personne', article(punch)).hasAttribute('disabled')).toBe(true)
+    await status('Titi_1', 'cancelled', { cocktail: 'fish-house-punch' })
+    expect(button('Commander', article(punch))).toBeTruthy()
+  })
+})
+
+it('grise un cocktail que le bar dit fini', async () => {
+  await enter()
+  await change(() => fake.seed('parties/1234', { open: true, at: Date.now(), out: ['daiquiri'] }))
+  expect(button('Il n’y en a plus', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
+  expect(button('Commander', article('Planteur'))).toBeTruthy()
+})
+
 it('grise l’alcool sans le cacher, pour qui n’en prend pas', async () => {
   await enter('Aliçou')
   expect(button('Sans alcool seulement', article('Daiquiri')).hasAttribute('disabled')).toBe(true)

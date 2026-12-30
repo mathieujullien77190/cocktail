@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PartyStats, { Achievements, Personal } from '@/components/Stats'
 import Tabs from '@/components/ui/Tabs'
 import { GUEST_VIEWS, HELPED, MAX_ORDERS, RECIPES } from '@/constants'
+import { alreadyHad, lockOf } from '@/helpers/bonus'
 import { standardDrinks } from '@/helpers/calc'
 import { cancel, isOpen, nextId, numbered, payToSkip, rate, reasonOf, send, setStatus } from '@/helpers/orders'
 import { refusalOf } from '@/helpers/refusal'
@@ -96,8 +97,8 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       {SECTIONS.map(({ id, title, recipes }) => (
         <section key={id} aria-label={title} hidden={id !== kind}>
           {recipes.map((r) => {
-            const refused = refusalOf(target.name, r)
-            return <Drink key={r.id} recipe={r} score={scores[r.id]} wait={blocked || refused ? undefined : waitFor(r, queue)} blocked={blocked} refused={refused} onOrder={() => order(r.id)} />
+            const refused = refusalOf(target.name, r) ?? (party.out.includes(r.id) ? 'Il n’y en a plus' : alreadyHad(r, all))
+            return <Drink key={r.id} recipe={r} score={scores[r.id]} wait={blocked || refused ? undefined : waitFor(r, queue)} blocked={blocked} refused={refused} locked={lockOf(r, all)} onOrder={() => order(r.id)} />
           })}
         </section>
       ))}

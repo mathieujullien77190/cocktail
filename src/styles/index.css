@@ -16,6 +16,7 @@
   --plain-paper: #f6f7f7;
   --warn: #8a4b00;
   --extra: #f07c00;
+  --bonus: #d00f1c;
   --band: #ececee;
 }
 * { box-sizing: border-box; }
@@ -61,6 +62,8 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--good); }
 .card { background: var(--strong-paper); border-color: var(--strong); }
 .card.soft { background: var(--soft-paper); border-color: var(--soft); }
 /* Cocktails ajoutés après coup. */
+.card.bonus { border: 4px solid var(--bonus); background: #ffdcdc; }
+.bonus-tag { display: inline-block; background: var(--bonus); color: #fff; font-weight: 700; border-radius: 99px; padding: 2px 12px; }
 .card.extra { border: 4px solid var(--extra); }
 .extra-tag { background: var(--extra); color: var(--ink); font-weight: 700; border-radius: 99px; padding: 2px 12px; }
 #avec-alcool h2, .card:not(.soft) h3 { color: var(--strong-ink); }
@@ -106,6 +109,12 @@ progress { display: block; width: 100%; height: 10px; accent-color: var(--good);
 .take .pick button { min-height: 44px; padding: 2px 4px; font-size: .9rem; line-height: 1.15; }
 .take .what button:not(.soft, [aria-pressed='true']) { background: var(--strong-paper); border-color: var(--strong); color: var(--strong-ink); }
 .take .soft:not([aria-pressed='true']) { background: var(--soft-paper); border-color: var(--soft); color: var(--soft); }
+.take .what .bonus:not([aria-pressed='true']) { background: var(--bonus); border-color: var(--bonus); color: #fff; }
+.left { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 18px; }
+.left li { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.left b { font-size: 1.3rem; }
+.left .none { color: var(--accent); }
+.left .out span { opacity: .45; }
 .take .pick + .pick { padding-top: 8px; border-top: 1px solid var(--muted); }
 .take .action { width: 100%; }
 .keypad { display: grid; gap: 8px; }
@@ -178,7 +187,7 @@ main[data-view='prise'] { padding-block: 0 calc(68px + env(safe-area-inset-botto
 .take .who-for { grid-template-columns: repeat(4, 1fr); }
 /* Tout l'écran « Commander » sans défiler : les boutons suivent la hauteur du téléphone. */
 .take .pick { margin-bottom: 8px; }
-.take .pick button { min-height: clamp(32px, 5.6dvh, 44px); padding: 0 4px; }
+.take .pick button { min-height: clamp(28px, 4.9dvh, 44px); padding: 0 4px; }
 .take p { margin: 0; }
 .take .what { grid-template-columns: repeat(3, 1fr); }
 h2 { font-size: 1.6rem; margin-top: 24px; }
@@ -214,4 +223,5 @@ button.popup { width: 100%; font: inherit; color: inherit; border: 0; border-rad
   .take h2 { margin-bottom: 3px; }
   .take .pick { gap: 4px; margin-bottom: 4px; }
   .take .pick + .pick { padding-top: 4px; }
+  .take .pick button { min-height: 28px; font-size: .8rem; line-height: 1.05; }
 }

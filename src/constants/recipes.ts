@@ -128,4 +128,16 @@ export const RECIPES: Recipe[] = [
     warning: { title: 'Jamais de champagne dans le shaker.', text: 'La pression le ferait s’ouvrir d’un coup.' },
     garnish: 'Une rondelle de citron jaune.',
   },
+  {
+    id: 'fish-house-punch', name: 'Fish House Punch', prep: 3, kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Shaker',
+    bonus: true,
+    start: { glasses: 8, why: 'il faudra acheter une autre bouteille de cognac' },
+    ice: { shaker: 6, glass: 5 },
+    lines: [
+      { id: 'whiteRum', amount: 3.5 }, { id: 'cognac', amount: 1.5 }, { id: 'peach', amount: 6 }, { id: 'orange', amount: 6 }, { id: 'lemon', amount: 2 },
+      { id: 'cane', amount: 0.5 }, { id: 'grenadine', amount: 1 }, { id: 'nutmeg', amount: 1, garnish: true }, { id: 'orangeSlice', amount: 1, garnish: true }, { id: 'mint', amount: 1, garnish: true },
+    ],
+    steps: ['Mets tout dans le shaker avec les glaçons, sauf la grenadine, puis shake.', 'Verse sur des glaçons neufs, puis la grenadine en dernier, doucement.', 'Adapté ici d’un vieux punch américain, jamais goûté : essaie un verre avant la soirée.'],
+    garnish: 'De la muscade dessus, une tranche d’orange et une tête de menthe.',
+  },
 ]

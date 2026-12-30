@@ -14,7 +14,7 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
   const [drink, setDrink] = useState('')
   if (!party) return <section className="take"><p>Ouvre d’abord une soirée, dans Board.</p></section>
 
-  const recipe = RECIPES.find((r) => r.id === drink)
+  const recipe = RECIPES.find((r) => r.id === drink && !party.out.includes(r.id))
   const chosen = recipe?.name
   const choose = (who: string) => {
     setName(who)
@@ -38,7 +38,7 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
       <h2>Quoi ?</h2>
       {DRINKS.map((drinks) => (
         <div className="pick what" key={drinks[0].id}>
-          {drinks.map((r) => <button type="button" key={r.id} className={standardDrinks(r) === 0 ? 'soft' : undefined} disabled={Boolean(refusalOf(name, r))} aria-pressed={r.id === drink} onClick={() => setDrink(r.id)}>{r.name}</button>)}
+          {drinks.map((r) => <button type="button" key={r.id} className={standardDrinks(r) === 0 ? 'soft' : r.bonus ? 'bonus' : undefined} disabled={party.out.includes(r.id) || Boolean(refusalOf(name, r))} aria-pressed={r.id === drink} onClick={() => setDrink(r.id)}>{r.name}</button>)}
         </div>
       ))}
       <div aria-live="polite">

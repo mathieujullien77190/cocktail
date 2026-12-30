@@ -55,6 +55,8 @@ export type Recipe = {
   prep: number
   /** Ajouté après coup avec les produits déjà dans la liste : bordure orange. */
   extra?: boolean
+  /** Fait avec les restes, sans rien acheter, et à débloquer par les invités : en rouge. */
+  bonus?: boolean
 }
 
 /** Quantités par identifiant : verres voulus par recette, ou réserve par ingrédient. */
@@ -73,6 +75,6 @@ export type Visit = { id: string; uid: string; name: string; device: string; at:
 
 export type Blocked = { uid: string; name: string }
 
-export type Party = { code: string; open: boolean; at: number }
+export type Party = { code: string; open: boolean; at: number; /** Cocktails finis, dits par le bar. */ out: string[] }
 
 export type Buy = { ingredient: Ingredient; need: number; stock: number; missing: number; packs: number; cost: number }

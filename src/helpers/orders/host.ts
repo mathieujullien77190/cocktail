@@ -26,7 +26,11 @@ export const watchOrders = (onOrders: OnOrders, onError: Fail): Stop => watch(qu
 export const watchParties = (onParty: (party: Party | null) => void, onError: Fail): Stop =>
   onSnapshot(parties(), (snap) => onParty(snap.docs.map(partyOf).sort((a, b) => b.at - a.at)[0] ?? null), onError)
 
-export const startParty = (code: string): Promise<void> => setDoc(doc(parties(), code), { open: true, at: serverTimestamp() })
+export const startParty = (code: string, out: string[] = []): Promise<void> => setDoc(doc(parties(), code), { open: true, at: serverTimestamp(), out })
+
+/** Un cocktail fini, ou de retour : les invités ne peuvent plus le commander. */
+export const setOut = ({ code, out }: Party, cocktail: string, gone: boolean): Promise<void> =>
+  updateDoc(doc(parties(), code), { out: gone ? [...out, cocktail] : out.filter((id) => id !== cocktail) })
 
 /** Rouvrir repart pour un jour. */
 export const setOpen = (code: string, open: boolean): Promise<void> => updateDoc(doc(parties(), code), open ? { open, at: serverTimestamp() } : { open })
@@ -47,9 +51,9 @@ export const removeOrder = async (id: string): Promise<void> => {
 }
 
 /** Change le code sans toucher aux commandes : qui a l'ancien ne peut plus commander. */
-export const renewCode = async (old: string, code: string): Promise<void> => {
+export const renewCode = async ({ code: old, out }: Party, code: string): Promise<void> => {
   if (code === old) return
-  await startParty(code)
+  await startParty(code, out)
   await deleteDoc(doc(parties(), old))
 }
 

@@ -12,4 +12,6 @@ export type BlockedListProps = { list: Blocked[]; onError: (text: string) => voi
 
 export type QueueProps = { orders: Order[]; onError: (text: string) => void }
 
+export type RemainingProps = { party: Party; orders: Order[]; onError: (text: string) => void }
+
 export type RowProps = { order: Order; rank: number; now: number; onError: (text: string) => void }

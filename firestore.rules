@@ -89,15 +89,18 @@ service cloud.firestore {
       allow delete: if signed() && request.auth.uid == uid;
     }
 
+    // Cocktails finis, dits par le bar.
+    function outOk() { return !('out' in request.resource.data) || (request.resource.data.out is list && request.resource.data.out.size() <= 40); }
+
     // L'identifiant est le code de la soirée : qui le connaît la trouve, personne ne peut la chercher.
     match /parties/{code} {
       allow get: if signed();
       allow list, delete: if isHost();
       allow create: if isHost() && code.matches('[0-9]{4}')
-        && request.resource.data.keys().hasOnly(['open', 'at']) && request.resource.data.open is bool
+        && request.resource.data.keys().hasOnly(['open', 'at', 'out']) && request.resource.data.open is bool && outOk()
         && request.resource.data.at == request.time;
       allow update: if isHost()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'at']) && request.resource.data.open is bool
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'at', 'out']) && request.resource.data.open is bool && outOk()
         && (request.resource.data.at == resource.data.at || request.resource.data.at == request.time);
     }
 
@@ -113,7 +116,7 @@ service cloud.firestore {
       // Une soirée oubliée ne prend plus de commandes au bout d'un jour.
       function partyOpen() {
         let party = get(/databases/$(db)/documents/parties/$(data().code)).data;
-        return party.open == true && request.time < party.at + duration.value(24, 'h');
+        return party.open == true && !(data().cocktail in party.get('out', [])) && request.time < party.at + duration.value(24, 'h');
       }
 
       allow get: if signed() && (resource.data.uid == request.auth.uid || isHost());

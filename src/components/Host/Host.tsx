@@ -10,6 +10,7 @@ import { Header } from './Header'
 import { Password } from './Password'
 import { PartyPanel } from './PartyPanel'
 import { Queue } from './Queue'
+import { Remaining } from './Remaining'
 import { Take } from './Take'
 
 /** Page du bar, pour qui a le mot de passe : les règles de la base refusent tout aux autres. */
@@ -58,6 +59,7 @@ export const Host = () => {
       <div className="commandes">
         <PartyPanel party={party} onError={setProblem} />
         <Queue orders={orders} onError={setProblem} />
+        {party && <Remaining party={party} orders={orders} onError={setProblem} />}
         <BlockedList list={blocked} onError={setProblem} />
       </div>
       <Take party={party} onSent={() => show('commandes')} onError={setProblem} />

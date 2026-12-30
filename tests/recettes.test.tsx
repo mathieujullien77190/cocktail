@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vitest'
 import App from '@/components/App'
 import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
-import { INGREDIENTS, RECIPES, STORAGE } from '@/constants'
-import { shoppingOf } from '@/helpers/calc'
+import { AT_HOME, INGREDIENTS, RECIPES, START_GLASSES, STORAGE } from '@/constants'
+import { shoppingOf, totalOf } from '@/helpers/calc'
 import type { Buy } from '@/types'
 import { article, button, click, text } from './tools'
 import { clipboard } from './setup'
@@ -27,7 +27,7 @@ describe('page des recettes', () => {
     render(<App />)
     click('Un verre de plus', article('Daiquiri'))
     expect(stored(STORAGE.glasses).daiquiri).toBe(9)
-    expect(text()).toContain('En tout : 103 verres et ≈')
+    expect(text()).toContain('En tout : 111 verres et ≈')
     click('Un verre de moins', article('Daiquiri'))
     expect(stored(STORAGE.glasses).daiquiri).toBe(8)
   })
@@ -147,6 +147,16 @@ describe('fiche', () => {
   it('marque les cocktails ajoutés après ceux de base', () => {
     render(<App />)
     for (const r of RECIPES) expect(within(article(r.name)).queryByText('Ajouté') !== null).toBe(Boolean(r.extra))
+  })
+  it('marque en rouge celui fait avec les restes, sans rien changer aux courses', () => {
+    render(<App />)
+    const card = article('Fish House Punch')
+    expect(card.className).toContain('bonus')
+    expect(card.textContent).toContain('Gratos')
+    expect(card.textContent).not.toContain('€ le verre')
+    const total = (n: number) => totalOf(shoppingOf({ ...START_GLASSES, 'fish-house-punch': n }, AT_HOME))
+    expect(total(8)).toBeCloseTo(total(0))
+    expect(total(9)).toBeGreaterThan(total(0))
   })
   it('dit ce que la réserve permet, et ce qui n’a pas de prix', () => {
     const base = RECIPES.find((r) => r.id === 'daiquiri')!

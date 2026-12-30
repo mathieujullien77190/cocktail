@@ -73,6 +73,8 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Au bar, à sa demande : Prendre ou Refuser, puis Servi ; Annuler rend une commande prise à la file. Servie : Supprimer, puis « Oui, supprimer », l'efface de partout avec sa note (`removeOrder`). Une commande passée par le bar se voit aussi chez l'invité du même pseudo.
 - Stats chez les invités seulement, pas au bar, à sa demande : les siennes, ses hauts faits, puis la soirée. Un invité lit les commandes et les notes des autres après avoir donné le bon code (`members`).
 - Classement des invités au nombre de verres, avec ou sans alcool, à sa demande : jamais sur l'alcool bu. À sa demande, pas de repère santé, pas de « dont 3 sans alcool » (ne stigmatiser personne, qu'il en boive ou non), pas de total d'alcool bu, et les stats de la soirée commencent par les chiffres et s'arrêtent au classement des cocktails, sans remise de prix. Les prix de bar (`BAR`) sont supposés : le dire.
+- Fish House Punch (`bonus`), à sa demande : en rouge, « Gratos », fait avec les restes ; de 0 à 8 verres, les courses coûtent pareil (`npm run check` le vérifie). Chez l'invité, à débloquer après 6 cocktails différents servis (`UNLOCK`), avec ou sans alcool, puis une seule fois par personne ; « Commander » dit ce qu'il manque. Au bar, sans condition. Vérifié par la page seulement, pas par les règles.
+- « Ce qu'il reste », sur le Board, à sa demande : verres prévus (`start`) moins ceux commandés, en théorie. « Plus de … » le grise chez les invités et au bar (`out` de la soirée, vérifié par les règles) ; « Remettre » l'annule. Ce n'est jamais automatique à zéro : c'est le bar qui décide.
 - Notes de 1 à 5 étoiles, en un clic, sur un verre servi ; les règles le vérifient. Moyenne sur chaque cocktail.
 - Hauts faits (`helpers/achievements`), à sa demande : cachés, seule leur icône grisée se voit. Jamais un qui pousse à boire de l'alcool.
 - Pas d'avertissement sur la carte des invités, à sa demande : liste plus courte, et l'alcool y est déjà refusé aux pseudos concernés. Sous « Pour ? » et les pseudos, un trait puis deux onglets, à sa demande : Sans alcool, ouvert au départ et en choisissant un enfant, et Avec alcool.
@@ -85,6 +87,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Réglage recette par recette seulement : pas de bouton commun, à sa demande.
 - Œufs : à 0, il les prend à part (`aside` du produit).
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
+- Fish House Punch : adapté ici d'un vieux punch américain, jamais goûté : la recette le dit.
 - Rhum : ambré pour le Painkiller et le Planteur, blanc pour le Daiquiri, choisi avec lui.
 - Verres dessinés d'après de vraies photos (`src/constants/looks.ts`), à sa demande : couleur du mélange, mousse, glaçons, bulles, et la déco de la recette seulement.
 - Citron : jus en bouteille, plus simple, à sa demande. Vrais citrons seulement pilés (Caipirinha) et en rondelles (Daiquiri, French 75, Virgin Sunrise).

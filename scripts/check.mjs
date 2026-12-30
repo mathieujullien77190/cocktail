@@ -1,6 +1,8 @@
 // Contrôle des recettes et des calculs : npm run check
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { alreadyHad, lockOf } from '../src/helpers/bonus.ts'
+import { leftOf } from '../src/helpers/left.ts'
 import { BAR, HELPED, MILK_ONLY, NAMES, PHONE_NAMES, SOFT_ONLY, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
 import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf, withNew } from '../src/helpers/calc.ts'
 import { achievementsOf } from '../src/helpers/achievements.ts'
@@ -66,5 +68,17 @@ assert(feats([], ['daiquiri', 'planteur', 'summertime'].map((c) => note(c, 5))).
 assert(!feats([], [note('daiquiri', 5), note('planteur', 5), note('summertime', 4)]).includes('perfect'))
 
 for (const r of RECIPES) console.log(r.name, costOf(r).price.toFixed(2), '€', standardDrinks(r).toFixed(1), 'verre(s) standard')
+// Celui à débloquer : fait avec les restes, il ne change rien au total.
+const punch = (n) => totalOf(shoppingOf({ ...START_GLASSES, 'fish-house-punch': n }, AT_HOME))
+assert.equal(punch(0).toFixed(2), punch(8).toFixed(2), 'le cocktail en rouge doit rester gratuit')
+const drunk = (ids) => ids.map((cocktail, i) => ({ id: `Titi_${i}`, cocktail, status: 'served' }))
+const bonus = RECIPES.find((r) => r.bonus)
+const six = RECIPES.filter((r) => !r.bonus).slice(0, 6).map((r) => r.id)
+assert(lockOf(bonus, drunk(six.slice(1))), 'cinq ne suffisent pas')
+assert(lockOf(bonus, drunk([...six.slice(1), six[1], bonus.id])), 'six différents, sans le compter lui')
+assert.equal(lockOf(bonus, drunk(six)), undefined)
+assert(alreadyHad(bonus, drunk([bonus.id])), 'une seule fois')
+assert.equal(leftOf(drunk(['daiquiri', 'daiquiri'])).find((l) => l.recipe.id === 'daiquiri').left, 6)
+
 console.log('Départ :', totalOf(shoppingOf(withNew({}), AT_HOME)).toFixed(2), '€')
 console.log('Tout est bon')
