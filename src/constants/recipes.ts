@@ -92,7 +92,7 @@ export const RECIPES: Recipe[] = [
     id: 'daiquiri', name: 'Daiquiri', prep: 4, kind: 'Short drink', glass: 'Verre à martini, rafraîchi', shape: 'martini', method: 'Shaker',
     extra: true,
     ice: { shaker: 6, glass: 0 },
-    lines: [{ id: 'rum', amount: 5 }, { id: 'lime', amount: 2.5 }, { id: 'cane', amount: 1.5 }],
+    lines: [{ id: 'whiteRum', amount: 5 }, { id: 'lime', amount: 2.5 }, { id: 'cane', amount: 1.5 }],
     steps: ['Mets tout dans le shaker avec les glaçons, puis shake fort.', 'Filtre dans le verre froid.'],
   },
   {
