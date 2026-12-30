@@ -6,6 +6,8 @@ const INSIDE = { tumbler: { d: 'M20 26 L25 111 Q25 114 28 114 H72 Q75 114 75 111
 const RIM = { tumbler: 80, martini: 88, flute: 67 }
 
 const CUBES = [[30, 24, -12], [53, 20, 14], [40, 45, 22], [58, 50, -8], [30, 64, 8]]
+/** Glace pilée : un petit tas qui dépasse de la boisson. */
+const CRUSHED = [[24, 24, 10], [32, 26, 40], [41, 24, 5], [50, 27, 30], [59, 24, 60], [68, 25, 15], [28, 17, 55], [37, 16, 20], [46, 17, 70], [55, 16, 35], [64, 17, 5], [41, 9, 45], [51, 9, 12], [33, 34, 25], [47, 36, 50], [62, 34, 10]]
 const BUBBLES = [[44, 30], [55, 26], [50, 42], [46, 54], [54, 60], [49, 69], [57, 40], [42, 22]]
 
 /** Verre dessiné : boisson mélangée, mousse, glaçons, bulles et déco. */
@@ -23,11 +25,12 @@ export const Glass = ({ shape, look: { fill, foam, ice, bubbles, deco }, id }: G
         {bubbles && BUBBLES.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.5" fill="#fff" opacity=".8" />)}
         {foam && <rect y={top} width="100" height={thick} fill={foam} />}
       </g>
-      {ice && CUBES.map(([x, y, turn]) => <rect key={`${x}-${y}`} x={x} y={y} width="17" height="17" rx="3" transform={`rotate(${turn} ${x + 8} ${y + 8})`} fill="#fff" fillOpacity=".32" stroke="#fff" strokeOpacity=".75" strokeWidth="1.3" />)}
+      {ice === 'crushed' && CRUSHED.map(([x, y, turn]) => <rect key={`${x}-${y}`} x={x} y={y} width="9" height="8" rx="2" transform={`rotate(${turn} ${x + 4} ${y + 4})`} fill="#fff" fillOpacity=".8" stroke="#d9c98f" strokeWidth=".7" />)}
+      {ice === 'cubes' && CUBES.map(([x, y, turn]) => <rect key={`${x}-${y}`} x={x} y={y} width="17" height="17" rx="3" transform={`rotate(${turn} ${x + 8} ${y + 8})`} fill="#fff" fillOpacity=".32" stroke="#fff" strokeOpacity=".75" strokeWidth="1.3" />)}
       <path className="outline" d={OUTLINE[shape]} />
       {shape === 'flute' && <path className="outline" d="M50 79 V114 M34 116 H66" />}
       {shape === 'martini' && <path className="outline" d="M50 66 V114 M30 116 H70" />}
-      <Deco names={deco} top={top} rim={RIM[shape]} />
+      <Deco names={deco} top={ice === 'crushed' ? top - 10 : top} rim={RIM[shape]} />
     </svg>
   )
 }

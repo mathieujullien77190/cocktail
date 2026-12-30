@@ -7,10 +7,10 @@ export const RECIPES: Recipe[] = [
     ice: { shaker: 6, glass: 6 },
     lines: [
       { id: 'rum', amount: 6 }, { id: 'pineappleJuice', amount: 12 }, { id: 'orange', amount: 3 }, { id: 'coconut', amount: 3 }, { id: 'cane', amount: 1, text: '1 cl, à ton goût' },
-      { id: 'nutmeg', amount: 1, garnish: true },
+      { id: 'nutmeg', amount: 1, garnish: true }, { id: 'orangeSlice', amount: 1, garnish: true }, { id: 'mint', amount: 1, garnish: true },
     ],
     steps: ['Secoue bien la crème de coco avant de l’ouvrir.', 'Mets tout dans le shaker avec des glaçons, puis shake fort.', 'Verse sur la glace.'],
-    garnish: 'De la muscade dessus.',
+    garnish: 'De la muscade dessus, une tranche d’orange et une tête de menthe.',
   },
   {
     id: 'summertime', name: 'Summertime', prep: 3, kind: 'Sans alcool', glass: 'Tumbler plein de glace', shape: 'tumbler', method: 'Blender',
