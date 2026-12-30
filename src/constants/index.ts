@@ -19,8 +19,8 @@ export const MAX_GLASSES = 50
 export const START_EACH = 8
 export const START_GLASSES: Counts = Object.fromEntries(RECIPES.map((r) => [r.id, START_EACH]))
 
-/** Bouteilles déjà à la maison, en cl : niveaux estimés à l'œil. Gin : 70 cl à moitié. Rhum ambré : 70 cl aux deux tiers, et 40 cl de Lagoa, arrondis à 88. Vodka : 70 cl presque pleine. */
-export const AT_HOME: Counts = { gin: 35, cachaca: 25, rum: 88, vodka: 65 }
+/** Bouteilles déjà à la maison, en cl : niveaux estimés à l'œil. Son gin (35 cl) n'y est pas : il en rachète et garde le sien. Rhum ambré : 70 cl aux deux tiers, et 40 cl de Lagoa, arrondis à 88. Vodka : 70 cl presque pleine. */
+export const AT_HOME: Counts = { cachaca: 25, rum: 88, vodka: 65 }
 
 export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplacé', unpriced: 'Prix à voir', missing: 'Pas trouvé' }
 
