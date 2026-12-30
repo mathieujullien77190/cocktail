@@ -17,7 +17,7 @@ export const factsOf = (s: Stats): Fact[] => {
     { value: plural(s.cubes, 'glaçon'), label: `≈ ${decimal(kilos)} kg de glace` },
   ]
   if (s.shakes > 0) facts.push({ value: minutes(s.shakes * FUN.shakeSeconds * 1000), label: 'à secouer le shaker' })
-  if (s.lemons + s.limes > 0) facts.push({ value: plural(s.lemons + s.limes, 'citron'), label: 'pressés ou pilés', joke: `${s.lemons} jaune${s.lemons > 1 ? 's' : ''}, ${s.limes} vert${s.limes > 1 ? 's' : ''}` })
+  if (s.lemonCl > 0) facts.push({ value: `${decimal(s.lemonCl)} cl`, label: 'de jus de citron', joke: 'jaune et vert' })
   if (s.wait) facts.push({ value: minutes(s.wait.average), label: 'd’attente en moyenne', joke: `record du bar : ${minutes(s.wait.best)}` })
   if (s.rush) facts.push({ value: clock(s.rush.at), label: 'le quart d’heure de folie', joke: `${plural(s.rush.count, 'commande')} d’un coup` })
   return facts

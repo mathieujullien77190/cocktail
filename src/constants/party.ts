@@ -41,4 +41,4 @@ export const HOST_VIEWS = [{ id: 'commandes', label: 'Board' }, { id: 'prise', l
 export const BAR = { strong: 12, soft: 7 }
 
 /** Pour les comparaisons du bilan : ordres de grandeur. */
-export const FUN = { cubeGrams: 20, shakeSeconds: 12, lemonCl: 4, limeCl: 2.5 }
+export const FUN = { cubeGrams: 20, shakeSeconds: 12 }

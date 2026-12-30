@@ -3,7 +3,7 @@ import type { GlassProps } from './types'
 
 const OUTLINE = { tumbler: 'M18 8 L24 112 Q24 116 28 116 H72 Q76 116 76 112 L82 8', martini: 'M6 14 L50 66 L94 14 Z', flute: 'M32 6 L42 74 Q50 82 58 74 L68 6' }
 const INSIDE = { tumbler: { d: 'M20 26 L25 111 Q25 114 28 114 H72 Q75 114 75 111 L80 26 Z', top: 26, bottom: 114, foam: 9 }, martini: { d: 'M16 24 L50 63 L84 24 Z', top: 24, bottom: 63, foam: 6 }, flute: { d: 'M35 16 L44 73 Q50 79 56 73 L65 16 Z', top: 16, bottom: 77, foam: 5 } }
-const RIM = { tumbler: 80, martini: 88, flute: 67 }
+const RIM = { tumbler: 80, martini: 85, flute: 67 }
 
 const CUBES = [[30, 24, -12], [53, 20, 14], [40, 45, 22], [58, 50, -8], [30, 64, 8]]
 /** Glace pilée : un petit tas qui dépasse de la boisson. */

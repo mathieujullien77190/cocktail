@@ -1,4 +1,4 @@
-import { BAR, FUN, INGREDIENTS, RECIPES } from '../constants/index.ts'
+import { BAR, INGREDIENTS, RECIPES } from '../constants/index.ts'
 import type { Counts, Order, Rating, Recipe } from '../types/index.ts'
 import { alcoholOf, costOf, needOf, totalIce } from './calc.ts'
 
@@ -15,8 +15,8 @@ export type Stats = {
   bar: number
   litres: number
   cubes: number
-  lemons: number
-  limes: number
+  /** Jus de citron, jaune et vert, en cl. */
+  lemonCl: number
   shakes: number
   /** En millisecondes. */
   wait?: { average: number; best: number }
@@ -65,8 +65,7 @@ export const statsOf = (orders: Order[]): Stats => {
     bar: sum((r) => (isSoft(r) ? BAR.soft : BAR.strong)),
     litres: INGREDIENTS.reduce((total, i) => total + (i.unit === 'cl' ? needOf(i.id, counts) : 0), 0) / 100,
     cubes: totalIce(counts),
-    lemons: Math.ceil(needOf('lemon', counts) / FUN.lemonCl),
-    limes: Math.ceil(needOf('lime', counts) / FUN.limeCl),
+    lemonCl: needOf('lemon', counts) + needOf('lime', counts),
     shakes: sum((r) => (r.ice.shaker > 0 ? 1 : 0)),
     wait: waits.length ? { average: waits.reduce((a, b) => a + b, 0) / waits.length, best: Math.min(...waits) } : undefined,
     rush: rush && { at: Number(rush[0]), count: rush[1] },

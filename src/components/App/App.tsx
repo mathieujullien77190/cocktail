@@ -41,7 +41,7 @@ export const App = () => {
       ))}
       <Shopping list={shoppingOf(glasses, AT_HOME)} done={done} onDone={setDone} />
       <footer>
-        <p>Le signe ≈ marque une estimation : jus d’un citron, tranches d’une orange, framboises d’une barquette, glaçons de taille normale. Un verre standard contient 10 g d’alcool pur.</p>
+        <p>Le signe ≈ marque une estimation : rondelles d’un citron ou d’une orange, têtes d’un bouquet de menthe, framboises d’une barquette, glaçons de taille normale. Un verre standard contient 10 g d’alcool pur.</p>
       </footer>
       <Tabs tabs={VIEWS} value={view} onChange={show} />
     </main>

@@ -9,6 +9,8 @@ const PHOTOS: Record<string, string> = {
   cognac: '314/769/007/1600/front_fr.3',
   coconut: '356/007/125/3264/front_fr.42',
   cane: '324/541/424/1701/front_fr.34',
+  lemon: '800/949/000/1087/front_fr.18',
+  lime: '356/007/143/4663/front_fr.7',
   grenadine: '327/019/000/5100/front_fr.165',
   // Le même jus, en 1 l.
   orange: '356/007/047/8637/front_fr.143',
@@ -26,6 +28,6 @@ const PHOTOS: Record<string, string> = {
 }
 
 /** Produits sans marque ou sans bonne photo. */
-export const ICONS: Record<string, string> = { lemon: '🍋', lime: '🍋‍🟩', orangeSlice: '🍊', celery: '🥬', mint: '🌿', egg: '🥚' }
+export const ICONS: Record<string, string> = { lemonSlice: '🍋', limeFruit: '🍋‍🟩', orangeSlice: '🍊', celery: '🥬', mint: '🌿', egg: '🥚' }
 
 export const photoOf = (id: string): string | undefined => PHOTOS[id] && `https://images.openfoodfacts.org/images/products/${PHOTOS[id]}.200.jpg`

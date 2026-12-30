@@ -57,7 +57,7 @@ describe('recettes et courses', () => {
   })
   it('dessine chaque cocktail, avec la déco de sa recette seulement', () => {
     expect(Object.keys(LOOKS).sort()).toEqual(RECIPES.map((r) => r.id).sort())
-    const from: Record<string, string> = { orange: 'orangeSlice', salt: 'celerySalt' }
+    const from: Record<string, string> = { orange: 'orangeSlice', salt: 'celerySalt', lime: 'limeFruit', limeSlice: 'limeFruit' }
     for (const r of RECIPES) {
       expect(LOOKS[r.id].fill.length).toBeGreaterThan(1)
       for (const d of LOOKS[r.id].deco) expect(r.lines.map((l) => l.id)).toContain(from[d] ?? d)
@@ -132,8 +132,7 @@ describe('stats', () => {
   })
   it('écrit les chiffres, avec leurs accords', () => {
     const many = factsOf(statsOf([...night, ...['daiquiri', 'clover-club', 'daiquiri', 'daiquiri', 'daiquiri', 'bloody-mary', 'bloody-mary'].map((c) => orderOf(c))])).map((f) => `${f.value} ${f.label} ${f.joke}`).join('\n')
-    expect(many).toMatch(/citrons pressés/)
-    expect(many).toMatch(/jaunes, \d+ verts/)
+    expect(many).toMatch(/\d cl de jus de citron/)
     expect(factsOf(statsOf([orderOf('daiquiri', { servedAt: undefined })])).map((f) => f.label)).not.toContain('d’attente en moyenne')
     expect(factsOf(statsOf([])).map((f) => f.label)).not.toContain('à secouer le shaker')
   })

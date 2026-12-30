@@ -83,11 +83,15 @@ describe('courses', () => {
     expect(sums.length).toBeGreaterThan(2)
     expect(sums.reduce((a, b) => a + b, 0)).toBeCloseTo(list.reduce((sum, b) => sum + b.cost, 0))
   })
+  it('dessine un citron pour les rondelles', () => {
+    render(<Shopping list={shoppingOf({ 'french-75': 7 }, {})} done={{}} onDone={() => undefined} />)
+    expect(screen.getByText('Citron jaune, pour la rondelle').closest('li')!.querySelector('.photo')!.textContent).toBe('🍋')
+  })
   it('montre la photo du produit, un dessin pour un fruit, ou rien', () => {
     render(<Shopping list={shoppingOf({ 'clover-club': 8 }, {})} done={{}} onDone={() => undefined} />)
     const photo = (name: string) => screen.getByText(name).closest('li')!.querySelector('.photo')!
     expect(photo('Gin Bombay Sapphire').querySelector('img')!.src).toMatch(/^https:\/\/images\.openfoodfacts\.org\/.+\.200\.jpg$/)
-    expect(photo('Citron jaune, pour le jus').textContent).toBe('🍋')
+    expect(photo('Framboises').innerHTML).toBe('')
     expect(photo('Cordial rose et framboise Belvoir').innerHTML).toBe('')
     expect(text()).toContain('Open Food Facts, licence CC BY-SA')
   })

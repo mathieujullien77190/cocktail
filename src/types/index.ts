@@ -27,7 +27,7 @@ export type Line = { id: string; amount: number; /** Texte du livre, quand il ne
 export type Shape = 'tumbler' | 'martini' | 'flute'
 
 /** Dessin de la boisson dans son verre. */
-export type Look = { /** Du haut vers le bas, deux couleurs au moins. */ fill: string[]; foam?: string; ice?: 'cubes' | 'crushed'; bubbles?: true; deco: ('mint' | 'orange' | 'celery' | 'raspberry' | 'lime' | 'nutmeg' | 'salt')[] }
+export type Look = { /** Du haut vers le bas, deux couleurs au moins. */ fill: string[]; foam?: string; ice?: 'cubes' | 'crushed'; bubbles?: true; deco: ('mint' | 'orange' | 'celery' | 'raspberry' | 'lime' | 'limeSlice' | 'lemonSlice' | 'nutmeg' | 'salt')[] }
 
 /** Avertissement : `title` dit le danger, `text` quoi faire. */
 export type Danger = { title: string; text: string }

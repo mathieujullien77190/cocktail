@@ -3,6 +3,9 @@ import type { DecoProps } from './types'
 const LEAVES = [[-9, -4, -50], [9, -4, 50], [-5, -12, -20], [6, -13, 24], [0, -7, 0]]
 const DOTS = [[-20, 3], [-13, 5], [-7, 2], [-1, 5], [5, 3], [11, 5], [17, 2], [22, 4]]
 
+/** Rondelles posées sur le bord du verre. */
+const RIM_FRUITS = [{ name: 'orange', skin: '#f07f13', flesh: '#ffb84d' }, { name: 'lemonSlice', skin: '#f2c81d', flesh: '#fdf0a0' }, { name: 'limeSlice', skin: '#6fa52c', flesh: '#d5e88a' }] as const
+
 const Slice = ({ x, y, r, skin, flesh }: { x: number; y: number; r: number; skin: string; flesh: string }) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={r} fill={skin} />
@@ -18,7 +21,7 @@ export const Deco = ({ names, behind, top, rim }: DecoProps) => {
   return (
     <>
       {has('lime') && <><Slice x={40} y={92} r={11} skin="#6fa52c" flesh="#d5e88a" /><Slice x={62} y={80} r={10} skin="#6fa52c" flesh="#d5e88a" /></>}
-      {has('orange') && <Slice x={rim} y={8} r={14} skin="#f07f13" flesh="#ffb84d" />}
+      {RIM_FRUITS.map(({ name, skin, flesh }) => has(name) && <Slice key={name} x={rim} y={8} r={14} skin={skin} flesh={flesh} />)}
       {has('mint') && <g transform={`translate(38 ${top})`}>{LEAVES.map(([x, y, turn]) => <ellipse key={turn} cx={x} cy={y} rx="5" ry="9" transform={`rotate(${turn} ${x} ${y})`} fill="#3f9a45" stroke="#26702f" strokeWidth="1" />)}</g>}
       {has('raspberry') && [58, 69].map((x) => (
         <g key={x} transform={`translate(${x} ${top - 3})`} fill="#d3213f" stroke="#a01230" strokeWidth=".7">
