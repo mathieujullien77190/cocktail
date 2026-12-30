@@ -84,6 +84,21 @@ describe('commandes dans la base', () => {
     expect(['parties', 'orders', 'ratings', 'members', 'visits', 'blocked'].flatMap(fake.paths)).toEqual([])
     expect(['hosts', 'secrets'].flatMap(fake.paths)).toHaveLength(2)
   })
+  it('finit d’effacer avant de déconnecter le bar, même après un échec', async () => {
+    for (const path of ['parties/1234', 'visits/a_0', 'blocked/b', 'hosts/h']) fake.seed(path, {})
+    const erased = api.eraseParty()
+    const left = api.leaveBar('h')
+    expect(fake.paths('hosts')).toHaveLength(1)
+    await left
+    expect(['visits', 'blocked', 'hosts'].flatMap(fake.paths)).toEqual([])
+    await erased
+    fake.seed('parties/1234', {})
+    fake.seed('hosts/h', {})
+    fake.failNext('parties')
+    await expect(api.eraseParty()).rejects.toBeDefined()
+    await api.leaveBar('h')
+    expect(fake.paths('hosts')).toEqual([])
+  })
   it('ne lit jamais plus que le plafond', async () => {
     let seen: Order[] = []
     for (let i = 0; i <= MAX_SHOWN; i += 1) fake.seed(`orders/a_${i}`, stored('a', 'Titi', 'daiquiri'))

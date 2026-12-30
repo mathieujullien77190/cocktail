@@ -1,4 +1,4 @@
-import { BAR, FUN, RECIPES } from '@/constants'
+import { FUN, RECIPES } from '@/constants'
 import { decimal, euros, glassWord } from '@/helpers/format'
 import type { Stats } from '@/helpers/stats'
 import type { Fact } from './types'
@@ -17,7 +17,7 @@ export const factsOf = (s: Stats): Fact[] => {
     { value: `${decimal(s.litres)} l`, label: 'de liquide versé' },
     { value: plural(s.cubes, 'glaçon'), label: `≈ ${decimal(kilos)} kg de glace` },
   ]
-  if (s.shakes > 0) facts.push({ value: minutes(s.shakes * FUN.shakeSeconds * 1000), label: 'à secouer le shaker', joke: 'séance de sport validée' })
+  if (s.shakes > 0) facts.push({ value: minutes(s.shakes * FUN.shakeSeconds * 1000), label: 'à secouer le shaker' })
   if (s.lemons + s.limes > 0) facts.push({ value: plural(s.lemons + s.limes, 'citron'), label: 'pressés ou pilés', joke: `${s.lemons} jaune${s.lemons > 1 ? 's' : ''}, ${s.limes} vert${s.limes > 1 ? 's' : ''}` })
   if (s.wait) facts.push({ value: minutes(s.wait.average), label: 'd’attente en moyenne', joke: `record du bar : ${minutes(s.wait.best)}` })
   if (s.rush) facts.push({ value: clock(s.rush.at), label: 'le quart d’heure de folie', joke: `${plural(s.rush.count, 'commande')} d’un coup` })
@@ -40,12 +40,3 @@ export const personalFacts = (s: Stats): Fact[] => {
 }
 
 export const averageDrinks = (s: Stats): number => (s.guests ? s.alcohol / 10 / s.guests : 0)
-
-export const reportText = (s: Stats): string =>
-  [
-    'Bilan de la soirée',
-    ...factsOf(s).map((f) => `- ${f.value} ${f.label}${f.joke ? ` (${f.joke})` : ''}`),
-    'Classement : ' + s.ranking.map(({ recipe, count }) => `${recipe.name} ${count}`).join(', '),
-    ...s.awards.map((a) => `${a.title} : ${a.name} (${a.why})`),
-    `Prix de bar supposés : ${BAR.strong} € avec alcool, ${BAR.soft} € sans.`,
-  ].join('\n')

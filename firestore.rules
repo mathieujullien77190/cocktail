@@ -85,6 +85,8 @@ service cloud.firestore {
       allow create: if signed() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['password']) && request.resource.data.password is string
         && request.resource.data.password == get(/databases/$(db)/documents/secrets/bar).data.password;
+      // La croix du bar : chacun ne retire que son appareil.
+      allow delete: if signed() && request.auth.uid == uid;
     }
 
     // L'identifiant est le code de la soirée : qui le connaît la trouve, personne ne peut la chercher.

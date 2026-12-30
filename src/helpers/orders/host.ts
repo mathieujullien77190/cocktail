@@ -9,6 +9,15 @@ import { send } from './guest'
 /** Le mot de passe est vérifié par les règles de la base ; ensuite, cet appareil reste du bar. */
 export const joinBar = (uid: string, password: string): Promise<void> => setDoc(doc(firebase().db, 'hosts', uid), { password })
 
+/** Effacement en cours : se déconnecter au milieu le couperait, faute de droits. */
+let erasing: Promise<void> = Promise.resolve()
+
+/** Cet appareil n'est plus du bar : le mot de passe est redemandé. */
+export const leaveBar = async (uid: string): Promise<void> => {
+  await erasing.catch(() => undefined)
+  await deleteDoc(doc(firebase().db, 'hosts', uid))
+}
+
 export const watchHost = watchAccess('hosts')
 
 export const watchOrders = (onOrders: OnOrders, onError: Fail): Stop => watch(query(orders(), orderBy('at', 'desc'), limit(MAX_SHOWN)), onOrders, onError)
@@ -54,8 +63,7 @@ export const block = async (order: Order): Promise<void> => {
 
 export const unblock = (uid: string): Promise<void> => deleteDoc(doc(blocked(), uid))
 
-/** Efface la soirée : son code d'abord, pour que plus rien n'arrive, puis les commandes, les notes et les pseudos. */
-export const eraseParty = async (): Promise<void> => {
+const eraseAll = async (): Promise<void> => {
   const { db } = firebase()
   for (const source of [parties(), orders(), ratings(), members(), visits(), blocked()]) {
     const { docs } = await getDocs(source)
@@ -66,3 +74,6 @@ export const eraseParty = async (): Promise<void> => {
     }
   }
 }
+
+/** Efface la soirée : son code d'abord, pour que plus rien n'arrive, puis les commandes, les notes et les pseudos. */
+export const eraseParty = (): Promise<void> => (erasing = eraseAll())

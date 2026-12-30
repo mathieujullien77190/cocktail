@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { renderSVG } from 'uqr'
 import Keypad from '@/components/ui/Keypad'
 import { CODE_SIZE } from '@/constants'
 import { eraseParty, isOpen, reasonOf, renewCode, setOpen, startParty } from '@/helpers/orders'
@@ -30,9 +29,8 @@ export const PartyPanel = ({ party, onError }: PartyPanelProps) => {
   const open = isOpen(party)
   return (
     <details className="panel" open={open ? undefined : true}>
-      <summary>Soirée <b className="code">{party.code}</b> · {open ? 'commandes ouvertes' : 'commandes fermées'}</summary>
-      <div className="qr" role="img" aria-label="Lien des invités à scanner" dangerouslySetInnerHTML={{ __html: renderSVG(url) }} />
-      <p>Les invités scannent ce carré, ou ouvrent la page « commander » et tapent le code.</p>
+      <summary>Soirée · {open ? 'commandes ouvertes' : 'commandes fermées'}</summary>
+      <p>Touche le code, en haut, pour montrer le carré à scanner. Sinon, les invités ouvrent la page « commander » et tapent le code.</p>
       <p className="buttons">
         <button type="button" className="action" onClick={() => navigator.clipboard.writeText(url).then(() => setCopied(true), () => onError('Copie refusée par le navigateur.'))}>{copied ? 'Lien copié' : 'Copier le lien'}</button>
         <button type="button" className="action" onClick={() => act(setOpen(party.code, !open))}>{open ? 'Fermer les commandes' : 'Rouvrir pour 24 h'}</button>
@@ -48,7 +46,7 @@ export const PartyPanel = ({ party, onError }: PartyPanelProps) => {
       )}
       {sure && (
         <p className="problem">
-          Toutes les commandes, les pseudos, les notes et les stats disparaissent pour de bon. Pour garder le bilan, copie-le avant : page des invités, onglet Stats.{' '}
+          Toutes les commandes, les pseudos, les notes et les stats disparaissent pour de bon.{' '}
           <button type="button" className="action" onClick={() => { setSure(false); act(eraseParty()) }}>Oui, tout effacer</button>{' '}
           <button type="button" className="action" onClick={() => setSure(false)}>Garder</button>
         </p>

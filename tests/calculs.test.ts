@@ -6,7 +6,7 @@ import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helper
 import { layersOf } from '@/helpers/layers'
 import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
 import { waitFor, waitOf } from '@/helpers/wait'
-import { averageDrinks, factsOf, personalFacts, reportText } from '@/components/Stats/helpers'
+import { averageDrinks, factsOf, personalFacts } from '@/components/Stats/helpers'
 import { minutes } from '@/components/Host/helpers'
 import { codeFrom } from '@/components/Order/helpers'
 import type { Recipe } from '@/types'
@@ -134,10 +134,6 @@ describe('stats', () => {
   it('écrit les chiffres d’une personne', () => {
     expect(personalFacts(statsOf([orderOf('daiquiri'), orderOf('daiquiri')])).some((f) => f.label === 'le préféré' && f.joke === '2 fois')).toBe(true)
     expect(personalFacts(statsOf([orderOf('daiquiri', { servedAt: undefined })])).map((f) => f.label)).not.toContain('le préféré')
-  })
-  it('résume la soirée en texte', () => {
-    const report = reportText(stats)
-    for (const part of ['Bilan de la soirée', 'Classement : Bloody Mary 2', 'Premier au bar : Titi', 'Prix de bar supposés']) expect(report).toContain(part)
   })
 })
 

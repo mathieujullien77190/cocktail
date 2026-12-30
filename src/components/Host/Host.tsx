@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import Tabs from '@/components/ui/Tabs'
 import { HOST_VIEWS, STORAGE } from '@/constants'
-import { enter, reasonOf, watchBlocked, watchHost, watchOrders, watchParties } from '@/helpers/orders'
+import { enter, leaveBar, reasonOf, watchBlocked, watchHost, watchOrders, watchParties } from '@/helpers/orders'
 import { useStored } from '@/helpers/useStored'
 import { useUser } from '@/helpers/useUser'
 import type { Blocked, Order, Party } from '@/types'
 import { BlockedList } from './BlockedList'
+import { Header } from './Header'
 import { Password } from './Password'
 import { PartyPanel } from './PartyPanel'
 import { Queue } from './Queue'
@@ -47,11 +48,11 @@ export const Host = () => {
   }, [todo])
 
   if (host === false && uid) return <Password uid={uid} />
-  if (!host || party === undefined || !orders) return <main><p>{problem ?? 'Chargement…'}</p></main>
+  if (!uid || !host || party === undefined || !orders) return <main><p>{problem ?? 'Chargement…'}</p></main>
 
   return (
     <main className="host" data-view={view}>
-      <h1>Bar</h1>
+      <Header code={party?.code} onLogout={() => { leaveBar(uid).catch((e) => setProblem(reasonOf(e))) }} />
       {!live && <p role="status" className="problem">Pas de réseau : les nouvelles commandes n’arrivent pas. Celles-ci restent, et tes boutons repartiront au retour.</p>}
       {problem && <p role="alert" className="problem">{problem}</p>}
       <div className="commandes">

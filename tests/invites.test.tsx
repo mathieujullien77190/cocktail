@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import Order from '@/components/Order'
 import { PHONE_NAMES, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
-import { screenIs, clipboard } from './setup'
+import { screenIs } from './setup'
 import { article, button, change, click, stored, text, typeCode } from './tools'
 
 const known = (code = '1234', name = 'Titi') => localStorage.setItem(STORAGE.guest, JSON.stringify({ name, code }))
@@ -395,14 +395,9 @@ describe('stats', () => {
     expect([...people.children].map((li) => li.textContent)).toEqual(['1Manou2 verres', '2Titi1 verre'])
     expect(text()).toContain('Les mieux notés')
     expect(text()).toContain('Rhum')
-    expect(text()).toContain('verres standard d’alcool par personne en moyenne')
+    expect(text()).toContain('verres standard d’alcool.')
     expect(text()).toContain('Qui a bu ne conduit pas')
-    click('Copier le bilan')
-    await screen.findByText('Bilan copié')
-    expect(clipboard.text).toContain('Bilan de la soirée')
-    clipboard.refuse = true
-    click('Bilan copié')
-    await screen.findByText('Copie refusée')
+    for (const gone of ['Bouteilles vidées', 'par personne en moyenne', 'Copier le bilan', 'Estimations']) expect(text()).not.toContain(gone)
   })
   it('attend la liste complète avant de classer', async () => {
     fake.seed('orders/Titi_1', stored('moi', 'Titi', 'summertime', 'served', Date.now(), { servedAt: Date.now() }))
@@ -414,11 +409,11 @@ describe('stats', () => {
     await change(() => fake.setMeta({ hasPendingWrites: false, fromCache: false }))
     expect(screen.getByRole('heading', { name: 'Classement des invités' })).toBeTruthy()
   })
-  it('se passe du repère santé et des bouteilles sans alcool', async () => {
+  it('se passe du repère santé sans alcool', async () => {
     fake.seed('orders/Titi_1', stored('moi', 'Titi', 'summertime', 'served', Date.now(), { servedAt: Date.now() }))
     screenIs.wide = true
     await enter()
     await screen.findByRole('heading', { name: 'Classement des invités' })
-    expect(text()).not.toContain('Bouteilles vidées')
+    expect(text()).not.toContain('Le repère santé')
   })
 })

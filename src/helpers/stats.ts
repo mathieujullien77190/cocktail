@@ -18,8 +18,6 @@ export type Stats = {
   alcohol: number
   cost: number
   bar: number
-  /** Bouteilles vidées, en parts de bouteille. */
-  bottles: { name: string; count: number }[]
   litres: number
   cubes: number
   lemons: number
@@ -85,7 +83,6 @@ export const statsOf = (orders: Order[]): Stats => {
     alcohol: sum(alcoholOf),
     cost: sum((r) => costOf(r).price),
     bar: sum((r) => (isSoft(r) ? BAR.soft : BAR.strong)),
-    bottles: INGREDIENTS.flatMap((i) => (i.proof && i.pack && needOf(i.id, counts) > 0 ? [{ name: i.name, count: needOf(i.id, counts) / i.pack.size }] : [])).sort((a, b) => b.count - a.count),
     litres: INGREDIENTS.reduce((total, i) => total + (i.unit === 'cl' ? needOf(i.id, counts) : 0), 0) / 100,
     cubes: totalIce(counts),
     lemons: Math.ceil(needOf('lemon', counts) / FUN.lemonCl),
