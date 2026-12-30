@@ -52,11 +52,13 @@ service cloud.firestore {
       allow read: if isHost() || isReader();
       allow delete: if isHost();
       allow create: if signed() && id.matches(request.auth.uid + '_[0-9]{1,2}')
-        && visit().keys().hasOnly(['uid', 'code', 'name', 'device', 'at'])
+        && visit().keys().hasOnly(['uid', 'code', 'name', 'device', 'at', 'place', 'network'])
         && visit().keys().hasAll(['uid', 'code', 'name', 'device', 'at'])
         && visit().uid == request.auth.uid && visit().at == request.time
         && visit().name is string && visit().name.size() <= 20
         && visit().device is string && visit().device.size() <= 60
+        && visit().get('place', '') is string && visit().get('place', '').size() <= 60
+        && visit().get('network', '') is string && visit().get('network', '').size() <= 4
         && visit().code is string && visit().code.matches('[0-9]{4}')
         && exists(/databases/$(db)/documents/parties/$(visit().code));
     }
@@ -101,7 +103,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['open', 'at', 'out']) && request.resource.data.open is bool && outOk()
         && request.resource.data.at == request.time;
       allow update: if isHost()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'at', 'out']) && request.resource.data.open is bool && outOk()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'at', 'out', 'network']) && request.resource.data.open is bool && outOk()
+        && request.resource.data.get('network', '') is string && request.resource.data.get('network', '').size() <= 4
         && (request.resource.data.at == resource.data.at || request.resource.data.at == request.time);
     }
 

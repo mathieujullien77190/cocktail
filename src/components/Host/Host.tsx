@@ -3,7 +3,7 @@ import Loading from '@/components/ui/Loading'
 import Oops from '@/components/ui/Oops'
 import Tabs from '@/components/ui/Tabs'
 import { HOST_VIEWS, STORAGE } from '@/constants'
-import { enter, leaveBar, reasonOf, watchBlocked, watchHost, watchOrders, watchParties } from '@/helpers/orders'
+import { enter, leaveBar, markNetwork, reasonOf, watchBlocked, watchHost, watchOrders, watchParties } from '@/helpers/orders'
 import { useStored } from '@/helpers/useStored'
 import { useUser } from '@/helpers/useUser'
 import type { Blocked, Order, Party } from '@/types'
@@ -44,6 +44,11 @@ export const Host = () => {
     const stops = [watchParties(setParty, fail), watchOrders((next, fresh) => { setOrders(next); setLive(fresh) }, fail), watchBlocked(setBlocked, fail)]
     return () => stops.forEach((stop) => stop())
   }, [host])
+
+  const code = host ? party?.code : undefined
+  useEffect(() => {
+    if (code) void markNetwork(code)
+  }, [code])
 
   const todo = orders?.filter((o) => o.status === 'todo').length ?? 0
   useEffect(() => {

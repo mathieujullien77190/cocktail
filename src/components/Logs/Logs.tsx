@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Loading from '@/components/ui/Loading'
 import Oops from '@/components/ui/Oops'
-import { enter, reasonOf, watchOrders, watchReader, watchVisits } from '@/helpers/orders'
+import { enter, reasonOf, watchOrders, watchParty, watchReader, watchVisits } from '@/helpers/orders'
 import { useUser } from '@/helpers/useUser'
 import type { Order, Visit } from '@/types'
 import { Lock } from './Lock'
@@ -14,6 +14,7 @@ export const Logs = () => {
   const [reader, setReader] = useState<boolean>()
   const [visits, setVisits] = useState<Visit[]>()
   const [orders, setOrders] = useState<Order[]>()
+  const [bar, setBar] = useState<string>()
   const [problem, setProblem] = useState<string>()
   const fail = (e: { code?: string }) => setProblem(reasonOf(e))
 
@@ -25,7 +26,7 @@ export const Logs = () => {
   }, [uid])
   useEffect(() => {
     if (!reader) return
-    const stops = [watchVisits(setVisits, fail), watchOrders(setOrders, fail)]
+    const stops = [watchVisits(setVisits, fail), watchOrders(setOrders, fail), watchParty((party) => setBar(party?.network), fail)]
     return () => stops.forEach((stop) => stop())
   }, [reader])
 
@@ -36,7 +37,7 @@ export const Logs = () => {
     <main>
       <h1>Journal</h1>
       <h2>Connexions ({visits.length}), commandes ({orders.length})</h2>
-      <Timeline visits={visits} orders={orders} />
+      <Timeline visits={visits} orders={orders} bar={bar} />
     </main>
   )
 }

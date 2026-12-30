@@ -16,6 +16,8 @@ Object.defineProperty(navigator, 'clipboard', {
 beforeEach(() => {
   fake.reset()
   localStorage.clear()
+  // Jamais de vrai réseau dans les tests.
+  vi.stubGlobal('fetch', async () => { throw new Error('pas de réseau') })
   location.hash = ''
   Object.assign(clipboard, { text: '', refuse: false })
 })
@@ -23,5 +25,6 @@ afterEach(() => {
   cleanup()
   vi.useRealTimers()
   vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })

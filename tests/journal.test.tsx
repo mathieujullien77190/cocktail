@@ -61,6 +61,16 @@ describe('journal', () => {
     expect(mine).toMatch(/Titi : DaiquiriServi, .+ · abcd/)
     expect(arrival).toContain('Connexion')
   })
+  it('dit la ville, et qui est sur le wifi du bar', async () => {
+    fake.signedIn('moi')
+    fake.seed('readers/moi', {})
+    visit(0, { place: 'Paris, Free', network: 'aaaa' })
+    visit(1, { place: 'Lyon, Orange', network: 'bbbb' })
+    render(<Logs />)
+    await screen.findByText('Paris, Free')
+    await change(() => fake.seed('parties/2026', { open: true, at: 1, network: 'aaaa' }))
+    expect(lines().map((l) => l.lastElementChild!.textContent)).toEqual(['Lyon, Orange · ailleurs, ou en 4G', 'Paris, Free · même wifi que le bar'])
+  })
   it('ne redemande pas le code, date ce que le serveur n’a pas daté, et dit une panne', async () => {
     fake.signedIn('moi')
     fake.seed('readers/moi', {})

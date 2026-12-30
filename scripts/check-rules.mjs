@@ -56,8 +56,11 @@ await no(updateDoc(doc(host.db, 'parties', CODE), { out: 'daiquiri' }), 'les coc
 
 await no(put(ana, 1), 'pas de commande sans pseudo réservé')
 const visit = (who, n, more = {}) => setDoc(doc(who.db, 'visits', `${who.uid}_${n}`), { uid: who.uid, code: CODE, name: 'Titi', device: 'iPhone, Safari', at: serverTimestamp(), ...more })
-await visit(ana, 0)
-for (const [why, more] of Object.entries({ 'visite sans soirée': { code: '9999' }, 'visite d’un autre': { uid: bob.uid }, 'visite à une heure inventée': { at: new Date(0) }, 'visite trop bavarde': { device: 'x'.repeat(61) } })) await no(visit(ana, 1, more), why)
+await visit(ana, 0, { place: 'Paris, Orange', network: 'a1b2' })
+await updateDoc(doc(host.db, 'parties', CODE), { network: 'a1b2' })
+await no(updateDoc(doc(ana.db, 'parties', CODE), { network: 'ffff' }), 'un invité ne change pas le réseau du bar')
+await no(updateDoc(doc(host.db, 'parties', CODE), { network: '192.168.1.1' }), 'une empreinte, pas une adresse')
+for (const [why, more] of Object.entries({ 'visite sans soirée': { code: '9999' }, 'visite d’un autre': { uid: bob.uid }, 'visite à une heure inventée': { at: new Date(0) }, 'visite trop bavarde': { device: 'x'.repeat(61) }, 'ville trop longue': { place: 'x'.repeat(61) }, 'adresse entière': { network: '192.168.1.1' } })) await no(visit(ana, 1, more), why)
 await no(visit(ana, 0), 'une visite ne se change pas')
 await no(visit(ana, 100), 'cent visites au plus')
 await no(getDocs(collection(ana.db, 'visits')), 'le journal est pour le bar')

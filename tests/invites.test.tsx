@@ -40,7 +40,7 @@ describe('entrée', () => {
     await screen.findByRole('heading', { name: 'Manou' })
     expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: 'Manou' })
     expect(fake.get('members/moi')).toEqual({ code: '1234', name: 'Manou' })
-    expect(fake.get('visits/moi_0')).toMatchObject({ name: 'Manou' })
+    await waitFor(() => expect(fake.get('visits/moi_0')).toMatchObject({ name: 'Manou' }))
   })
   it('laisse le shaker faire un tour, même quand la carte est prête', async () => {
     vi.useFakeTimers()

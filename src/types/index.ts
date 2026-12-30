@@ -74,10 +74,13 @@ export type Order = { id: string; uid: string; name: string; cocktail: string; s
 export type Rating = { uid: string; name: string; cocktail: string; stars: number }
 
 /** Une arrivée d'un invité. */
-export type Visit = { id: string; uid: string; name: string; device: string; at: number }
+export type Visit = { id: string; uid: string; name: string; device: string; at: number } & Partial<Place>
+
+/** `place` : ville et opérateur, à peu près. `network` : empreinte de l'adresse internet, la même pour tout un wifi. */
+export type Place = { place: string; network: string }
 
 export type Blocked = { uid: string; name: string }
 
-export type Party = { code: string; open: boolean; at: number; /** Cocktails finis, dits par le bar. */ out: string[] }
+export type Party = { code: string; open: boolean; at: number; /** Cocktails finis, dits par le bar. */ out: string[]; /** Réseau du bar, pour le journal. */ network?: string }
 
 export type Buy = { ingredient: Ingredient; need: number; stock: number; missing: number; packs: number; cost: number }

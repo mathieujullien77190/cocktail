@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, within } from '@testing-library/react'
+import { vi } from 'vitest'
 import type { Order, OrderStatus, Rating } from '@/types'
 
 /** Une commande déjà lue, pour les calculs. */
@@ -12,6 +13,9 @@ export const stored = (uid: string, name: string, cocktail: string, status: Orde
 export const button = (name: string | RegExp, inside: HTMLElement = document.body) => within(inside).getByRole('button', { name })
 export const click = (name: string | RegExp, inside?: HTMLElement) => fireEvent.click(button(name, inside))
 export const typeCode = (code: string) => [...code].forEach((d) => click(d))
+
+/** Répond comme le service qui situe une adresse internet. */
+export const placed = (ip: string, more = {}) => vi.stubGlobal('fetch', async () => ({ json: async () => ({ ip, ...more }) }))
 
 /** Change la fausse base, et laisse React se mettre à jour. */
 export const change = (work: () => void) => act(async () => { work() })

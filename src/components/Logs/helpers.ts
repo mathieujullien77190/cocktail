@@ -9,4 +9,7 @@ export const phoneRank = (visit: Visit, all: Visit[]): number => {
   return [...phones].indexOf(visit.uid) + 1
 }
 
+/** Même adresse internet que le bar : sur le même wifi. L'inverse peut n'être qu'un téléphone en 4G. */
+export const networkText = (visit: Visit, bar: string): string => (visit.network === bar ? 'même wifi que le bar' : 'ailleurs, ou en 4G')
+
 export const moment = (at: number): string => new Date(at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })

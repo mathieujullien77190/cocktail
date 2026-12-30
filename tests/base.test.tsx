@@ -4,11 +4,12 @@ import { MAX_SHOWN, STORAGE } from '@/constants'
 import { FIREBASE_CONFIG } from '@/constants/firebase'
 import { deviceOf } from '@/helpers/device'
 import * as api from '@/helpers/orders'
+import { networkOf, thisPlace } from '@/helpers/place'
 import { useNow } from '@/helpers/useNow'
 import { useStored } from '@/helpers/useStored'
 import type { Order, Party } from '@/types'
 import { fake } from './fake-firebase'
-import { change, orderOf, stored } from './tools'
+import { change, orderOf, placed, stored } from './tools'
 
 const fail = (e: Error) => { throw e }
 const settle = () => new Promise((r) => setTimeout(r))
@@ -106,6 +107,22 @@ describe('commandes dans la base', () => {
     localStorage.setItem(STORAGE.visits, '100')
     await api.logVisit('moi', '1234', 'Titi')
     expect(fake.paths('visits')).toHaveLength(1)
+  })
+  it('situe le téléphone à peu près, sans garder son adresse', async () => {
+    placed('203.0.113.7', { city: 'Paris', organization_name: 'Free SAS' })
+    await api.logVisit('moi', '1234', 'Titi')
+    const visit = fake.get('visits/moi_0')!
+    expect(visit).toMatchObject({ place: 'Paris, Free SAS', network: networkOf('203.0.113.7') })
+    expect(JSON.stringify(visit)).not.toContain('203.0')
+    expect(networkOf('203.0.113.8')).not.toBe(visit.network)
+    placed('203.0.113.7', { organization_name: 'Orange' })
+    expect((await thisPlace())!.place).toBe('Orange')
+  })
+  it.each([['en panne', async () => { throw new Error('panne') }], ['bavard', async () => ({ json: async () => ({ erreur: 'trop de demandes' }) })], ['illisible', async () => ({ json: async () => { throw new SyntaxError('html') } })]])('note l’arrivée même avec un service %s', async (_, answer) => {
+    vi.stubGlobal('fetch', answer)
+    await api.logVisit('moi', '1234', 'Titi')
+    expect(fake.get('visits/moi_0')).toMatchObject({ name: 'Titi' })
+    expect(fake.get('visits/moi_0')).not.toHaveProperty('place')
   })
   it.each([
     ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Version/26.1 Mobile Safari/604.1', undefined, 'iPhone 1024×768, iOS 26.1, Safari'],

@@ -4,7 +4,7 @@ import Host from '@/components/Host'
 import { NAMES, PARTY, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
 import { clipboard } from './setup'
-import { button, change, click, stored, text } from './tools'
+import { button, change, click, placed, stored, text } from './tools'
 
 /** Ouvre la page sur un appareil déjà du bar. */
 const open = async (party = true) => {
@@ -77,6 +77,14 @@ describe('soirée', () => {
     fireEvent.keyDown(button('Fermer le carré'), { key: 'a' })
     fireEvent.keyDown(button('Fermer le carré'), { key: 'Escape' })
     expect(document.querySelector('.popup')).toBeNull()
+  })
+  it('retient son réseau pour le journal, sans son adresse', async () => {
+    placed('203.0.113.7')
+    await open()
+    await waitFor(() => expect(fake.get('parties/1234')!.network).toMatch(/^[0-9a-f]{4}$/))
+    fake.failNext('parties')
+    await change(() => fake.seed('parties/2026', { open: true, at: Date.now() + 1000 }))
+    expect(screen.queryByRole('alert')).toBeNull()
   })
   it('se déconnecte par la croix, après confirmation', async () => {
     await open()

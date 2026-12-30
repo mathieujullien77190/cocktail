@@ -3,4 +3,3 @@ dist
 *.local
 *-debug.log
 coverage
-film
