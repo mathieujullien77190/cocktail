@@ -1,8 +1,8 @@
 import Glass from '@/components/ui/Glass'
+import { LOOKS } from '@/constants/looks'
 import { MAX_STARS } from '@/constants'
 import { ingredientOf, standardDrinks } from '@/helpers/calc'
 import { decimal } from '@/helpers/format'
-import { layersOf } from '@/helpers/layers'
 import { waitText } from '@/helpers/wait'
 import type { DrinkProps } from './types'
 
@@ -11,7 +11,7 @@ export const Drink = ({ recipe, score, wait, blocked, refused, onOrder }: DrinkP
   return (
     <article className={`card drink${drinks > 0 ? '' : ' soft'}${recipe.extra ? ' extra' : ''}${refused ? ' refused' : ''}`} id={recipe.id}>
       <header>
-        <Glass shape={recipe.shape} layers={layersOf(recipe)} id={recipe.id} />
+        <Glass shape={recipe.shape} look={LOOKS[recipe.id]} id={recipe.id} />
         <div>
           <h3>{recipe.name}</h3>
           <p className="muted">{recipe.lines.map((l) => ingredientOf(l.id).name.replace(/, pour.*/, '')).join(', ')}</p>

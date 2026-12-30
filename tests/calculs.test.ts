@@ -3,7 +3,7 @@ import { AT_HOME, BAR, INGREDIENTS, NAMES, RECIPES, searchUrl, SLACK, START_GLAS
 import { achievementsOf } from '@/helpers/achievements'
 import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, limitOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helpers/format'
-import { layersOf } from '@/helpers/layers'
+import { LOOKS } from '@/constants/looks'
 import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
 import { waitFor, waitOf, waitText } from '@/helpers/wait'
 import { factsOf, personalFacts } from '@/components/Stats/helpers'
@@ -62,8 +62,13 @@ describe('recettes et courses', () => {
     expect(alcoholOf(recipeOf('summertime')!)).toBe(0)
     expect(totalIce({ 'bloody-mary': 2 })).toBe(2 * iceOf(mary))
   })
-  it('dessine des couches qui remplissent le verre', () => {
-    for (const r of RECIPES) expect(layersOf(r).reduce((sum, l) => sum + l.share, 0)).toBeCloseTo(1)
+  it('dessine chaque cocktail, avec la déco de sa recette seulement', () => {
+    expect(Object.keys(LOOKS).sort()).toEqual(RECIPES.map((r) => r.id).sort())
+    const from: Record<string, string> = { orange: 'orangeSlice', salt: 'celerySalt' }
+    for (const r of RECIPES) {
+      expect(LOOKS[r.id].fill.length).toBeGreaterThan(1)
+      for (const d of LOOKS[r.id].deco) expect(r.lines.map((l) => l.id)).toContain(from[d] ?? d)
+    }
   })
   it('garde des constantes cohérentes', () => {
     expect(new Set(NAMES).size).toBe(NAMES.length)

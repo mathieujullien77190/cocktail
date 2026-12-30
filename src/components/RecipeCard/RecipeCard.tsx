@@ -1,11 +1,11 @@
 import Badge from '@/components/ui/Badge'
 import Glass from '@/components/ui/Glass'
+import { LOOKS } from '@/constants/looks'
 import Stepper from '@/components/ui/Stepper'
 import Warning from '@/components/ui/Warning'
 import { COLOURS, MAX_GLASSES } from '@/constants'
 import { costOf, glassesFrom, iceOf, ingredientOf, limitOf, standardDrinks } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
-import { layersOf } from '@/helpers/layers'
 import type { RecipeCardProps } from './types'
 
 export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProps) => {
@@ -16,7 +16,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
   return (
     <article className={`card${drinks > 0 ? '' : ' soft'}${recipe.extra ? ' extra' : ''}`} id={recipe.id}>
       <header>
-        <Glass shape={recipe.shape} layers={layersOf(recipe)} id={recipe.id} />
+        <Glass shape={recipe.shape} look={LOOKS[recipe.id]} id={recipe.id} />
         <div>
           <h3>{recipe.name}</h3>
           <p className="muted">{recipe.kind} · {recipe.glass} · {recipe.method}</p>

@@ -86,6 +86,8 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
 - Rhum : ambré pour le Painkiller et le Planteur, blanc pour le Daiquiri, choisi avec lui.
 - Une seule bouteille de champagne, à sa demande : 7 French 75 et 4 Barbotages au plus (`max` de la recette), 74 cl sur 75.
+- Verres dessinés d'après de vraies photos (`src/constants/looks.ts`), à sa demande : couleur du mélange, mousse, glaçons, bulles, et la déco de la recette seulement.
+- Menthe : une tête sur les cocktails de fruits, à sa demande.
 - Photo de chaque produit dans les courses (`src/constants/photos.ts`), à sa demande : Open Food Facts, trouvées par le code-barres, source citée en bas. Jamais celles de Carrefour, protégées. Changer un produit : changer sa photo.
 - Cachaça : on n'en rachète pas, à sa demande. `homeOnly` sur l'ingrédient limite les verres de la recette à ce que donne `AT_HOME` (`limitOf`). Les commandes de la soirée ne sont pas limitées.
 - Une seule mise en page, celle du téléphone, sur tous les écrans et toute la largeur, à sa demande : les cartes et les lignes se rangent en colonnes selon la place, sauf les courses, toujours en une seule colonne. Deux vues, Recettes d'abord, puis Courses. Grandes lignes à toucher, sans défilement de côté.

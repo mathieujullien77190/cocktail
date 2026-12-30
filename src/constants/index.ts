@@ -26,7 +26,7 @@ export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplac
 
 export const searchUrl = (words: string): string => `https://www.carrefour.fr/s?q=${encodeURIComponent(words)}`
 
-/** Couleur des liquides dans les verres dessinés. */
+/** Couleur des liquides : la pastille devant chaque ingrédient. */
 export const COLOURS: Record<string, string> = {
   vodka: '#e3ecef', gin: '#bfe3ea', rum: '#b8702c', whiteRum: '#eef0ea', cachaca: '#e9eedd', coconut: '#fbf6ec', cane: '#ecd9a8', cordial: '#d9365f',
   pineappleJuice: '#f7cf46', apricot: '#f29a38', mango: '#f7b21b', peach: '#f0793f', tomato: '#c8321f', lemon: '#f3e55b', lime: '#b9d65a', worcester: '#4a2511', champagne: '#f3e3a3', cognac: '#a85a1e', grenadine: '#c81e3a', orange: '#f58a1f',
