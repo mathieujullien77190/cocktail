@@ -10,7 +10,7 @@ const LONG_WAIT = 10 * 60_000
 /** Heures de la nuit : de minuit à 6 h. */
 const MORNING = 6
 
-/** Hauts faits d'un invité. Jamais un qui pousse à boire de l'alcool. */
+/** Hauts faits d'un invité. Aucun ne demande de l'alcool. */
 export const achievementsOf = (orders: Order[], ratings: Rating[]): Achievement[] => {
   const served = orders.filter((o) => o.status === 'served' && recipeOf(o.cocktail))
   const soft = served.filter((o) => alcoholOf(recipeOf(o.cocktail)!) === 0)
@@ -22,7 +22,7 @@ export const achievementsOf = (orders: Order[], ratings: Rating[]): Achievement[
     { id: 'colours', icon: '🌈', title: 'Arc-en-ciel', why: `${ENOUGH} cocktails sans alcool différents`, done: new Set(soft.map((o) => o.cocktail)).size >= ENOUGH },
     { id: 'driver', icon: '🚗', title: 'Capitaine de soirée', why: 'Deux verres au moins, tous sans alcool', done: served.length >= 2 && soft.length === served.length },
     { id: 'patient', icon: '🐢', title: 'Zen', why: 'Plus de 10 minutes d’attente', done: served.some((o) => o.servedAt !== undefined && o.servedAt - o.at >= LONG_WAIT) },
-    { id: 'night', icon: '🦉', title: 'Oiseau de nuit', why: 'Un verre sans alcool après minuit', done: soft.some((o) => new Date(o.at).getHours() < MORNING) },
+    { id: 'night', icon: '🦉', title: 'Oiseau de nuit', why: 'Un verre après minuit', done: served.some((o) => new Date(o.at).getHours() < MORNING) },
     { id: 'pigeon', icon: '💸', title: 'Pigeon de luxe', why: 'Prêt à payer 100 € pour passer devant', done: orders.some((o) => o.paid) },
   ]
 }

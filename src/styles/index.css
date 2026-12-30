@@ -227,22 +227,36 @@ button.popup { width: 100%; font: inherit; color: inherit; border: 0; border-rad
   .take .pick button { min-height: 28px; font-size: .8rem; line-height: 1.05; }
 }
 
-/* Attente : le shaker secoue, se penche, verse, et le verre se remplit. */
+/* Attente : le shaker secoue et verse, les glaçons tombent, la pince pose la menthe. */
 .loading { display: grid; place-items: center; align-content: center; gap: 14px; min-height: 60dvh; animation: appear .3s .15s both; }
 .bilan .loading { min-height: 240px; }
 .loading svg { width: 150px; overflow: visible; }
 .loading p { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--accent); animation: glow 1.6s ease-in-out infinite; }
 .loading .steel { fill: #c9d2d0; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 .loading .cube { fill: #fff; fill-opacity: .4; stroke: #fff; stroke-opacity: .85; stroke-width: 1.2; }
-.loading .shaker { animation: shake 3.6s ease-in-out infinite; }
-.loading .cap { animation: cap 3.6s infinite; }
-.loading .stream { transform-origin: 84px 62px; animation: stream 3.6s linear infinite; }
-.loading .poured { animation: fill 3.6s linear infinite; }
+.loading .shaker { animation: shake 4.8s ease-in-out infinite; }
+.loading .cap { animation: cap 4.8s infinite; }
+.loading .stream { transform-origin: 84px 62px; animation: stream 4.8s linear infinite; }
+.loading .poured { animation: fill 4.8s linear infinite; }
+.loading .drop { animation: drop 4.8s linear infinite; }
+.loading .late { animation-name: drop-late; }
+.loading .mint { animation: mint 4.8s ease-out infinite; }
+.loading .tweezers { animation: tweezers 4.8s ease-in-out infinite; }
+.loading .arm { transform-origin: 0 -50px; animation: pinch 4.8s infinite; }
+.loading .right { animation-name: pinch-right; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes glow { 50% { opacity: .45; } }
-@keyframes shake { 0%, 44%, 92%, 100% { transform: translate(-27px, -12px) rotate(0deg); } 3% { transform: translate(-27px, -9px) rotate(-6deg); } 6% { transform: translate(-27px, -21px) rotate(6deg); } 9% { transform: translate(-27px, -9px) rotate(-6deg); } 12% { transform: translate(-27px, -21px) rotate(6deg); } 15% { transform: translate(-27px, -9px) rotate(-6deg); } 18% { transform: translate(-27px, -21px) rotate(6deg); } 21% { transform: translate(-27px, -9px) rotate(-6deg); } 24% { transform: translate(-27px, -21px) rotate(6deg); } 27% { transform: translate(-27px, -9px) rotate(-6deg); } 30% { transform: translate(-27px, -21px) rotate(6deg); } 33% { transform: translate(-27px, -9px) rotate(-6deg); } 36% { transform: translate(-27px, -21px) rotate(6deg); } 39% { transform: translate(-27px, -9px) rotate(-6deg); } 54%, 82% { transform: translate(0, 0) rotate(115deg); } }
-@keyframes cap { 0%, 44%, 94%, 100% { opacity: 1; } 47%, 90% { opacity: 0; } }
-@keyframes stream { 0%, 54% { transform: scaleY(0); opacity: 1; } 58%, 79% { transform: scaleY(1); opacity: 1; } 82%, 100% { transform: scaleY(1); opacity: 0; } }
-@keyframes fill { 0%, 57% { transform: translateY(62px); opacity: 1; } 81%, 94% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
-/* Animations coupées sur le téléphone : l'image reste, verre plein. */
-@media (prefers-reduced-motion: reduce) { .loading, .loading * { animation: none; } .loading .stream { display: none; } }
+@keyframes shake { 0%, 30%, 60%, 100% { transform: translate(-27px, -12px) rotate(32deg); } 2.25% { transform: translate(-32px, -4px) rotate(29deg); } 4.5% { transform: translate(-22px, -20px) rotate(35deg); } 6.75% { transform: translate(-32px, -4px) rotate(29deg); } 9% { transform: translate(-22px, -20px) rotate(35deg); } 11.25% { transform: translate(-32px, -4px) rotate(29deg); } 13.5% { transform: translate(-22px, -20px) rotate(35deg); } 15.75% { transform: translate(-32px, -4px) rotate(29deg); } 18% { transform: translate(-22px, -20px) rotate(35deg); } 20.25% { transform: translate(-32px, -4px) rotate(29deg); } 22.5% { transform: translate(-22px, -20px) rotate(35deg); } 24.75% { transform: translate(-32px, -4px) rotate(29deg); } 27% { transform: translate(-22px, -20px) rotate(35deg); } 37%, 53% { transform: translate(0, 0) rotate(115deg); } }
+@keyframes cap { 0%, 30%, 62%, 100% { opacity: 1; } 32%, 59% { opacity: 0; } }
+@keyframes stream { 0%, 37% { transform: scaleY(0); opacity: 1; } 40%, 52% { transform: scaleY(1); opacity: 1; } 54%, 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes fill { 0%, 39.5% { transform: translateY(62px); opacity: 1; } 53%, 96% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes drop { 0%, 58% { transform: translateY(-80px); opacity: 0; } 59% { opacity: 1; } 63% { transform: translateY(5px); } 65% { transform: translateY(-2px); } 67%, 96% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes drop-late { 0%, 62% { transform: translateY(-80px); opacity: 0; } 63% { opacity: 1; } 67% { transform: translateY(5px); } 69% { transform: translateY(-2px); } 71%, 96% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes mint { 0%, 70% { transform: translateY(-95px); opacity: 0; } 73% { opacity: 1; } 82%, 96% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes tweezers { 0%, 70% { transform: translateY(-95px); opacity: 0; } 73% { opacity: 1; } 82%, 85% { transform: none; opacity: 1; } 91% { opacity: 1; } 94%, 100% { transform: translateY(-95px); opacity: 0; } }
+@keyframes pinch { 0%, 82%, 100% { transform: none; } 85%, 94% { transform: rotate(7deg); } }
+@keyframes pinch-right { 0%, 82%, 100% { transform: none; } 85%, 94% { transform: rotate(-7deg); } }
+/* Par-dessus la page, le temps d'un tour (LOADING_TURN). */
+.splash { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--paper); }
+/* Animations coupées sur le téléphone : l'image reste, verre plein, et personne n'attend un tour. */
+@media (prefers-reduced-motion: reduce) { .loading, .loading * { animation: none; } .loading .stream, .loading .tweezers { display: none; } .splash { display: none; } }

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import Order from '@/components/Order'
-import { PHONE_NAMES, RECIPES, STORAGE } from '@/constants'
+import { LOADING_TURN, PHONE_NAMES, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
 import { article, button, change, click, stored, text, typeCode } from './tools'
 
@@ -35,11 +35,23 @@ describe('entrée', () => {
     for (const n of ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']) expect(screen.queryByRole('button', { name: n })).toBeNull()
     expect(text()).toContain('Tu es Manou ?')
     click('Confirmer')
-    expect(screen.getByRole('status').textContent).toBe('Connexion…')
+    expect(screen.getAllByRole('status')[0].textContent).toBe('Connexion…')
+    expect(document.querySelector('.splash')).toBeTruthy()
     await screen.findByRole('heading', { name: 'Manou' })
     expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: 'Manou', code: '1234' })
     expect(fake.get('members/moi')).toEqual({ code: '1234', name: 'Manou' })
     expect(fake.get('visits/moi_0')).toMatchObject({ name: 'Manou' })
+  })
+  it('laisse le shaker faire un tour, même quand la carte est prête', async () => {
+    vi.useFakeTimers()
+    known()
+    fake.signedIn('moi')
+    render(<Order />)
+    await act(() => vi.advanceTimersByTimeAsync(LOADING_TURN - 100))
+    expect(screen.getByRole('heading', { name: 'Titi' })).toBeTruthy()
+    expect(document.querySelector('.splash')).toBeTruthy()
+    await act(() => vi.advanceTimersByTimeAsync(100))
+    expect(document.querySelector('.splash')).toBeNull()
   })
   it('verrouille chaque chiffre touché, et s’efface', async () => {
     render(<Order />)
@@ -60,6 +72,7 @@ describe('entrée', () => {
     click('Valider')
     click('Confirmer')
     await screen.findByText(/pas de chance/)
+    expect(document.querySelector('.splash')).toBeNull()
     click('OK')
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(text()).toContain('Un cocktail ?')

@@ -198,9 +198,9 @@ describe('hauts faits', () => {
     expect(done([at('daiquiri', { servedAt: noon + 11 * 60_000 })], [])).toEqual(['patient'])
     expect(done([at('daiquiri', { servedAt: undefined })], [])).toEqual([])
   })
-  it('« Oiseau de nuit » : sans alcool seulement', () => {
+  it('« Oiseau de nuit » : n’importe quel verre après minuit', () => {
     const late = { at: new Date(2026, 0, 1, 1).getTime(), servedAt: undefined }
     expect(done([orderOf('summertime', late)], [])).toEqual(['night'])
-    expect(done([orderOf('daiquiri', late)], [])).toEqual([])
+    expect(done([orderOf('daiquiri', late)], [])).toContain('night')
   })
 })
