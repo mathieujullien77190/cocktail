@@ -29,6 +29,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'virgin-colada', name: 'Virgin Colada', prep: 4, kind: 'Sans alcool', glass: 'Tumbler', shape: 'tumbler', method: 'Shaker',
+    start: { glasses: 6, why: 'il faudra acheter de la crème de coco' },
     extra: true,
     ice: { shaker: 6, glass: 5 },
     lines: [{ id: 'pineappleJuice', amount: 12 }, { id: 'coconut', amount: 4 }, { id: 'cane', amount: 1.5 }, { id: 'mint', amount: 1, garnish: true }],

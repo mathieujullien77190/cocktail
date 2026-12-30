@@ -5,7 +5,7 @@ export * from './ingredients.ts'
 export * from './recipes.ts'
 export * from './party.ts'
 
-export const STORAGE = { glasses: 'cocktail.glasses.3', done: 'cocktail.done.2', view: 'cocktail.view.2', guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1' }
+export const STORAGE = { glasses: 'cocktail.glasses.4', done: 'cocktail.done.2', view: 'cocktail.view.2', guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1' }
 
 /** Rayons, dans l'ordre de la liste. */
 export const AISLES: Aisle[] = ['Fruits et légumes', 'Épicerie', 'Jus et sirops', 'Alcools', 'Ailleurs']
@@ -20,7 +20,7 @@ export const START_EACH = 8
 export const START_GLASSES: Counts = Object.fromEntries(RECIPES.map((r) => [r.id, r.start?.glasses ?? START_EACH]))
 
 /** Bouteilles déjà à la maison, en cl : niveaux estimés à l'œil. Son gin (35 cl) n'y est pas : il en rachète et garde le sien. Rhum ambré : 70 cl aux deux tiers, et 40 cl de Lagoa, arrondis à 88. Vodka : 70 cl presque pleine. */
-export const AT_HOME: Counts = { cachaca: 25, rum: 88, vodka: 65 }
+export const AT_HOME: Counts = { cachaca: 25, rum: 88, vodka: 65, coconut: 50 }
 
 export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplacé', unpriced: 'Prix à voir', missing: 'Pas trouvé' }
 

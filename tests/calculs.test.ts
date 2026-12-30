@@ -38,7 +38,7 @@ describe('recettes et courses', () => {
   })
   it('donne son nombre de départ à un nouveau cocktail', () => {
     expect(withNew({})).toEqual(START_GLASSES)
-    expect(START_GLASSES).toMatchObject({ painkiller: 8, caipirinha: 5, barbotage: 4, 'french-75': 7 })
+    expect(START_GLASSES).toMatchObject({ painkiller: 8, 'virgin-colada': 6, caipirinha: 5, barbotage: 4, 'french-75': 7 })
     expect(withNew({ painkiller: 0, daiquiri: 4 })).toMatchObject({ painkiller: 0, planteur: 8 })
   })
   it('laisse dépasser le nombre prévu, et achète alors une bouteille', () => {

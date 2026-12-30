@@ -27,7 +27,7 @@ describe('page des recettes', () => {
     render(<App />)
     click('Un verre de plus', article('Daiquiri'))
     expect(stored(STORAGE.glasses).daiquiri).toBe(9)
-    expect(text()).toContain('En tout : 105 verres et ≈')
+    expect(text()).toContain('En tout : 103 verres et ≈')
     click('Un verre de moins', article('Daiquiri'))
     expect(stored(STORAGE.glasses).daiquiri).toBe(8)
   })
