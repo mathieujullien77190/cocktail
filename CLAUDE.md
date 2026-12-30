@@ -22,7 +22,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 | `commande.html`, `src/components/Order/` | Page des invités |
 | `hote.html`, `src/components/Host/` | Page du bar : commandes en direct, commander pour quelqu'un |
 | `src/components/Stats/` | Stats, chez les invités |
-| `journal.html`, `src/components/Logs/` | Journal des connexions, page cachée |
+| `journal.html`, `src/components/Logs/` | Journal des connexions et des commandes, page cachée |
 | `src/helpers/orders.ts`, `firestore.rules` | Lectures et écritures de la base ; ce que chacun a le droit de faire |
 | `src/helpers/stats.ts` | Chiffres du bilan, sur les verres servis seulement |
 | `src/constants/firebase.ts` | Configuration web, publique. `null` : les pages de commande disent « Bientôt » |
@@ -56,7 +56,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`). La 
 - Le mot de passe du bar n'est écrit nulle part dans le dépôt, qui est public : il est dans la base, `secrets/bar`, illisible, et les règles le comparent. Demandé une seule fois par appareil, dans un champ où il se lit, à sa demande.
 - Invités sans compte : un pseudo choisi dans sa liste (`NAMES`), gardé dans l'appareil, puis deux boutons, Valider et Confirmer, à sa demande ; et le code de la soirée, dans le lien ou tapé.
 - Deux téléphones peuvent prendre le même pseudo, à sa demande : pas de blocage, le journal le montre en rouge. Chacun a sa commande en cours.
-- Journal des connexions, à sa demande (`visits`, page `journal.html`) : jour, heure, pseudo, modèle et version du téléphone (`helpers/device`), signature courte de l'identifiant Firebase. Le modèle aide à savoir qui c'est, il ne donne aucun droit : il se copie. Page cachée : **aucun lien vers elle, nulle part**, ni README, ni site. Son code de quatre chiffres est dans `secrets/logs`, jamais écrit ici. L'écran d'entrée dit aux invités que leurs connexions sont notées : ne pas le retirer. « Effacer la soirée » le vide.
+- Journal des connexions, à sa demande (`visits`, page `journal.html`) : jour, heure, pseudo, modèle et version du téléphone (`helpers/device`), signature courte de l'identifiant Firebase. Le modèle aide à savoir qui c'est, il ne donne aucun droit : il se copie. Page cachée : **aucun lien vers elle, nulle part**, ni README, ni site. Son code de quatre chiffres est dans `secrets/logs`, jamais écrit ici. L'écran d'entrée dit aux invités que leurs connexions sont notées : ne pas le retirer. Les commandes y sont mêlées, par heure, sur fond bleu, avec leur état. « Effacer la soirée » le vide.
 - Ellanou, Cyielou, Charlinou et Alicianou n'ont pas de téléphone (`HELPED`), à sa demande : absents du choix des pseudos, n'importe quel invité commande à leur place. Pour eux et Aliçou (`SOFT_ONLY`), sans alcool seulement : le reste s'affiche en gris, au bar aussi, et les règles le refusent. Pour Alicianou (`MILK_ONLY`), tout est en gris, pour rire : « Que du lait ! ». Jamais d'œuf cru dans un sans-alcool. Un cocktail sans alcool ajouté va aussi dans `firestore.rules`, à publier (`npm run check` le rappelle).
 - Code : quatre chiffres différents, choisis au bar et changeables ; pavé de 0 à 9 où un chiffre touché se verrouille (`ui/Keypad`), à sa demande. Le code en cours n'est que dans la base.
 - Attente estimée (`helpers/wait`), à sa demande : temps supposé par cocktail (`prep`), un verre à la fois, avec la file devant, plus une marge (`SLACK`). Toujours annoncée avec « ≈ » et « estimé ».

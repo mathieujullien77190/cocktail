@@ -140,6 +140,7 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .visits { padding: 0; list-style: none; }
 .visits li { display: grid; grid-template-columns: 52px 1fr; gap: 0 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .visits small { grid-column: 2; color: var(--muted); }
+.visits .ordered { margin: 0 -8px; padding-inline: 8px; background: var(--soft-paper); }
 .visits .shared b { color: var(--accent); }
 .people { list-style: none; padding: 0; }
 .people li { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }

@@ -44,10 +44,12 @@ service cloud.firestore {
         && request.resource.data.password == get(/databases/$(db)/documents/secrets/logs).data.password;
     }
 
+    function isReader() { return signed() && exists(/databases/$(db)/documents/readers/$(request.auth.uid)); }
+
     // Journal des arrivées : cent au plus par téléphone. Le bar ne le lit que pour l'effacer avec la soirée.
     match /visits/{id} {
       function visit() { return request.resource.data; }
-      allow read: if isHost() || (signed() && exists(/databases/$(db)/documents/readers/$(request.auth.uid)));
+      allow read: if isHost() || isReader();
       allow delete: if isHost();
       allow create: if signed() && id.matches(request.auth.uid + '_[0-9]{1,2}')
         && visit().keys().hasOnly(['uid', 'code', 'name', 'device', 'at'])
@@ -113,7 +115,7 @@ service cloud.firestore {
       }
 
       allow get: if signed() && (resource.data.uid == request.auth.uid || isHost());
-      allow list: if signed() && (resource.data.uid == request.auth.uid || isHost() || (isMember() && request.query.limit <= 400));
+      allow list: if signed() && (resource.data.uid == request.auth.uid || isHost() || ((isMember() || isReader()) && request.query.limit <= 400));
 
       // Une seule commande à la fois par personne, quel que soit le téléphone : elles sont numérotées, et celle d'avant doit être servie ou annulée.
       function number() { return int(id.split('_')[1]); }
