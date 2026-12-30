@@ -2,7 +2,7 @@ import Badge from '@/components/ui/Badge'
 import Glass from '@/components/ui/Glass'
 import Stepper from '@/components/ui/Stepper'
 import Warning from '@/components/ui/Warning'
-import { ALCOHOL, COLOURS, MAX_GLASSES } from '@/constants'
+import { COLOURS, MAX_GLASSES } from '@/constants'
 import { costOf, glassesFrom, iceOf, ingredientOf, standardDrinks } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
 import { layersOf } from '@/helpers/layers'
@@ -65,7 +65,6 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
       <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
       {recipe.garnish && <p><strong>Déco :</strong> {recipe.garnish}</p>}
       {recipe.warning && <Warning {...recipe.warning} />}
-      {drinks > 0 && <Warning {...ALCOHOL} />}
     </article>
   )
 }

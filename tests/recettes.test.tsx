@@ -82,7 +82,7 @@ describe('fiche', () => {
   it('garde ses avertissements', () => {
     render(<App />)
     for (const r of RECIPES.filter((x) => x.warning)) expect(article(r.name).textContent).toContain(r.warning!.text)
-    expect(within(article('Daiquiri')).getAllByRole('note').at(-1)!.textContent).toMatch(/enceinte/)
+    expect(within(article('Daiquiri')).queryByRole('note')).toBeNull()
     expect(article('Summertime').textContent).toContain('Sans alcool')
   })
   it('dit ce que la réserve permet, et ce qui n’a pas de prix', () => {
