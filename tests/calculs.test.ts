@@ -149,6 +149,10 @@ describe('stats', () => {
   it('écrit les chiffres, avec leurs accords', () => {
     const many = factsOf(statsOf([...night, ...['daiquiri', 'clover-club', 'daiquiri', 'daiquiri', 'daiquiri', 'bloody-mary', 'bloody-mary'].map((c) => orderOf(c))])).map((f) => `${f.value} ${f.label} ${f.joke}`).join('\n')
     expect(many).toMatch(/\d cl de jus de citron/)
+    const shaken = (n: number) => factsOf(statsOf([orderOf('planteur'), ...Array.from({ length: n }, () => orderOf('daiquiri'))])).find((f) => f.label === 'à secouer le shaker')!
+    expect(shaken(1).value).toBe('12 s')
+    expect(shaken(5).value).toBe('1 min')
+    expect(shaken(7)).toMatchObject({ value: '1 min 24 s', joke: '7 verres au shaker, 12 s chacun : le reste se fait sans' })
     expect(factsOf(statsOf([orderOf('daiquiri', { servedAt: undefined })])).map((f) => f.label)).not.toContain('d’attente en moyenne')
     expect(factsOf(statsOf([])).map((f) => f.label)).not.toContain('à secouer le shaker')
   })
