@@ -99,16 +99,13 @@ describe('stats', () => {
   it('ne compte que les verres servis', () => {
     expect(stats).toMatchObject({ glasses: 3, guests: 2, bar: 2 * BAR.strong + BAR.soft, wait: { average: 160_000, best: 60_000 }, rush: { count: 3 } })
     expect(stats.ranking[0]).toMatchObject({ count: 2, recipe: { id: 'bloody-mary' } })
-    expect(stats.alcohol).toBeCloseTo(2 * 40 * 0.4 * 0.789)
   })
-  it('remet des prix sans rapport avec l’alcool bu', () => {
-    expect(stats.awards.map((a) => [a.title, a.name])).toEqual([['Premier au bar', 'Titi'], ['Roi ou reine du sans-alcool', 'Titi'], ['Patience en or', 'Manou']])
-    expect(statsOf([orderOf('summertime'), orderOf('summertime')]).awards[1].why).toContain('2 verres')
-    expect(statsOf([orderOf('daiquiri', { servedAt: undefined })]).awards).toHaveLength(1)
-    expect(statsOf(['Titi', 'Manou', 'Manou'].map((name) => orderOf('summertime', { name }))).awards[1].name).toBe('Manou')
+  it('retient le quart d’heure le plus chargé', () => {
+    const quarter = 15 * 60_000
+    expect(statsOf([0, quarter, quarter + 1].map((at) => orderOf('daiquiri', { at }))).rush).toEqual({ at: quarter, count: 2 })
   })
   it('reste vide sans verre servi', () => {
-    expect(statsOf([])).toMatchObject({ glasses: 0, awards: [], wait: undefined, rush: undefined })
+    expect(statsOf([])).toMatchObject({ glasses: 0, wait: undefined, rush: undefined })
   })
   it('compte les verres avec alcool de la personne, même commandés par le bar', () => {
     expect(strongRank(night[3], night)).toBe(2)

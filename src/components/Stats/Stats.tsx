@@ -31,8 +31,6 @@ export const Stats = ({ orders, ratings }: StatsProps) => {
           <li key={recipe.id}><span>{recipe.name}</span><meter min={0} max={most} value={count} aria-label={recipe.name} /><b>{count}</b></li>
         ))}
       </ol>
-
-      {stats.awards.length > 0 && <><h3>Remise des prix</h3><ul className="awards">{stats.awards.map((a) => <li key={a.title}><small>{a.title}</small><b>{a.name}</b><span>{a.why}</span></li>)}</ul></>}
     </section>
   )
 }

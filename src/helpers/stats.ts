@@ -6,15 +6,11 @@ const QUARTER = 15 * 60_000
 
 export const recipeOf = (id: string): Recipe | undefined => RECIPES.find((r) => r.id === id)
 
-export type Award = { title: string; name: string; why: string }
-
 export type Stats = {
   glasses: number
   guests: number
   /** Du plus servi au moins servi. */
   ranking: { recipe: Recipe; count: number }[]
-  /** Grammes d'alcool pur. */
-  alcohol: number
   cost: number
   bar: number
   litres: number
@@ -26,7 +22,6 @@ export type Stats = {
   wait?: { average: number; best: number }
   /** Début du quart d'heure le plus chargé. */
   rush?: { at: number; count: number }
-  awards: Award[]
 }
 
 export const tally = (keys: string[]): Counts => keys.reduce<Counts>((all, k) => ({ ...all, [k]: (all[k] ?? 0) + 1 }), {})
@@ -37,18 +32,6 @@ const waitOf = (o: Order): number => Math.max(0, o.servedAt! - o.at)
 export const strongRank = (order: Order, orders: Order[]): number => {
   const strong = (o: Order) => alcoholOf(recipeOf(o.cocktail) ?? RECIPES[0]) > 0
   return strong(order) ? orders.filter((o) => o.name === order.name && o.at <= order.at && o.status !== 'cancelled' && strong(o)).length : 0
-}
-
-/** Jamais de prix pour qui boit le plus d'alcool : ça pousserait à boire. */
-const awardsOf = (served: Order[]): Award[] => {
-  const awards: Award[] = []
-  const first = served.toSorted((a, b) => a.at - b.at)[0]
-  if (first) awards.push({ title: 'Premier au bar', name: first.name, why: recipeOf(first.cocktail)!.name })
-  const soft = topOf(tally(served.filter((o) => alcoholOf(recipeOf(o.cocktail)!) === 0).map((o) => o.name)))
-  if (soft) awards.push({ title: 'Roi ou reine du sans-alcool', name: soft[0], why: `${soft[1]} verre${soft[1] > 1 ? 's' : ''}, zéro mal de tête` })
-  const patient = served.filter((o) => o.servedAt).toSorted((a, b) => waitOf(b) - waitOf(a))[0]
-  if (patient && waitOf(patient) >= 60_000) awards.push({ title: 'Patience en or', name: patient.name, why: `${Math.round(waitOf(patient) / 60_000)} min d’attente` })
-  return awards
 }
 
 /** Classement au nombre de verres servis, avec ou sans alcool ; à égalité, même rang. */
@@ -78,7 +61,6 @@ export const statsOf = (orders: Order[]): Stats => {
     glasses: served.length,
     guests: new Set(served.map((o) => o.name)).size,
     ranking,
-    alcohol: sum(alcoholOf),
     cost: sum((r) => costOf(r).price),
     bar: sum((r) => (isSoft(r) ? BAR.soft : BAR.strong)),
     litres: INGREDIENTS.reduce((total, i) => total + (i.unit === 'cl' ? needOf(i.id, counts) : 0), 0) / 100,
@@ -88,6 +70,5 @@ export const statsOf = (orders: Order[]): Stats => {
     shakes: sum((r) => (r.ice.shaker > 0 ? 1 : 0)),
     wait: waits.length ? { average: waits.reduce((a, b) => a + b, 0) / waits.length, best: Math.min(...waits) } : undefined,
     rush: rush && { at: Number(rush[0]), count: rush[1] },
-    awards: awardsOf(served),
   }
 }
