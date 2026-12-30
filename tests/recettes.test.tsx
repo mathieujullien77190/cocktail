@@ -85,6 +85,10 @@ describe('fiche', () => {
     expect(within(article('Daiquiri')).queryByRole('note')).toBeNull()
     expect(article('Summertime').textContent).toContain('Sans alcool')
   })
+  it('marque les cocktails ajoutés après ceux de base', () => {
+    render(<App />)
+    for (const r of RECIPES) expect(within(article(r.name)).queryByText('Ajouté') !== null).toBe(Boolean(r.extra))
+  })
   it('dit ce que la réserve permet, et ce qui n’a pas de prix', () => {
     const base = RECIPES.find((r) => r.id === 'daiquiri')!
     const priceless = INGREDIENTS.find((i) => !i.pack)

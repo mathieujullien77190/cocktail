@@ -81,7 +81,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 
 ### Affichage
 
-- Fond blanc, thème clair seulement. Une seule police partout (`system-ui`), titres compris, à sa demande. Deux sections : avec alcool en rose pâle tirant sur le vin, sans alcool en bleu ; gris pour ce qui est refusé à l'invité. Cocktails ajoutés après coup (`extra`) : bordure orange, à sa demande.
+- Fond blanc, thème clair seulement. Une seule police partout (`system-ui`), titres compris, à sa demande. Deux sections : avec alcool en rose pâle tirant sur le vin, sans alcool en bleu ; gris pour ce qui est refusé à l'invité. Cocktails ajoutés après coup (`extra`) : cadre orange épais, et étiquette « Ajouté » sur la recette, à sa demande.
 - 8 verres de chaque au départ ; « De chaque » va de 0 à 12, de 2 en 2, et le choix reste allumé.
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
 - Téléphone, sous 700 px : deux vues, Recettes d'abord, puis Courses, à sa demande. Grandes lignes à toucher, sans défilement de côté.

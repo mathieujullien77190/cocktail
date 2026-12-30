@@ -22,6 +22,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
           <p className="facts">
             <span><strong>{euros(price)}</strong> le verre{partial && ', sans ce qui n’a pas de prix'}</span>
             <span>{drinks > 0 ? <><strong>{decimal(drinks)}</strong> verres standard d’alcool</> : <strong className="soft-tag">Sans alcool</strong>}</span>
+            {recipe.extra && <span className="extra-tag">Ajouté</span>}
           </p>
         </div>
         <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={MAX_GLASSES} onChange={onGlasses} />
