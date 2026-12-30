@@ -51,7 +51,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Cinq cocktails sans alcool, choisis par lui, de couleurs variées, avec les produits de la liste. Rose des vergers est inventé ici, jamais goûté : la recette le dit.
 - `barbotage` : baby = 2 cl, maxi = 4 cl, champagne ≈ 8 cl, supposés.
 - Ne jamais retirer l'avertissement : champagne jamais dans le shaker. En bas de la recette, discret : fond jaune très pâle, bordure de 1 px, sans icône, à sa demande (`ui/Warning`). Pas d'avertissement d'alcool ni d'œuf cru, à sa demande.
-- Glaçons (`ice`) : combien par verre, au shaker et dans le verre, estimés. Jamais dans les courses, à sa demande : il les fait.
+- Glaçons (`ice`) : combien par verre, au shaker et dans le verre, estimés. Le dessin suit la recette, à sa demande : glaçons, glace pilée, ou rien si le verre n'en a pas. Jamais dans les courses, à sa demande : il les fait.
 
 ### Soirée
 

@@ -63,6 +63,12 @@ describe('recettes et courses', () => {
       for (const d of LOOKS[r.id].deco) expect(r.lines.map((l) => l.id)).toContain(from[d] ?? d)
     }
   })
+  it('dessine la glace de la recette : pilée, en glaçons, ou rien', () => {
+    for (const r of RECIPES) {
+      const crushed = /glace,? pilée/.test([r.glass, ...r.steps].join(' '))
+      expect([r.id, LOOKS[r.id].ice]).toEqual([r.id, r.ice.glass === 0 ? undefined : crushed ? 'crushed' : 'cubes'])
+    }
+  })
   it('garde des constantes cohérentes', () => {
     expect(new Set(NAMES).size).toBe(NAMES.length)
     expect(NAMES.every((n) => n.length <= 20)).toBe(true)

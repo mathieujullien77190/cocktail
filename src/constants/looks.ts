@@ -12,7 +12,7 @@ export const LOOKS: Record<string, Look> = {
   'bloody-mary': { fill: ['#cf3a22', '#b02818'], ice: 'cubes', deco: ['celery', 'salt'] },
   barbotage: { fill: ['#f28a62', '#df5240'], foam: '#fbd9c6', bubbles: true, deco: ['orange'] },
   'clover-club': { fill: ['#e56c88', '#d64a6e'], foam: '#fce6ea', deco: ['raspberry'] },
-  caipirinha: { fill: ['#eef3d9', '#dbe7b0'], ice: 'cubes', deco: ['lime'] },
+  caipirinha: { fill: ['#eef3d9', '#dbe7b0'], ice: 'crushed', deco: ['lime'] },
   daiquiri: { fill: ['#f3f3dc', '#e6e9c0'], foam: '#fcfcf3', deco: ['limeSlice'] },
   planteur: { fill: ['#f4a83a', '#e0702a', '#b8281f'], ice: 'cubes', deco: ['mint'] },
   'vodka-sunrise': { fill: ['#ffc83c', '#f98f24', '#d4263c'], ice: 'cubes', deco: [] },
