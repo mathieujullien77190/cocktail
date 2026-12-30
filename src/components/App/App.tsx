@@ -4,6 +4,7 @@ import Tabs from '@/components/ui/Tabs'
 import { AT_HOME, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
 import { ORDERS_READY } from '@/constants/firebase'
 import { shoppingOf, standardDrinks, totalIce, withNew } from '@/helpers/calc'
+import { glassWord } from '@/helpers/format'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
 
@@ -28,7 +29,7 @@ export const App = () => {
         <h1>Cocktails</h1>
         <p>Choisis combien de verres tu veux de chacun : les quantités et les courses suivent.</p>
         {ORDERS_READY && <p className="party">Soirée : <a href="./commande.html">commander</a> · <a href="./hote.html">bar</a></p>}
-        <p>Glaçons à faire en tout : <strong>≈ {totalIce(glasses)}</strong>. Commence à les faire la veille.</p>
+        <p>En tout : <strong>{glassWord(Object.values(glasses).reduce((sum, n) => sum + n, 0))}</strong> et <strong>≈ {totalIce(glasses)} glaçons</strong>. Commence à les faire la veille.</p>
       </header>
       {SECTIONS.map(({ id, title, recipes }) => (
         <section key={id} id={id} className="recipes">
