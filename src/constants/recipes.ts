@@ -60,6 +60,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'barbotage', name: 'Barbotage', prep: 4, kind: 'Au champagne', glass: 'Verre à fizz ou verre à pied', shape: 'flute', method: 'Shaker',
+    max: { glasses: 4, why: 'avec une seule bouteille de champagne' },
     ice: { shaker: 6, glass: 0 },
     lines: [
       { id: 'cognac', amount: 2, text: '1 baby (2 cl)' }, { id: 'lemon', amount: 4, text: '1 maxi (4 cl)' }, { id: 'grenadine', amount: 2, text: '1 baby (2 cl)' },
@@ -111,6 +112,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'french-75', name: 'French 75', prep: 4, kind: 'Au champagne', glass: 'Flûte', shape: 'flute', method: 'Shaker',
+    max: { glasses: 7, why: 'avec une seule bouteille de champagne' },
     extra: true,
     ice: { shaker: 5, glass: 0 },
     lines: [{ id: 'gin', amount: 3 }, { id: 'lemon', amount: 1.5 }, { id: 'cane', amount: 1 }, { id: 'champagne', amount: 6 }],

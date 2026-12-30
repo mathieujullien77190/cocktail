@@ -35,6 +35,8 @@ export type Danger = { title: string; text: string }
 export type Ice = { shaker: number; glass: number }
 
 export type Recipe = {
+  /** Verres au plus, et pourquoi. */
+  max?: { glasses: number; why: string }
   id: string
   name: string
   kind: string

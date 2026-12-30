@@ -37,7 +37,7 @@ describe('recettes et courses', () => {
     expect(totalOf(list)).toBeCloseTo(list.reduce((sum, b) => sum + b.cost, 0))
   })
   it('donne le nombre des autres à un nouveau cocktail', () => {
-    expect(withNew({})).toEqual({ ...START_GLASSES, caipirinha: 5 })
+    expect(withNew({})).toEqual({ ...START_GLASSES, caipirinha: 5, barbotage: 4, 'french-75': 7 })
     expect(withNew({ painkiller: 4, daiquiri: 4 }).planteur).toBe(4)
     expect(withNew({ painkiller: 0, daiquiri: 4 })).toMatchObject({ painkiller: 0, planteur: 8 })
   })
@@ -46,6 +46,7 @@ describe('recettes et courses', () => {
     const kept = AT_HOME.cachaca
     expect(limitOf(caipirinha)).toBe(5)
     expect(limitOf(mary)).toBe(50)
+    expect(limitOf(recipeOf('french-75')!)).toBe(7)
     expect(withNew({ caipirinha: 12 }).caipirinha).toBe(5)
     expect(shoppingOf(withNew({}), AT_HOME).find((b) => b.ingredient.id === 'cachaca')).toMatchObject({ need: 25, packs: 0, cost: 0 })
     delete AT_HOME.cachaca

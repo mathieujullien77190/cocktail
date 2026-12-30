@@ -17,7 +17,8 @@ describe('page des recettes', () => {
     expect(button('8').getAttribute('aria-pressed')).toBe('true')
     for (const r of RECIPES) expect(within(article(r.name)).getByRole('status').textContent).toBe(String(Math.min(8, limitOf(r))))
     expect(button('Un verre de plus', article('Caipirinha')).hasAttribute('disabled')).toBe(true)
-    expect(article('Caipirinha').textContent).toContain('5 verres au plus')
+    expect(article('Caipirinha').textContent).toContain('5 verres au plus, avec ce qu’on a')
+    expect(article('French 75').textContent).toContain('7 verres au plus, avec une seule bouteille de champagne.')
   })
   it('dit par quoi un ingrédient est remplacé', () => {
     render(<App />)

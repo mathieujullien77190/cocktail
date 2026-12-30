@@ -27,7 +27,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
           </p>
         </div>
         <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={limit} onChange={onGlasses} />
-        {limit < MAX_GLASSES && <p className="limit">{glassWord(limit)} au plus, avec ce qu’on a : on n’en rachète pas.</p>}
+        {limit < MAX_GLASSES && <p className="limit">{glassWord(limit)} au plus, {recipe.max?.why ?? 'avec ce qu’on a : on n’en rachète pas'}.</p>}
       </header>
 
       <div className="scroll">
