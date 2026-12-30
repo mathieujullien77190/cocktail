@@ -17,13 +17,14 @@ import { useParty } from './useParty'
 
 /** Le sans-alcool d'abord. */
 const SECTIONS = [
-  { title: 'Sans alcool', recipes: RECIPES.filter((r) => standardDrinks(r) === 0) },
-  { title: 'Avec alcool', recipes: RECIPES.filter((r) => standardDrinks(r) > 0) },
+  { id: 'soft', title: 'Sans alcool', recipes: RECIPES.filter((r) => standardDrinks(r) === 0) },
+  { id: 'strong', title: 'Avec alcool', recipes: RECIPES.filter((r) => standardDrinks(r) > 0) },
 ]
 
 export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const { party, all, queue, helped, ratings, member, live, problem, setProblem } = useParty(uid, guest, onLeave)
   const [other, setOther] = useState<string>()
+  const [kind, setKind] = useState(SECTIONS[0].id)
   const [view, setView] = useState(GUEST_VIEWS[0].id)
   const [joke, setJoke] = useState<string>()
   const myRatings = (ratings ?? []).filter((r) => r.uid === uid)
@@ -80,7 +81,10 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       <div className="cocktails">
       <p className="buttons" role="group" aria-label="Commander pour">
         <button type="button" className="action" aria-pressed={!other} onClick={() => setOther(undefined)}>Pour moi</button>
-        {HELPED.map((n) => <button type="button" className="action" key={n} aria-pressed={n === other} onClick={() => setOther(n)}>Pour {n}</button>)}
+        {HELPED.map((n) => <button type="button" className="action" key={n} aria-pressed={n === other} onClick={() => { setOther(n); setKind(SECTIONS[0].id) }}>Pour {n}</button>)}
+      </p>
+      <p className="kinds" role="group" aria-label="Avec ou sans alcool">
+        {SECTIONS.map(({ id, title }) => <button type="button" className={id} key={id} aria-pressed={id === kind} onClick={() => setKind(id)}>{title}</button>)}
       </p>
       {waiting && (
         <p role="status" className="problem">
@@ -88,9 +92,8 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
         </p>
       )}
       {full && <p role="status" className="problem">Limite atteinte : {MAX_ORDERS} commandes, annulées comprises. Pour la suite, demande au bar.</p>}
-      {SECTIONS.map(({ title, recipes }) => (
-        <section key={title}>
-          <h2>{title}</h2>
+      {SECTIONS.map(({ id, title, recipes }) => (
+        <section key={id} aria-label={title} hidden={id !== kind}>
           {recipes.map((r) => {
             const refused = refusalOf(target.name, r)
             return <Drink key={r.id} recipe={r} score={scores[r.id]} wait={blocked || refused ? undefined : waitFor(r, queue)} blocked={blocked} refused={refused} onOrder={() => order(r.id)} />

@@ -49,7 +49,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Caipirinha, Daiquiri, Planteur, Vodka Sunrise, French 75 : proportions classiques, choisies avec lui parce qu'elles servent des produits déjà dans la liste.
 - Cinq cocktails sans alcool, choisis par lui, de couleurs variées, avec les produits de la liste. Rose des vergers est inventé ici, jamais goûté : la recette le dit.
 - `barbotage` : baby = 2 cl, maxi = 4 cl, champagne ≈ 8 cl, supposés.
-- Ne jamais retirer les avertissements : œuf cru, champagne jamais dans le shaker, alcool (femme enceinte, mineurs, volant). En bas de chaque recette, discrets : fond jaune très pâle, bordure de 1 px, sans icône, à sa demande (`ui/Warning`) ; celui de l'alcool se met tout seul.
+- Ne jamais retirer les avertissements : champagne jamais dans le shaker, alcool (femme enceinte, mineurs, volant). En bas de chaque recette, discrets : fond jaune très pâle, bordure de 1 px, sans icône, à sa demande (`ui/Warning`) ; celui de l'alcool se met tout seul. Pas d'avertissement d'œuf cru, à sa demande : seulement dans un cocktail alcoolisé, déjà déconseillé aux mêmes.
 - Glaçons (`ice`) : combien par verre, au shaker et dans le verre, estimés. Jamais dans les courses, à sa demande : il les fait.
 
 ### Soirée
@@ -74,7 +74,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Classement des invités au nombre de verres, avec ou sans alcool, à sa demande : jamais sur l'alcool bu. Le repère santé reste dans les stats de chacun ; celles de la soirée s'arrêtent à la remise des prix, à sa demande. Les prix de bar (`BAR`) sont supposés : le dire.
 - Notes de 1 à 5 étoiles, en un clic, sur un verre servi ; les règles le vérifient. Moyenne sur chaque cocktail.
 - Hauts faits (`helpers/achievements`), à sa demande : cachés, seule leur icône grisée se voit. Jamais un qui pousse à boire de l'alcool.
-- Avertissement d'œuf cru avant le bouton Commander. Pas celui de l'alcool sur la carte des invités, à sa demande : liste plus courte, et l'alcool y est déjà refusé aux pseudos concernés. Il reste sur les recettes, et « Qui a bu ne conduit pas » dans les stats. Sans alcool en premier.
+- Pas d'avertissement sur la carte des invités, à sa demande : liste plus courte, et l'alcool y est déjà refusé aux pseudos concernés. Celui de l'alcool reste sur les recettes, et « Qui a bu ne conduit pas » dans les stats. Sous « Pour qui », deux onglets à sa demande : Sans alcool, ouvert au départ et en choisissant un enfant, et Avec alcool.
 - Garde-fous, légers, à sa demande : 20 commandes par personne, annulées comprises (une annulation n'efface pas) ; soirée fermée au bout de 24 h ; refuser, bloquer, nouveau code ; le bar lit 400 commandes au plus. Offre gratuite : 50 000 lectures et 20 000 écritures par jour, puis tout s'arrête, sans facture.
 - « Effacer la soirée » supprime commandes et pseudos : garder sa confirmation.
 

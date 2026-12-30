@@ -16,4 +16,10 @@ export const typeCode = (code: string) => [...code].forEach((d) => click(d))
 /** Change la fausse base, et laisse React se mettre à jour. */
 export const change = (work: () => void) => act(async () => { work() })
 export const text = () => document.body.textContent ?? ''
-export const article = (name: string) => screen.getByRole('heading', { name }).closest('article')!
+/** La carte d'un cocktail ; ouvre d'abord son onglet, avec ou sans alcool, chez l'invité. */
+export const article = (name: string) => {
+  const card = screen.getByRole('heading', { name, hidden: true }).closest('article')!
+  const section = card.closest('section')
+  if (section?.hidden) click(section.getAttribute('aria-label')!)
+  return card
+}

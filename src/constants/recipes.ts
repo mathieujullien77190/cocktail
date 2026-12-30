@@ -80,7 +80,6 @@ export const RECIPES: Recipe[] = [
     ],
     steps: ['Remplis le shaker de glace aux deux tiers.', 'Ajoute tout et frappe fort, pour la mousse.', 'Filtre dans le verre froid.'],
     garnish: 'Un pétale de rose et des framboises.',
-    warning: { title: 'Blanc d’œuf cru : pas pour une femme enceinte, un jeune enfant, une personne âgée ou fragile.', text: 'Pour les autres, prends des œufs bien frais.' },
   },
   {
     id: 'caipirinha', name: 'Caipirinha', prep: 4, kind: 'Short drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',

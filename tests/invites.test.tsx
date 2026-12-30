@@ -240,10 +240,9 @@ describe('commander', () => {
     click('Commander', article('Daiquiri'))
     await screen.findByText(/limite gratuite/)
   })
-  it('garde les avertissements d’alcool et d’œuf cru avant le bouton', async () => {
+  it('n’a pas d’avertissement sur les cartes : ils sont sur les recettes', async () => {
     await enter()
-    expect(article('Andrea’s Clover Club').textContent).toMatch(/cru/)
-    expect(article('Daiquiri').querySelector('[role=note]')).toBeNull()
+    expect(document.querySelector('.drink [role=note]')).toBeNull()
   })
   it('ressort quand la soirée disparaît', async () => {
     await enter()
@@ -325,6 +324,16 @@ describe('commander pour qui n’a pas de téléphone', () => {
     await change(() => fake.seed(`orders/${other}_1`, stored(other, other, 'summertime', 'served', Date.now(), { servedAt: Date.now() })))
     expect(within(hers).queryByRole('button', { name: '5 sur 5' })).toBeNull()
   })
+})
+
+it('range la carte en deux onglets, le sans-alcool d’abord et pour chaque enfant', async () => {
+  await enter()
+  const shown = () => screen.getAllByRole('region').filter((s) => /alcool/.test(s.getAttribute('aria-label') ?? '')).map((s) => s.getAttribute('aria-label'))
+  expect(shown()).toEqual(['Sans alcool'])
+  click('Avec alcool')
+  expect(shown()).toEqual(['Avec alcool'])
+  click('Pour Ellanou')
+  expect(shown()).toEqual(['Sans alcool'])
 })
 
 it('grise l’alcool sans le cacher, pour qui n’en prend pas', async () => {
