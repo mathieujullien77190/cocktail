@@ -98,6 +98,10 @@ describe('soirée', () => {
     await screen.findByLabelText('Mot de passe du bar')
     expect(fake.paths('hosts')).toEqual([])
   })
+  it('mène au journal', async () => {
+    await open()
+    expect(screen.getByRole('link', { name: 'Journal' }).getAttribute('href')).toBe('./journal.html')
+  })
   it('copie le lien des invités', async () => {
     await open()
     click('Copier le lien')

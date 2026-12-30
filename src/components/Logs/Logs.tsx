@@ -7,7 +7,7 @@ import type { Order, Visit } from '@/types'
 import { Lock } from './Lock'
 import { Timeline } from './Timeline'
 
-/** Page sans aucun lien vers elle. Ce qui protège, c'est le code, vérifié par les règles : le dépôt est public. */
+/** Un seul lien vers elle, au bar. Ce qui protège, c'est le code, vérifié par les règles : le dépôt est public. */
 export const Logs = () => {
   const user = useUser()
   const uid = user?.uid

@@ -16,6 +16,7 @@ export const PartyPanel = ({ party, onError }: PartyPanelProps) => {
       <p className="buttons">
         <button type="button" className={open ? 'action' : 'action main'} onClick={() => act(party ? setOpen(party.code, !open) : startParty(PARTY))}>{open ? 'Fermer la soirée' : 'Ouvrir la soirée'}</button>
         <button type="button" className="action" onClick={() => navigator.clipboard.writeText(inviteUrl()).then(() => setCopied(true), () => onError('Copie refusée par le navigateur.'))}>{copied ? 'Lien copié' : 'Copier le lien'}</button>
+        <a className="action" href="./journal.html">Journal</a>
         {party && !sure && <button type="button" className="action" onClick={() => setSure(true)}>Effacer la soirée</button>}
       </p>
       {sure && (

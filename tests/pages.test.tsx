@@ -18,10 +18,10 @@ describe('les quatre pages', () => {
     await act(async () => { await import(`../src/${page}.tsx`) })
     expect(screen.getByRole('heading').textContent).toBe('Bientôt')
   })
-  it('ne mène nulle part vers le journal', () => {
+  it('ne mène au journal que depuis le bar', () => {
     const files = import.meta.glob(['../src/**/*.{ts,tsx}', '../*.html', '../README.md', '../public/*.{js,json,webmanifest}'], { eager: true, query: '?raw', import: 'default' }) as Record<string, string>
     const naming = Object.entries(files).filter(([, body]) => /journal(\.html|\.tsx)/.test(body)).map(([path]) => path)
-    expect(naming).toEqual(['../journal.html'])
+    expect(naming.sort()).toEqual(['../journal.html', '../src/components/Host/PartyPanel.tsx'])
     expect(files['../journal.html']).toContain('noindex')
   })
   it('se garde hors réseau, seulement une fois en ligne, et sans bloquer si c’est refusé', async () => {
