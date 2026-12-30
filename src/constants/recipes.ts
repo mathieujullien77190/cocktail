@@ -63,7 +63,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'barbotage', name: 'Barbotage', prep: 4, kind: 'Au champagne', glass: 'Verre à fizz ou verre à pied', shape: 'flute', method: 'Shaker',
-    max: { glasses: 4, why: 'avec une seule bouteille de champagne' },
+    start: { glasses: 4, why: 'il faudra peut-être une deuxième bouteille de champagne' },
     ice: { shaker: 6, glass: 0 },
     lines: [
       { id: 'cognac', amount: 2, text: '1 baby (2 cl)' }, { id: 'lemon', amount: 4, text: '1 maxi (4 cl)' }, { id: 'grenadine', amount: 2, text: '1 baby (2 cl)' },
@@ -87,6 +87,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'caipirinha', name: 'Caipirinha', prep: 4, kind: 'Short drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    start: { glasses: 5, why: 'il faudra acheter une bouteille de cachaça' },
     extra: true,
     ice: { shaker: 0, glass: 6 },
     lines: [{ id: 'cachaca', amount: 5 }, { id: 'lime', amount: 1.25, text: '½ citron, en morceaux' }, { id: 'sugar', amount: 8, text: '2 cuillères à café' }],
@@ -116,7 +117,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'french-75', name: 'French 75', prep: 4, kind: 'Au champagne', glass: 'Flûte', shape: 'flute', method: 'Shaker',
-    max: { glasses: 7, why: 'avec une seule bouteille de champagne' },
+    start: { glasses: 7, why: 'il faudra peut-être une deuxième bouteille de champagne' },
     extra: true,
     ice: { shaker: 5, glass: 0 },
     lines: [{ id: 'gin', amount: 3 }, { id: 'lemon', amount: 1.5 }, { id: 'cane', amount: 1 }, { id: 'champagne', amount: 6 }],

@@ -1,4 +1,4 @@
-import { AT_HOME, INGREDIENTS, MAX_GLASSES, RECIPES, START_EACH } from '../constants/index.ts'
+import { INGREDIENTS, RECIPES, START_GLASSES } from '../constants/index.ts'
 import type { Buy, Counts, Ingredient, Line, Recipe } from '../types/index.ts'
 
 const byId = new Map(INGREDIENTS.map((i) => [i.id, i]))
@@ -15,16 +15,8 @@ const EPSILON = 1e-6
 /** Verres qu'on peut remplir avec une quantité donnée. */
 export const glassesFrom = (line: Line, quantity: number): number => Math.floor(quantity / line.amount + EPSILON)
 
-/** Le plus de verres possible : `max` de la recette, et sans racheter ce qui est marqué `homeOnly`. */
-export const limitOf = (recipe: Recipe): number =>
-  Math.min(MAX_GLASSES, recipe.max?.glasses ?? MAX_GLASSES, ...recipe.lines.filter((l) => ingredientOf(l.id).homeOnly).map((l) => glassesFrom(l, AT_HOME[l.id] ?? 0)))
-
-/** Un cocktail ajouté depuis la dernière visite prend le nombre des autres, s'ils ont tous le même. Aucun ne dépasse sa limite. */
-export const withNew = (kept: Counts): Counts => {
-  const known = RECIPES.flatMap((r) => kept[r.id] ?? [])
-  const start = known.length > 0 && known.every((n) => n === known[0]) ? known[0] : START_EACH
-  return Object.fromEntries(RECIPES.map((r) => [r.id, Math.min(kept[r.id] ?? start, limitOf(r))]))
-}
+/** Un cocktail ajouté depuis la dernière visite prend son nombre de départ. */
+export const withNew = (kept: Counts): Counts => Object.fromEntries(RECIPES.map((r) => [r.id, kept[r.id] ?? START_GLASSES[r.id]]))
 
 export const needOf = (id: string, glasses: Counts): number =>
   RECIPES.reduce((sum, r) => sum + (glasses[r.id] ?? 0) * r.lines.filter((l) => l.id === id).reduce((n, l) => n + l.amount, 0), 0)

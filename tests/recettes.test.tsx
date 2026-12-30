@@ -4,7 +4,7 @@ import App from '@/components/App'
 import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
 import { INGREDIENTS, RECIPES, STORAGE } from '@/constants'
-import { limitOf, shoppingOf } from '@/helpers/calc'
+import { shoppingOf } from '@/helpers/calc'
 import type { Buy } from '@/types'
 import { article, button, click, text } from './tools'
 import { clipboard } from './setup'
@@ -12,12 +12,12 @@ import { clipboard } from './setup'
 const stored = (key: string) => JSON.parse(localStorage.getItem(key)!)
 
 describe('page des recettes', () => {
-  it('s’ouvre sur huit verres de chaque, ou sur la limite de la recette', () => {
+  it('s’ouvre sur huit verres de chaque, ou sur le nombre prévu', () => {
     render(<App />)
-    for (const r of RECIPES) expect(within(article(r.name)).getByRole('status').textContent).toBe(String(Math.min(8, limitOf(r))))
-    expect(button('Un verre de plus', article('Caipirinha')).hasAttribute('disabled')).toBe(true)
-    expect(article('Caipirinha').textContent).toContain('5 verres au plus, avec ce qu’on a')
-    expect(article('French 75').textContent).toContain('7 verres au plus, avec une seule bouteille de champagne.')
+    for (const r of RECIPES) expect(within(article(r.name)).getByRole('status').textContent).toBe(String(r.start?.glasses ?? 8))
+    expect(article('French 75').textContent).toContain('Prévu : 7 verres. Au-delà, il faudra peut-être')
+    click('Un verre de plus', article('Caipirinha'))
+    expect(within(article('Caipirinha')).getByRole('status').textContent).toBe('6')
   })
   it('dit par quoi un ingrédient est remplacé', () => {
     render(<App />)

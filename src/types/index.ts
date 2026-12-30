@@ -18,8 +18,6 @@ export type Ingredient = {
   search: string
   pack?: Pack
   note?: string
-  /** On n'en rachète pas : la réserve limite le nombre de verres. */
-  homeOnly?: true
   /** Degré d'alcool, en %. */
   proof?: number
 }
@@ -38,8 +36,8 @@ export type Danger = { title: string; text: string }
 export type Ice = { shaker: number; glass: number }
 
 export type Recipe = {
-  /** Verres au plus, et pourquoi. */
-  max?: { glasses: number; why: string }
+  /** Verres au départ, si ce n'est pas `START_EACH`, et ce qui change au-delà. */
+  start?: { glasses: number; why: string }
   id: string
   name: string
   kind: string

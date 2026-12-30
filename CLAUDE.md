@@ -82,14 +82,13 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 ### Affichage
 
 - Fond blanc, thème clair seulement. Une seule police partout (`system-ui`), titres compris, à sa demande. Deux sections : avec alcool en rose pâle tirant sur le vin, sans alcool en bleu ; gris pour ce qui est refusé à l'invité. Cocktails ajoutés après coup (`extra`) : cadre orange épais, et étiquette « Ajouté » sur la recette, à sa demande.
-- 8 verres de chaque au départ, puis réglage recette par recette seulement : pas de bouton commun, à sa demande.
+- Réglage recette par recette seulement : pas de bouton commun, à sa demande.
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
 - Rhum : ambré pour le Painkiller et le Planteur, blanc pour le Daiquiri, choisi avec lui.
-- Une seule bouteille de champagne, à sa demande : 7 French 75 et 4 Barbotages au plus (`max` de la recette), 74 cl sur 75.
 - Verres dessinés d'après de vraies photos (`src/constants/looks.ts`), à sa demande : couleur du mélange, mousse, glaçons, bulles, et la déco de la recette seulement.
 - Menthe : une tête sur les cocktails de fruits, à sa demande.
 - Photo de chaque produit dans les courses (`src/constants/photos.ts`), à sa demande : Open Food Facts, trouvées par le code-barres, source citée en bas. Jamais celles de Carrefour, protégées. Changer un produit : changer sa photo.
-- Cachaça : on n'en rachète pas, à sa demande. `homeOnly` sur l'ingrédient limite les verres de la recette à ce que donne `AT_HOME` (`limitOf`). Les commandes de la soirée ne sont pas limitées.
+- Nombres choisis avec lui, à garder au départ : 8 de chaque, sauf 5 Caipirinhas (sa cachaça suffit), 7 French 75 et 4 Barbotages (une bouteille de champagne). `start` de la recette. Il peut monter au-delà : les courses suivent.
 - Une seule mise en page, celle du téléphone, sur tous les écrans et toute la largeur, à sa demande : les cartes et les lignes se rangent en colonnes selon la place, sauf les courses, toujours en une seule colonne. Deux vues, Recettes d'abord, puis Courses. Grandes lignes à toucher, sans défilement de côté.
 - Courses : le prix de chaque rayon à droite de son titre ; « il en faut » donne la quantité entière, suivie de « on a déjà » pour ses bouteilles, à sa demande. Une bouteille qui suffit reste dans la liste, à « 0 × » et sans coche.
 - Verres et coches restent dans le navigateur (`STORAGE`). Une coche garde le nombre de paquets pris : s'il en faut plus, la ligne se décoche. Changer la forme d'une donnée : changer sa clé.
