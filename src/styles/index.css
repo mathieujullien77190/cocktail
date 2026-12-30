@@ -188,7 +188,7 @@ th, td { font-size: .92rem; }
 [data-view='courses'] :is(.top, .recipes), [data-view='recettes'] #courses { display: none; }
 #courses h2 { margin-top: 4px; }
 /* Toute la largeur : autant de colonnes que la place le permet, une seule sur un téléphone. */
-.recipes, .cocktails section:not([hidden]), .aisle ul, .queue, .mine ul, .visits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 18px; }
+.recipes, .cocktails section:not([hidden]), .queue, .mine ul, .visits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 18px; }
 .recipes { align-items: start; }
 .recipes h2 { grid-column: 1 / -1; }
 .cocktails section { margin-top: 16px; }
