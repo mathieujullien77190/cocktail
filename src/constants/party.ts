@@ -49,4 +49,4 @@ export const BAR = { strong: 12, soft: 7 }
 /** Pour les comparaisons du bilan : ordres de grandeur. */
 export const FUN = { cubeGrams: 20, shakeSeconds: 12 }
 /** Un tour du shaker de l'attente, en ms. Comme dans la feuille de style. */
-export const LOADING_TURN = 4800
+export const LOADING_TURN = 6500

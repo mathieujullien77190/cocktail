@@ -1,9 +1,9 @@
 import type { LoadingProps } from './types'
 
 const LEAF = 'M0 0 Q-7 -8 0 -19 Q7 -8 0 0 Z'
-const ARMS = ['M0 0 Q-9 -20 0 -50', 'M0 0 Q9 -20 0 -50']
+const LEAVES = [['one', -50], ['two', 50], ['three', 0]]
 
-/** Attente : un shaker secoue et remplit un verre, deux glaçons tombent, une pince pose la menthe. Les mouvements sont dans la feuille de style. */
+/** Attente : un shaker secoue et remplit un verre, deux glaçons tombent, puis des feuilles de menthe, comme de la neige. Les mouvements sont dans la feuille de style. */
 export const Loading = ({ text }: LoadingProps) => (
   <div className="loading" role="status">
     <svg viewBox="0 0 130 166" aria-hidden="true">
@@ -28,18 +28,8 @@ export const Loading = ({ text }: LoadingProps) => (
           <path className="steel cap" d="M-7 -28 V-37 Q-7 -41 -3 -41 H3 Q7 -41 7 -37 V-28 Z" />
         </g>
       </g>
-      <g transform="translate(80 106) rotate(38)">
-        <g className="mint">
-          {[-88, 12, -38].map((turn) => <path key={turn} d={LEAF} transform={`rotate(${turn})`} fill="#3f9b45" stroke="#1f6b2b" strokeWidth="1.2" />)}
-        </g>
-        <g className="tweezers">
-          {ARMS.map((d, i) => (
-            <g key={d} className={i ? 'arm right' : 'arm'}>
-              <path d={d} fill="none" stroke="#14312a" strokeWidth="6" strokeLinecap="round" />
-              <path d={d} fill="none" stroke="#c9d2d0" strokeWidth="2.6" strokeLinecap="round" />
-            </g>
-          ))}
-        </g>
+      <g transform="translate(80 106)">
+        {LEAVES.map(([name, turn]) => <g key={name} className={`leaf ${name}`}><path d={LEAF} transform={`rotate(${turn})`} fill="#3f9b45" stroke="#1f6b2b" strokeWidth="1.2" /></g>)}
       </g>
     </svg>
     <p>{text}</p>

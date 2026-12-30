@@ -17,6 +17,7 @@ import { Skip } from './Skip'
 import type { MenuProps } from './types'
 import { useFeat } from './useFeat'
 import { useParty } from './useParty'
+import { Whisky } from './Whisky'
 
 const SECTIONS = [
   { id: 'strong', title: 'Avec alcool', recipes: RECIPES.filter((r) => standardDrinks(r) > 0) },
@@ -103,6 +104,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       {full && <p role="status" className="problem">Limite atteinte : {MAX_ORDERS} commandes, annulées comprises. Pour la suite, demande au bar.</p>}
       {SECTIONS.map(({ id, title, recipes }) => (
         <section key={id} aria-label={title} hidden={id !== kind}>
+          {id === 'strong' && onlyMilk(target.name) && <Whisky />}
           {(id === 'soft' && onlyMilk(target.name) ? [MILK, ...recipes] : recipes).map((r) => {
             const refused = party.out.includes(r.id) ? 'Il n’y en a plus' : alreadyHad(r, all)
             const forbidden = isForbidden(target.name, r)
