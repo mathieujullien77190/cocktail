@@ -10,7 +10,7 @@ export const STORAGE = { glasses: 'cocktail.glasses.2', done: 'cocktail.done.2',
 /** Rayons, dans l'ordre de la liste. */
 export const AISLES: Aisle[] = ['Fruits et légumes', 'Épicerie', 'Jus et sirops', 'Alcools', 'Ailleurs']
 
-/** Les deux vues sur téléphone ; sur grand écran, tout se suit. */
+/** Les deux vues, une à la fois. */
 export const VIEWS = [{ id: 'recettes', label: 'Recettes' }, { id: 'courses', label: 'Courses' }]
 
 export const MAX_GLASSES = 50

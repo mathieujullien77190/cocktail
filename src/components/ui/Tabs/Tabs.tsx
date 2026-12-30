@@ -1,6 +1,6 @@
 import type { TabsProps } from './types'
 
-/** Barre du bas, sur téléphone seulement. */
+/** Barre du bas. */
 export const Tabs = ({ tabs, value, onChange }: TabsProps) => (
   <div className="tabs" role="group" aria-label="Vue">
     {tabs.map(({ id, label }) => (

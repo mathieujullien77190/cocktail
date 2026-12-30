@@ -31,7 +31,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
       <div className="scroll">
         <table>
           <thead>
-            <tr><th>Ingrédient</th><th>1 verre</th><th>{glassWord(shown)}</th><th>Un paquet en fait</th></tr>
+            <tr><th>Ingrédient</th><th>1 verre</th><th>{glassWord(shown)}</th></tr>
           </thead>
           <tbody>
             {recipe.lines.map((line) => {
@@ -48,7 +48,6 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
                   </td>
                   <td>{line.text ?? quantity(line.amount, item.unit)}</td>
                   <td>{quantity(line.amount * shown, item.unit)}</td>
-                  <td>{item.pack ? <>{item.pack.about && '≈ '}{glassWord(glassesFrom(line, item.pack.size))} <small>({item.pack.label})</small></> : '—'}</td>
                 </tr>
               )
             })}
@@ -56,7 +55,6 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
               <td>Glaçons</td>
               <td>≈ {iceOf(recipe)}</td>
               <td>≈ {iceOf(recipe) * shown}</td>
-              <td>—</td>
             </tr>
           </tbody>
         </table>

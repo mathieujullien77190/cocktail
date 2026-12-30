@@ -29,10 +29,6 @@ export const App = () => {
         <h1>Cocktails</h1>
         <p>Choisis combien de verres tu veux de chacun : les quantités et les courses suivent.</p>
         {ORDERS_READY && <p className="party">Soirée : <a href="./commande.html">commander</a> · <a href="./hote.html">bar</a></p>}
-        <nav>
-          {SECTIONS.flatMap((s) => s.recipes).map((r) => <a key={r.id} href={`#${r.id}`} className={`${standardDrinks(r) > 0 ? 'strong' : 'soft'}${r.extra ? ' extra' : ''}`}>{r.name} <b>{glasses[r.id]}</b></a>)}
-          <a href="#courses">Courses</a>
-        </nav>
         <p className="quick">
           De chaque : {EACH.map((n) => <button type="button" key={n} aria-pressed={RECIPES.every((r) => glasses[r.id] === n)} onClick={() => all(n)}>{n}</button>)}
         </p>

@@ -84,7 +84,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Fond blanc, thème clair seulement. Une seule police partout (`system-ui`), titres compris, à sa demande. Deux sections : avec alcool en rose pâle tirant sur le vin, sans alcool en bleu ; gris pour ce qui est refusé à l'invité. Cocktails ajoutés après coup (`extra`) : cadre orange épais, et étiquette « Ajouté » sur la recette, à sa demande.
 - 8 verres de chaque au départ ; « De chaque » va de 0 à 12, de 2 en 2, et le choix reste allumé.
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
-- Téléphone, sous 700 px : deux vues, Recettes d'abord, puis Courses, à sa demande. Grandes lignes à toucher, sans défilement de côté.
+- Une seule mise en page, celle du téléphone, sur tous les écrans et toute la largeur, à sa demande : les cartes et les lignes se rangent en colonnes selon la place. Deux vues, Recettes d'abord, puis Courses. Grandes lignes à toucher, sans défilement de côté.
 - Courses : le prix de chaque rayon à droite de son titre, à sa demande.
 - Verres et coches restent dans le navigateur (`STORAGE`). Une coche garde le nombre de paquets pris : s'il en faut plus, la ligne se décoche. Changer la forme d'une donnée : changer sa clé.
 

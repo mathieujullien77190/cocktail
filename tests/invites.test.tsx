@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import Order from '@/components/Order'
 import { PHONE_NAMES, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
-import { screenIs } from './setup'
 import { article, button, change, click, stored, text, typeCode } from './tools'
 
 const known = (code = '1234', name = 'Titi') => localStorage.setItem(STORAGE.guest, JSON.stringify({ name, code }))
@@ -398,8 +397,8 @@ describe('stats', () => {
     fake.seed('orders/a_2', stored('a', 'Manou', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
     fake.seed('orders/Titi_1', stored('moi', 'Titi', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
     for (const [id, stars] of [['daiquiri', 5], ['planteur', 3], ['summertime', 3], ['licorne', 5]] as const) fake.seed(`ratings/a_${id}`, { uid: 'a', name: 'Manou', cocktail: id, stars })
-    screenIs.wide = true
     await enter()
+    click('Stats')
     const people = (await screen.findByRole('heading', { name: 'Classement des invités' })).nextElementSibling!
     expect([...people.children].map((li) => li.textContent)).toEqual(['1Manou2 verres', '2Titi1 verre'])
     expect([...people.closest('section')!.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['En chiffres', 'Classement des invités', 'Les mieux notés', 'Classement des cocktails'])
