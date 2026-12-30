@@ -10,6 +10,7 @@
     "test": "vitest run --coverage",
     "check:rules": "npx -y firebase-tools@14 emulators:exec --project demo-cocktail \"node scripts/check-rules.mjs\"",
     "emulators": "npx -y firebase-tools@14 emulators:start --project demo-cocktail",
+    "cnc": "node scripts/cnc.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

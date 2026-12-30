@@ -7,6 +7,7 @@ Page des cocktails de l'utilisateur : recettes, quantités, courses, prix. React
 | `npm run dev` | Site local, port 5180 |
 | `npm run check`, `npm run build` | **Après tout changement** : recettes et calculs, puis types et construction |
 | `npm test` | **Après tout changement** : tests unitaires (`tests/`), couverture de `src/` à 100 % exigée, aussi avant la mise en ligne |
+| `npm run cnc -- <code>` | Plaque en bois avec le carré à scanner et le code : écrit le modèle « Cocktails, invités » dans `C:/projet/cnc` (`scripts/cnc.mjs`), hors Git là-bas. À refaire si le code change |
 | `npm run emulators` | Fausse base locale, pour les pages de commande en `npm run dev` (demande Java) |
 | `npm run check:rules` | Après un changement de `firestore.rules` : l'essaie sur la fausse base, qui ne doit pas déjà tourner. Puis les publier : `npx -y firebase-tools@14 deploy --only firestore:rules --project cocktail-1a1d8` |
 
