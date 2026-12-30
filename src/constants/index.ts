@@ -22,8 +22,8 @@ export const EACH = Array.from({ length: 7 }, (_, n) => n * 2)
 export const START_EACH = 8
 export const START_GLASSES: Counts = Object.fromEntries(RECIPES.map((r) => [r.id, START_EACH]))
 
-/** Bouteilles déjà à la maison : ce qu'il reste est estimé sur photo. */
-export const AT_HOME: Counts = { gin: 30, cachaca: 25 }
+/** Bouteilles déjà à la maison, en cl : niveaux estimés à l'œil. Rhum ambré : 70 cl aux deux tiers. */
+export const AT_HOME: Counts = { gin: 30, cachaca: 25, rum: 47 }
 
 export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplacé', unpriced: 'Prix à voir', missing: 'Pas trouvé' }
 
