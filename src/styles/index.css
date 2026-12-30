@@ -113,6 +113,9 @@ progress { display: block; width: 100%; height: 10px; accent-color: var(--good);
 .left { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 18px; }
 .left li { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .left b { font-size: 1.3rem; }
+.left .action { display: flex; align-items: center; gap: 10px; padding-block: 4px; text-align: left; }
+.left .glass { flex: none; width: 30px; }
+.left [aria-pressed='true'] .outline { stroke: var(--card); }
 .left .none { color: var(--accent); }
 .left .out span { opacity: .45; }
 .take .pick + .pick { padding-top: 8px; border-top: 1px solid var(--muted); }

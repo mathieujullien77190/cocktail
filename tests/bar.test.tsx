@@ -235,6 +235,7 @@ describe('commander pour quelqu’un', () => {
     const row = () => screen.getByRole('button', { name: /(Plus de|Remettre :) Daiquiri/ }).closest('li')!
     expect(row().textContent).toContain('7 sur 8')
     click('Daiquiri', take())
+    expect(button('Plus de Daiquiri').querySelector('.glass')).toBeTruthy()
     click('Plus de Daiquiri')
     await waitFor(() => expect(fake.get('parties/1234')).toMatchObject({ out: ['daiquiri'] }))
     expect(button('Daiquiri', take()).hasAttribute('disabled')).toBe(true)
