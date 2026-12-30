@@ -6,7 +6,7 @@ import { isForbidden, onlyMilk } from '@/helpers/refusal'
 import { recipeOf } from '@/helpers/stats'
 import type { TakeProps } from './types'
 
-/** Sans alcool d'abord, comme chez l'invité ; les autres à part. */
+/** Sans alcool d'abord ; les autres à part. */
 const DRINKS = [RECIPES.filter((r) => standardDrinks(r) === 0), RECIPES.filter((r) => standardDrinks(r) > 0)]
 
 /** Le bar commande pour quelqu'un : tout tient sur un écran de téléphone. */

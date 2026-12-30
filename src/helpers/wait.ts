@@ -1,5 +1,6 @@
 import { SLACK } from '../constants/party.ts'
 import type { Order, Recipe } from '../types/index.ts'
+import { minutesText } from './format.ts'
 import { recipeOf } from './stats.ts'
 
 /** Pour un cocktail retiré de la carte. */
@@ -17,7 +18,7 @@ const after = (ahead: Order[], prep: number): Wait => ({
 /** Avant d'avoir ce cocktail, si on le commande maintenant. */
 export const waitFor = (recipe: Recipe, queue: Order[]): Wait => after(queue, recipe.prep)
 
-export const waitText = ({ minutes, people }: Wait): string => `≈ ${minutes} min${people > 0 ? ` / ${people} pers.` : ''}`
+export const waitText = ({ minutes, people }: Wait): string => `≈ ${minutesText(minutes)}${people > 0 ? ` / ${people} pers.` : ''}`
 
 /** Avant cette commande déjà passée. Prise : seulement sa préparation. */
 export const waitOf = (order: Order, queue: Order[]): Wait => {

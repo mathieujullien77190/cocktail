@@ -332,14 +332,18 @@ describe('commander pour qui n’a pas de téléphone', () => {
   })
 })
 
-it('range la carte en deux onglets, le sans-alcool d’abord et pour chaque enfant', async () => {
+it('range la carte en deux onglets, l’alcool d’abord, le sans-alcool pour chaque enfant', async () => {
   await enter()
   const shown = () => screen.getAllByRole('region').filter((s) => /alcool/.test(s.getAttribute('aria-label') ?? '')).map((s) => s.getAttribute('aria-label'))
+  expect(screen.getByRole('group', { name: 'Avec ou sans alcool' }).textContent).toBe('Avec alcoolSans alcool')
+  expect(shown()).toEqual(['Avec alcool'])
+  click('Sans alcool')
   expect(shown()).toEqual(['Sans alcool'])
   click('Avec alcool')
-  expect(shown()).toEqual(['Avec alcool'])
   click('Ellanou')
   expect(shown()).toEqual(['Sans alcool'])
+  click('Moi')
+  expect(shown()).toEqual(['Avec alcool'])
 })
 
 describe('cocktail à débloquer', () => {
@@ -375,6 +379,7 @@ it('grise un cocktail que le bar dit fini', async () => {
 
 it('grise l’alcool sans le cacher, pour qui n’en prend pas', async () => {
   await enter('Aliçou')
+  expect(screen.getByRole('region', { name: 'Sans alcool' })).toBeTruthy()
   expect(button('Commander', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
   expect(article('Daiquiri').className).not.toContain('refused')
   expect(button('Commander', article('Summertime')).hasAttribute('disabled')).toBe(false)

@@ -91,6 +91,7 @@ describe('textes', () => {
   it('dit depuis combien de temps', () => {
     expect(minutes(59_000)).toBe('à l’instant')
     expect(minutes(125_000)).toBe('il y a 2 min')
+    expect([59, 60, 283].map((n) => minutes(n * 60_000))).toEqual(['il y a 59 min', 'il y a 1h', 'il y a 4h43min'])
   })
   it('ne lit que quatre chiffres comme code', () => {
     expect(['#1234', '1234', '123', '12345', 'abcd', ''].map(codeFrom)).toEqual(['1234', '1234', '', '', '', ''])
@@ -160,6 +161,7 @@ describe('attente', () => {
     expect(waitFor(quick, named).people).toBe(2)
     expect(waitOf(named[1], named).people).toBe(1)
     expect([waitText({ minutes: 5, people: 3 }), waitText({ minutes: 5, people: 0 })]).toEqual(['≈ 5 min / 3 pers.', '≈ 5 min'])
+    expect(waitText({ minutes: 75, people: 9 })).toBe('≈ 1h15min / 9 pers.')
   })
   it('ne garde que la préparation une fois prise', () => expect(waitOf(todo('b', 'vodka-sunrise', 2, 'taken'), queue).minutes).toBe(Math.ceil(quick.prep * SLACK)))
   it('suppose un temps plausible pour chaque cocktail', () => expect(RECIPES.every((r) => r.prep >= 1 && r.prep <= 10)).toBe(true))

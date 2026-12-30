@@ -21,3 +21,6 @@ export const listText = (rows: { ingredient: Ingredient; packs: number }[]): str
   rows
     .map(({ ingredient, packs }) => (ingredient.pack ? `- ${packs} × ${ingredient.pack.name}, ${ingredient.pack.label}` : `- ${ingredient.name}`))
     .join('\n')
+
+/** « 43 min », puis « 4h43min » à partir d'une heure. */
+export const minutesText = (n: number): string => (n < 60 ? `${n} min` : `${Math.floor(n / 60)}h${n % 60 > 0 ? `${n % 60}min` : ''}`)

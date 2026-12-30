@@ -1,10 +1,10 @@
 import { FUN, RECIPES } from '@/constants'
-import { decimal, euros, glassWord } from '@/helpers/format'
+import { decimal, euros, glassWord, minutesText } from '@/helpers/format'
 import type { Stats } from '@/helpers/stats'
 import type { Fact } from './types'
 
 const plural = (n: number, word: string): string => `${decimal(n)} ${word}${n >= 2 ? 's' : ''}`
-const minutes = (ms: number): string => (ms < 60_000 ? `${Math.round(ms / 1000)} s` : `${Math.round(ms / 60_000)} min`)
+const minutes = (ms: number): string => (ms < 60_000 ? `${Math.round(ms / 1000)} s` : minutesText(Math.round(ms / 60_000)))
 const clock = (at: number): string => new Date(at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
 
 /** Les chiffres du bilan, avec leur comparaison. */
