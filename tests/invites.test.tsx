@@ -343,6 +343,8 @@ describe('cocktail à débloquer', () => {
     await enter()
     await drunk(six.slice(1))
     expect(article(punch).className).toContain('bonus')
+    expect(article(punch).textContent).toContain('Un bon vieux punch américain')
+    expect(article(punch).textContent).not.toContain('Cognac')
     expect(article(punch).textContent).not.toContain('Tu en es à')
     click('Commander', article(punch))
     expect(article(punch).textContent).toContain('Il faut avoir bu 6 cocktails différents, avec ou sans alcool. Tu en es à 5.')

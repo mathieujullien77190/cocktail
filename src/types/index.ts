@@ -57,6 +57,8 @@ export type Recipe = {
   extra?: boolean
   /** Fait avec les restes, sans rien acheter, et à débloquer par les invités : en rouge. */
   bonus?: boolean
+  /** Texte montré aux invités à la place des ingrédients. */
+  teaser?: string
 }
 
 /** Quantités par identifiant : verres voulus par recette, ou réserve par ingrédient. */

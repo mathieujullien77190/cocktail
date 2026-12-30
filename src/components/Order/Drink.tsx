@@ -16,7 +16,7 @@ export const Drink = ({ recipe, score, wait, blocked, refused, locked, onOrder }
         <Glass shape={recipe.shape} look={LOOKS[recipe.id]} id={recipe.id} />
         <div>
           <h3>{recipe.name}</h3>
-          <p className="muted">{recipe.lines.map((l) => ingredientOf(l.id).name.replace(/, pour.*/, '')).join(', ')}</p>
+          <p className="muted">{recipe.teaser ?? recipe.lines.map((l) => ingredientOf(l.id).name.replace(/, pour.*/, '')).join(', ')}</p>
           {score && <p>★ {decimal(score.average)} sur {MAX_STARS} <span className="muted">({score.count} note{score.count > 1 ? 's' : ''})</span></p>}
           <p>{drinks > 0 ? `${decimal(drinks)} verres standard d’alcool` : <strong className="soft-tag">Sans alcool</strong>}</p>
           {recipe.bonus && <p><span className="bonus-tag">À débloquer : {UNLOCK} cocktails différents</span></p>}
