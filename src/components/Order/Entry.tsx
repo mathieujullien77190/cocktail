@@ -20,7 +20,7 @@ export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
   if (asking)
     return (
       <main className="entry">
-        <h1>Tu es {name} ?</h1>
+        <h1>Je certifie sur la vie que je suis {name}</h1>
         <p>Tes commandes seront à ce nom.</p>
         <p className="buttons">
           <button type="button" className="action main" onClick={confirm}>Confirmer</button>

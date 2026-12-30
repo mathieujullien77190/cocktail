@@ -33,7 +33,7 @@ describe('entrée', () => {
     click('Manou')
     click('Valider')
     for (const n of ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']) expect(screen.queryByRole('button', { name: n })).toBeNull()
-    expect(text()).toContain('Tu es Manou ?')
+    expect(text()).toContain('Je certifie sur la vie que je suis Manou')
     click('Confirmer')
     expect(screen.getAllByRole('status')[0].textContent).toBe('Connexion…')
     expect(document.querySelector('.splash')).toBeTruthy()
