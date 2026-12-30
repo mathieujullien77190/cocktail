@@ -8,10 +8,10 @@ export const PARTY_HOURS = 24
 export const MAX_SHOWN = 400
 
 /** Pseudos proposés aux invités ; 20 lettres au plus, comme dans les règles. */
-export const NAMES = ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Ellanou', 'Cyielou', 'Gregou', 'Alicianou', 'Aliçou', 'Jackou', 'Aurianou', 'Charlinou']
+export const NAMES = ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Ellanou', 'Cyrielou', 'Gregou', 'Alicianou', 'Aliçou', 'Jackou', 'Aurianou', 'Charlinou']
 
 /** Sans téléphone : n'importe quel invité commande à leur place. Comme dans les règles. */
-export const HELPED = ['Ellanou', 'Cyielou', 'Charlinou', 'Alicianou']
+export const HELPED = ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']
 /** Tout s'affiche en gris, pour rire. Comme dans les règles. */
 export const MILK_ONLY = ['Alicianou']
 /** Sans alcool seulement : le reste s'affiche en gris. Comme dans les règles. */

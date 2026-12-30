@@ -32,7 +32,7 @@ describe('entrée', () => {
     click('Corriger')
     click('Manou')
     click('Valider')
-    for (const n of ['Ellanou', 'Cyielou', 'Charlinou', 'Alicianou']) expect(screen.queryByRole('button', { name: n })).toBeNull()
+    for (const n of ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']) expect(screen.queryByRole('button', { name: n })).toBeNull()
     expect(text()).toContain('Tu es Manou ?')
     click('Confirmer')
     expect(button('Connexion…').hasAttribute('disabled')).toBe(true)
@@ -122,7 +122,7 @@ describe('commander', () => {
   })
   it('enchaîne pour deux enfants, puis pour soi', async () => {
     await enter()
-    for (const n of ['Ellanou', 'Cyielou']) {
+    for (const n of ['Ellanou', 'Cyrielou']) {
       click(`${n}`)
       click('Commander', article('Summertime'))
       await waitFor(() => expect(fake.get(`orders/${n}_1`)).toBeDefined())
@@ -305,7 +305,7 @@ describe('commander pour qui n’a pas de téléphone', () => {
     expect(cards).toHaveLength(RECIPES.length)
     expect(cards.every((c) => c.classList.contains('refused') && c.querySelector('button')!.disabled && c.textContent!.includes('Que du lait !'))).toBe(true)
   })
-  it.each([['Flopidou', 'Ellanou'], ['Aliçou', 'Cyielou'], ['Jackou', 'Charlinou']])('%s commande pour %s, sans alcool, en plus de la sienne', async (name, other) => {
+  it.each([['Flopidou', 'Ellanou'], ['Aliçou', 'Cyrielou'], ['Jackou', 'Charlinou']])('%s commande pour %s, sans alcool, en plus de la sienne', async (name, other) => {
     await enter(name)
     click('Commander', article('Virgin Sunrise'))
     await waitFor(() => expect(fake.get(`orders/${name}_1`)).toBeDefined())
