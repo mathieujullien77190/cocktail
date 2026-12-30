@@ -19,6 +19,10 @@ describe('page des recettes', () => {
     expect(button('Un verre de plus', article('Caipirinha')).hasAttribute('disabled')).toBe(true)
     expect(article('Caipirinha').textContent).toContain('5 verres au plus')
   })
+  it('dit par quoi un ingrédient est remplacé', () => {
+    render(<App />)
+    expect(article('Andrea’s Clover Club').textContent).toContain('Remplacé par Sirop de framboise Teisseire')
+  })
   it('change un verre, puis tous', () => {
     render(<App />)
     click('Un verre de plus', article('Daiquiri'))

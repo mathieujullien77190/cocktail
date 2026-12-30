@@ -46,6 +46,7 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
                     {item.name}
                     {line.garnish && <small> déco</small>}
                     {item.status !== 'found' && <> <Badge status={item.status} /></>}
+                    {item.status === 'swap' && <small> par {item.pack?.name}</small>}
                     {have > 0 && <small className="have"> en réserve : {glassWord(glassesFrom(line, have))}</small>}
                   </td>
                   <td>{line.text ?? quantity(line.amount, item.unit)}</td>
