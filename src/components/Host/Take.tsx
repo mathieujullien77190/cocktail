@@ -12,7 +12,7 @@ const DRINKS = [RECIPES.filter((r) => standardDrinks(r) === 0), RECIPES.filter((
 export const Take = ({ party, onSent, onError }: TakeProps) => {
   const [name, setName] = useState('')
   const [drink, setDrink] = useState('')
-  if (!party) return <section className="take"><p>Ouvre d’abord une soirée, dans Commandes.</p></section>
+  if (!party) return <section className="take"><p>Ouvre d’abord une soirée, dans À servir.</p></section>
 
   const recipe = RECIPES.find((r) => r.id === drink)
   const chosen = recipe?.name
