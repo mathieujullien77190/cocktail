@@ -124,10 +124,10 @@ describe('commander', () => {
   it('enchaîne pour deux enfants, puis pour soi', async () => {
     await enter()
     for (const n of ['Ellanou', 'Cyielou']) {
-      click(`Pour ${n}`)
+      click(`${n}`)
       click('Commander', article('Summertime'))
       await waitFor(() => expect(fake.get(`orders/${n}_1`)).toBeDefined())
-      expect(button('Pour moi').getAttribute('aria-pressed')).toBe('true')
+      expect(button('Moi').getAttribute('aria-pressed')).toBe('true')
     }
     click('Commander', article('Daiquiri'))
     await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ cocktail: 'daiquiri' }))
@@ -301,7 +301,7 @@ describe('réseau coupé', () => {
 describe('commander pour qui n’a pas de téléphone', () => {
   it('grise toute la carte pour Alicianou', async () => {
     await enter()
-    click('Pour Alicianou')
+    click('Alicianou')
     const cards = [...document.querySelectorAll('.drink')]
     expect(cards).toHaveLength(RECIPES.length)
     expect(cards.every((c) => c.classList.contains('refused') && c.querySelector('button')!.disabled && c.textContent!.includes('Que du lait !'))).toBe(true)
@@ -310,16 +310,16 @@ describe('commander pour qui n’a pas de téléphone', () => {
     await enter(name)
     click('Commander', article('Virgin Sunrise'))
     await waitFor(() => expect(fake.get(`orders/${name}_1`)).toBeDefined())
-    click(`Pour ${other}`)
+    click(other)
     expect(button('Sans alcool seulement', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
     click('Commander', article('Summertime'))
     await waitFor(() => expect(fake.get(`orders/${other}_1`)).toMatchObject({ uid: other, name: other, cocktail: 'summertime' }))
-    click(`Pour ${other}`)
+    click(other)
     expect(text()).toContain(`pour ${other}, Summertime est en cours`)
     const hers = screen.getByRole('heading', { name: `Pour ${other}` }).parentElement!
     click('Annuler', hers)
     await waitFor(() => expect(hers.textContent).toContain('Annulée'))
-    click('Pour moi')
+    click('Moi')
     if (name !== 'Aliçou') expect(button('Déjà une commande en cours', article('Daiquiri'))).toBeTruthy()
     await change(() => fake.seed(`orders/${other}_1`, stored(other, other, 'summertime', 'served', Date.now(), { servedAt: Date.now() })))
     expect(within(hers).queryByRole('button', { name: '5 sur 5' })).toBeNull()
@@ -332,7 +332,7 @@ it('range la carte en deux onglets, le sans-alcool d’abord et pour chaque enfa
   expect(shown()).toEqual(['Sans alcool'])
   click('Avec alcool')
   expect(shown()).toEqual(['Avec alcool'])
-  click('Pour Ellanou')
+  click('Ellanou')
   expect(shown()).toEqual(['Sans alcool'])
 })
 

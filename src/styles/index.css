@@ -113,7 +113,7 @@ progress { display: block; width: 100%; height: 10px; accent-color: var(--good);
 .keys button[aria-pressed='true']:disabled { opacity: 1; }
 .keys .clear { grid-column: span 2; font-size: 1rem; }
 .drink header { grid-template-columns: 74px 1fr; }
-.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 14px; border-top: 1px solid var(--muted); }
 .kinds button { min-height: 50px; font-weight: 600; }
 .kinds .soft { background: var(--soft-paper); border-color: var(--soft); color: var(--soft); }
 .kinds .strong { background: var(--strong-paper); border-color: var(--strong); color: var(--strong-ink); }
@@ -130,6 +130,7 @@ progress { display: block; width: 100%; height: 10px; accent-color: var(--good);
 .who > b { font-size: 1.2rem; }
 .who .many { color: var(--accent); font-weight: 700; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.for { align-items: center; }
 .queue details { flex-basis: 100%; }
 summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .qr svg { display: block; width: min(260px, 100%); height: auto; }

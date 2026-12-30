@@ -79,9 +79,10 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
         {HELPED.map((n) => ({ n, orders: helped.filter((o) => o.name === n) })).filter((x) => x.orders.length > 0).map((x) => <Mine key={x.n} title={`Pour ${x.n}`} orders={visible(x.orders)} queue={queue} ratings={[]} onCancel={(id) => act(cancel(id))} onGot={(id) => act(setStatus(id, 'served'))} />)}
       </div>
       <div className="cocktails">
-      <p className="buttons" role="group" aria-label="Commander pour">
-        <button type="button" className="action" aria-pressed={!other} onClick={() => setOther(undefined)}>Pour moi</button>
-        {HELPED.map((n) => <button type="button" className="action" key={n} aria-pressed={n === other} onClick={() => { setOther(n); setKind(SECTIONS[0].id) }}>Pour {n}</button>)}
+      <p className="buttons for" role="group" aria-label="Commander pour">
+        <b>Pour ?</b>
+        <button type="button" className="action" aria-pressed={!other} onClick={() => setOther(undefined)}>Moi</button>
+        {HELPED.map((n) => <button type="button" className="action" key={n} aria-pressed={n === other} onClick={() => { setOther(n); setKind(SECTIONS[0].id) }}>{n}</button>)}
       </p>
       <p className="kinds" role="group" aria-label="Avec ou sans alcool">
         {SECTIONS.map(({ id, title }) => <button type="button" className={id} key={id} aria-pressed={id === kind} onClick={() => setKind(id)}>{title}</button>)}
