@@ -29,8 +29,8 @@ describe('commandes dans la base', () => {
   it('lit les commandes de la plus ancienne à la plus récente, anciennes données comprises', async () => {
     let seen: Order[] = []
     let live = false
-    fake.seed('orders/a_2', stored('a', 'Titi', 'daiquiri', 'taken', 200))
-    fake.seed('orders/a_1', stored('a', 'Titi', 'planteur', 'served', 100, { servedAt: 150 }))
+    fake.seed('orders/a_2', stored('a', 'Thibou', 'daiquiri', 'taken', 200))
+    fake.seed('orders/a_1', stored('a', 'Thibou', 'planteur', 'served', 100, { servedAt: 150 }))
     fake.seed('orders/b_1', stored('b', 'Manou', 'planteur'))
     const stop = api.watchMine('a', (orders, fresh) => { seen = orders; live = fresh }, fail)
     await settle()
@@ -43,7 +43,7 @@ describe('commandes dans la base', () => {
     let party: Party | null | undefined
     let seen: Order[] = []
     fake.seed('parties/1234', { open: true })
-    fake.seed('orders/a_1', { uid: 'a', name: 'Titi', cocktail: 'daiquiri', status: 'todo' })
+    fake.seed('orders/a_1', { uid: 'a', name: 'Thibou', cocktail: 'daiquiri', status: 'todo' })
     api.watchParty((p) => { party = p }, fail)
     api.watchOrders((o) => { seen = o }, fail)
     await settle()
@@ -70,7 +70,7 @@ describe('commandes dans la base', () => {
     expect(party).toMatchObject({ code: '2222', open: true })
   })
   it('efface tout, par lots, sauf le mot de passe et les appareils du bar', async () => {
-    for (let i = 0; i < 501; i += 1) fake.seed(`orders/a_${i}`, stored('a', 'Titi', 'daiquiri'))
+    for (let i = 0; i < 501; i += 1) fake.seed(`orders/a_${i}`, stored('a', 'Thibou', 'daiquiri'))
     for (const path of ['parties/1234', 'ratings/a_daiquiri', 'members/a', 'visits/a_0', 'blocked/b', 'hosts/h', 'secrets/bar']) fake.seed(path, {})
     await api.eraseParty()
     expect(['parties', 'orders', 'ratings', 'members', 'visits', 'blocked'].flatMap(fake.paths)).toEqual([])
@@ -93,24 +93,24 @@ describe('commandes dans la base', () => {
   })
   it('ne lit jamais plus que le plafond', async () => {
     let seen: Order[] = []
-    for (let i = 0; i <= MAX_SHOWN; i += 1) fake.seed(`orders/a_${i}`, stored('a', 'Titi', 'daiquiri'))
+    for (let i = 0; i <= MAX_SHOWN; i += 1) fake.seed(`orders/a_${i}`, stored('a', 'Thibou', 'daiquiri'))
     api.watchOrders((o) => { seen = o }, fail)
     await settle()
     expect(seen).toHaveLength(MAX_SHOWN)
   })
   it('note cent connexions au plus, sans gêner si c’est refusé', async () => {
     fake.failNext('visits')
-    await api.logVisit('moi', '1234', 'Titi')
+    await api.logVisit('moi', '1234', 'Thibou')
     expect(fake.paths('visits')).toEqual([])
-    await api.logVisit('moi', '1234', 'Titi')
-    expect(fake.get('visits/moi_1')).toMatchObject({ uid: 'moi', code: '1234', name: 'Titi', device: 'autre 1024×768, autre' })
+    await api.logVisit('moi', '1234', 'Thibou')
+    expect(fake.get('visits/moi_1')).toMatchObject({ uid: 'moi', code: '1234', name: 'Thibou', device: 'autre 1024×768, autre' })
     localStorage.setItem(STORAGE.visits, '100')
-    await api.logVisit('moi', '1234', 'Titi')
+    await api.logVisit('moi', '1234', 'Thibou')
     expect(fake.paths('visits')).toHaveLength(1)
   })
   it('situe le téléphone à peu près, sans garder son adresse', async () => {
     placed('203.0.113.7', { city: 'Paris', organization_name: 'Free SAS' })
-    await api.logVisit('moi', '1234', 'Titi')
+    await api.logVisit('moi', '1234', 'Thibou')
     const visit = fake.get('visits/moi_0')!
     expect(visit).toMatchObject({ place: 'Paris, Free SAS', network: networkOf('203.0.113.7') })
     expect(JSON.stringify(visit)).not.toContain('203.0')
@@ -120,8 +120,8 @@ describe('commandes dans la base', () => {
   })
   it.each([['en panne', async () => { throw new Error('panne') }], ['bavard', async () => ({ json: async () => ({ erreur: 'trop de demandes' }) })], ['illisible', async () => ({ json: async () => { throw new SyntaxError('html') } })]])('note l’arrivée même avec un service %s', async (_, answer) => {
     vi.stubGlobal('fetch', answer)
-    await api.logVisit('moi', '1234', 'Titi')
-    expect(fake.get('visits/moi_0')).toMatchObject({ name: 'Titi' })
+    await api.logVisit('moi', '1234', 'Thibou')
+    expect(fake.get('visits/moi_0')).toMatchObject({ name: 'Thibou' })
     expect(fake.get('visits/moi_0')).not.toHaveProperty('place')
   })
   it.each([

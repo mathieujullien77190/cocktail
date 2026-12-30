@@ -3,9 +3,9 @@ import { vi } from 'vitest'
 import type { Order, OrderStatus, Rating } from '@/types'
 
 /** Une commande déjà lue, pour les calculs. */
-export const orderOf = (cocktail: string, more: Partial<Order> = {}): Order => ({ id: `ana_${cocktail}`, uid: 'ana', name: 'Titi', cocktail, status: 'served', at: 0, servedAt: 60_000, pending: false, ...more })
+export const orderOf = (cocktail: string, more: Partial<Order> = {}): Order => ({ id: `ana_${cocktail}`, uid: 'ana', name: 'Thibou', cocktail, status: 'served', at: 0, servedAt: 60_000, pending: false, ...more })
 
-export const ratingOf = (cocktail: string, stars: number, uid = 'moi'): Rating => ({ uid, name: 'Titi', cocktail, stars })
+export const ratingOf = (cocktail: string, stars: number, uid = 'moi'): Rating => ({ uid, name: 'Thibou', cocktail, stars })
 
 /** Une commande telle qu'elle est dans la base. */
 export const stored = (uid: string, name: string, cocktail: string, status: OrderStatus = 'todo', at = Date.now(), more = {}) => ({ uid, name, cocktail, code: '1234', status, at, ...more })

@@ -4,7 +4,7 @@ import Logs from '@/components/Logs'
 import { fake } from './fake-firebase'
 import { button, change, click, stored, text, typeCode } from './tools'
 
-const visit = (n: number, more = {}) => fake.seed(`visits/a_${n}`, { uid: 'abcdef', name: 'Titi', code: '1234', device: 'iPhone, Safari', at: 1000 + n, ...more })
+const visit = (n: number, more = {}) => fake.seed(`visits/a_${n}`, { uid: 'abcdef', name: 'Thibou', code: '1234', device: 'iPhone, Safari', at: 1000 + n, ...more })
 
 const lines = () => within(screen.getByRole('list')).getAllByRole('listitem')
 
@@ -21,9 +21,9 @@ describe('journal', () => {
     click('Valider')
     await screen.findByText('Connexions (4), commandes (0)')
     const [last, second, other, first] = lines()
-    expect(first.textContent).toContain('TitiConnexion · iPhone, Safari · abcd')
+    expect(first.textContent).toContain('ThibouConnexion · iPhone, Safari · abcd')
     expect(other.textContent).not.toContain('téléphone')
-    expect(second.textContent).toContain('Titi : 2e téléphone')
+    expect(second.textContent).toContain('Thibou : 2e téléphone')
     expect(last.textContent).not.toContain('téléphone')
   })
   it('verrouille chaque chiffre touché, et s’efface', async () => {
@@ -50,7 +50,7 @@ describe('journal', () => {
     fake.signedIn('moi')
     fake.seed('readers/moi', {})
     visit(0)
-    fake.seed('orders/Titi_1', stored('abcdef', 'Titi', 'daiquiri', 'served', 2000, { servedAt: 60_000 }))
+    fake.seed('orders/Thibou_1', stored('abcdef', 'Thibou', 'daiquiri', 'served', 2000, { servedAt: 60_000 }))
     fake.seed('orders/Ellanou_1', stored('Ellanou', 'Ellanou', 'summertime', 'todo', 3000))
     fake.seed('orders/bar_1', stored('bar', 'Manou', 'licorne', 'cancelled', 4000))
     render(<Logs />)
@@ -58,7 +58,7 @@ describe('journal', () => {
     const [bar, kid, mine, arrival] = lines().map((l) => l.textContent)
     expect(bar).toContain('Manou : Cocktail inconnuAnnulée · commandé par le bar')
     expect(kid).toContain('Ellanou : SummertimeEn attente · commandé par un invité')
-    expect(mine).toMatch(/Titi : DaiquiriServi, .+ · abcd/)
+    expect(mine).toMatch(/Thibou : DaiquiriServi, .+ · abcd/)
     expect(arrival).toContain('Connexion')
   })
   it('dit la ville, et qui est sur le wifi du bar', async () => {
@@ -76,7 +76,7 @@ describe('journal', () => {
     fake.seed('readers/moi', {})
     render(<Logs />)
     await screen.findByText('Rien pour l’instant.')
-    await change(() => fake.seed('visits/a_0', { uid: 'abcdef', name: 'Titi', device: 'x' }))
+    await change(() => fake.seed('visits/a_0', { uid: 'abcdef', name: 'Thibou', device: 'x' }))
     expect(text()).toContain('Connexions (1), commandes (0)')
     await change(() => fake.breakWatch('visits'))
     expect(screen.getByRole('alert')).toBeTruthy()

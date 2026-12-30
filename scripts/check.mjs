@@ -47,7 +47,7 @@ assert.deepEqual(listed('function milkOnly()'), MILK_ONLY, 'pseudos sans cocktai
 assert.deepEqual(listed('function softOnly()'), SOFT_ONLY, 'pseudos sans alcool des règles')
 assert(RECIPES.every((r) => standardDrinks(r) > 0 || !r.lines.some((l) => l.id === 'egg')), 'œuf cru dans un cocktail sans alcool')
 
-assert(!RECIPES.includes(MILK) && !isForbidden('Alicianou', MILK) && isForbidden('Titi', MILK) && rules.includes(`data().cocktail == '${MILK.id}'`), 'biberon de lait')
+assert(!RECIPES.includes(MILK) && !isForbidden('Alicianou', MILK) && isForbidden('Thibou', MILK) && rules.includes(`data().cocktail == '${MILK.id}'`), 'biberon de lait')
 assert(RECIPES.every((r) => isForbidden('Alicianou', r)), 'que du lait')
 
 // Bilan : seuls les verres servis comptent.
@@ -75,7 +75,7 @@ for (const r of RECIPES) console.log(r.name, costOf(r).price.toFixed(2), '€', 
 // Celui à débloquer : fait avec les restes, il ne change rien au total.
 const punch = (n) => totalOf(shoppingOf({ ...START_GLASSES, 'fish-house-punch': n }, AT_HOME))
 assert.equal(punch(0).toFixed(2), punch(8).toFixed(2), 'le cocktail en rouge doit rester gratuit')
-const drunk = (ids) => ids.map((cocktail, i) => ({ id: `Titi_${i}`, cocktail, status: 'served' }))
+const drunk = (ids) => ids.map((cocktail, i) => ({ id: `Thibou_${i}`, cocktail, status: 'served' }))
 const bonus = RECIPES.find((r) => r.bonus)
 const four = RECIPES.filter((r) => !r.bonus).slice(0, 4).map((r) => r.id)
 assert(lockOf(bonus, drunk(four.slice(1))), 'trois ne suffisent pas')

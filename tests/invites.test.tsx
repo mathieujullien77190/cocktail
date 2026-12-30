@@ -5,9 +5,9 @@ import { LOADING_TURN, PHONE_NAMES, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
 import { article, button, change, click, stored, text } from './tools'
 
-const known = (name = 'Titi') => localStorage.setItem(STORAGE.guest, JSON.stringify({ name }))
+const known = (name = 'Thibou') => localStorage.setItem(STORAGE.guest, JSON.stringify({ name }))
 /** Entre comme un invité déjà connu de ce téléphone. */
-const enter = async (name = 'Titi') => {
+const enter = async (name = 'Thibou') => {
   known(name)
   fake.signedIn('moi')
   render(<Order />)
@@ -16,7 +16,7 @@ const enter = async (name = 'Titi') => {
   await act(async () => undefined)
 }
 const mine = () => screen.getByRole('heading', { name: 'Mes commandes' }).parentElement!
-const status = (id: string, value: string, more = {}) => change(() => fake.seed(`orders/${id}`, { ...stored('moi', 'Titi', 'daiquiri'), status: value, ...more }))
+const status = (id: string, value: string, more = {}) => change(() => fake.seed(`orders/${id}`, { ...stored('moi', 'Thibou', 'daiquiri'), status: value, ...more }))
 
 beforeEach(() => fake.seed('parties/1234', { open: true, at: Date.now() }))
 
@@ -27,12 +27,12 @@ describe('entrée', () => {
     for (const n of PHONE_NAMES) expect(button(n)).toBeTruthy()
     expect(screen.queryByText('Code de la soirée')).toBeNull()
     expect(button('Valider').hasAttribute('disabled')).toBe(true)
-    click('Titi')
+    click('Thibou')
     click('Valider')
     click('Corriger')
     click('Manou')
     click('Valider')
-    for (const n of ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']) expect(screen.queryByRole('button', { name: n })).toBeNull()
+    for (const n of ['Ellanou', 'Cyrielou', 'Charlidou', 'Alicianou']) expect(screen.queryByRole('button', { name: n })).toBeNull()
     expect(text()).toContain('Je certifie sur la vie que je suis Manou')
     click('Confirmer')
     expect(screen.getAllByRole('status')[0].textContent).toBe('Connexion…')
@@ -48,7 +48,7 @@ describe('entrée', () => {
     fake.signedIn('moi')
     render(<Order />)
     await act(() => vi.advanceTimersByTimeAsync(LOADING_TURN - 100))
-    expect(screen.getByRole('heading', { name: 'Titi' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Thibou' })).toBeTruthy()
     expect(document.querySelector('.splash')).toBeTruthy()
     await act(() => vi.advanceTimersByTimeAsync(100))
     expect(document.querySelector('.splash')).toBeNull()
@@ -57,7 +57,7 @@ describe('entrée', () => {
     fake.failNext('auth')
     render(<Order />)
     await screen.findByText('Un cocktail ?')
-    click('Titi')
+    click('Thibou')
     click('Valider')
     click('Confirmer')
     await screen.findByText(/pas de chance/)
@@ -78,12 +78,12 @@ describe('entrée', () => {
     expect(text()).toContain('La soirée est fermée')
   })
   it('entre avec un ancien lien et son code, sans s’en servir', async () => {
-    localStorage.setItem(STORAGE.guest, JSON.stringify({ name: 'Titi', code: '9999' }))
+    localStorage.setItem(STORAGE.guest, JSON.stringify({ name: 'Thibou', code: '9999' }))
     fake.signedIn('moi')
     location.hash = '#9999'
     render(<Order />)
-    await screen.findByRole('heading', { name: 'Titi' })
-    expect(fake.get('members/moi')).toEqual({ code: '1234', name: 'Titi' })
+    await screen.findByRole('heading', { name: 'Thibou' })
+    expect(fake.get('members/moi')).toEqual({ code: '1234', name: 'Thibou' })
   })
   it('oublie un pseudo qui n’est plus dans la liste', async () => {
     localStorage.setItem(STORAGE.guest, JSON.stringify({ name: 'Inconnu' }))
@@ -98,14 +98,14 @@ describe('commander', () => {
     await enter()
     expect(text()).toContain('Rien pour l’instant')
     click('Commander', article('Daiquiri'))
-    await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ name: 'Titi', cocktail: 'daiquiri', code: '1234', status: 'todo' }))
+    await waitFor(() => expect(fake.get('orders/Thibou_1')).toMatchObject({ name: 'Thibou', cocktail: 'daiquiri', code: '1234', status: 'todo' }))
     expect(document.querySelector('main')!.dataset.view).toBe('commandes')
     expect(mine().textContent).toContain('En attente')
     expect(text()).toContain('Une commande à la fois')
     expect(button('Déjà une commande en cours', article('Planteur')).hasAttribute('disabled')).toBe(true)
   })
   it('compte par personne, pas par téléphone', async () => {
-    fake.seed('orders/Titi_1', stored('moi', 'Titi', 'daiquiri', 'todo'))
+    fake.seed('orders/Thibou_1', stored('moi', 'Thibou', 'daiquiri', 'todo'))
     await enter('Aliçou')
     expect(mine().textContent).toContain('Rien pour l’instant')
     click('Commander', article('Summertime'))
@@ -114,8 +114,8 @@ describe('commander', () => {
   })
   it('voit la commande passée par un autre téléphone au même pseudo', async () => {
     await enter()
-    await change(() => fake.seed('orders/Titi_1', stored('autre', 'Titi', 'licorne', 'todo')))
-    expect(text()).toContain('pour Titi, un cocktail est en cours')
+    await change(() => fake.seed('orders/Thibou_1', stored('autre', 'Thibou', 'licorne', 'todo')))
+    expect(text()).toContain('pour Thibou, un cocktail est en cours')
     expect(button('Déjà une commande en cours', article('Planteur')).hasAttribute('disabled')).toBe(true)
   })
   it('enchaîne pour deux enfants, puis pour soi', async () => {
@@ -127,7 +127,7 @@ describe('commander', () => {
       expect(button('Moi').getAttribute('aria-pressed')).toBe('true')
     }
     click('Commander', article('Daiquiri'))
-    await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ cocktail: 'daiquiri' }))
+    await waitFor(() => expect(fake.get('orders/Thibou_1')).toMatchObject({ cocktail: 'daiquiri' }))
   })
   it('estime l’attente avant et après la commande, file comprise', async () => {
     await enter()
@@ -142,21 +142,21 @@ describe('commander', () => {
   })
   it('suit la commande, et ne se débloque qu’une fois servie', async () => {
     await enter()
-    await status('Titi_1', 'taken')
+    await status('Thibou_1', 'taken')
     expect(mine().textContent).toContain('En préparation')
     expect(text()).toContain('trop tard pour annuler')
     expect(within(mine()).queryByRole('button', { name: 'Annuler' })).toBeNull()
     expect(button('Déjà une commande en cours', article('Planteur')).hasAttribute('disabled')).toBe(true)
-    await status('Titi_1', 'served', { servedAt: Date.now() })
+    await status('Thibou_1', 'served', { servedAt: Date.now() })
     expect(button('Commander', article('Planteur')).hasAttribute('disabled')).toBe(false)
   })
   it('signale son verre avec « Je l’ai », une fois pris par le bar', async () => {
     await enter()
-    await status('Titi_1', 'todo')
+    await status('Thibou_1', 'todo')
     expect(within(mine()).queryByRole('button', { name: 'Je l’ai' })).toBeNull()
-    await status('Titi_1', 'taken')
+    await status('Thibou_1', 'taken')
     click('Je l’ai', mine())
-    await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ status: 'served', servedAt: expect.anything() }))
+    await waitFor(() => expect(fake.get('orders/Thibou_1')).toMatchObject({ status: 'served', servedAt: expect.anything() }))
     expect(button('Commander', article('Planteur')).hasAttribute('disabled')).toBe(false)
     await change(() => fake.seed('orders/Ellanou_1', stored('Ellanou', 'Ellanou', 'summertime', 'taken')))
     click('Je l’ai', screen.getByRole('heading', { name: 'Pour Ellanou' }).parentElement!)
@@ -165,7 +165,7 @@ describe('commander', () => {
   it('fait passer dernier qui paie pour passer devant, une fois par soirée', async () => {
     await enter()
     expect(screen.queryByRole('button', { name: 'Passer devant tout le monde' })).toBeNull()
-    await status('Titi_1', 'todo', { at: 100 })
+    await status('Thibou_1', 'todo', { at: 100 })
     await change(() => fake.seed('orders/Manou_1', stored('a', 'Manou', 'daiquiri', 'todo', 200)))
     click('Passer devant tout le monde')
     const popup = screen.getByRole('dialog', { name: 'Payer 100 € pour être servi dans la seconde' })
@@ -177,24 +177,24 @@ describe('commander', () => {
     click('Passer devant tout le monde')
     click('Attendre')
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(fake.get('orders/Titi_1')).not.toHaveProperty('paid')
+    expect(fake.get('orders/Thibou_1')).not.toHaveProperty('paid')
     click('Passer devant tout le monde')
     click('Payer')
     expect(screen.queryByRole('dialog')).toBeNull()
-    await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ paid: true, status: 'todo' }))
+    await waitFor(() => expect(fake.get('orders/Thibou_1')).toMatchObject({ paid: true, status: 'todo' }))
     expect(text()).toContain('tu viens de passer dernier de la file, derrière 1 commande de plus')
     expect(text()).toContain('Haut fait débloqué : Pigeon de luxe')
     expect(mine().textContent).toContain('≈ 12 min')
     expect(screen.queryByRole('button', { name: 'Passer devant tout le monde' })).toBeNull()
     click('Cocktails')
     expect(text()).not.toContain('Merci pour les 100 €')
-    await status('Titi_1', 'served', { at: 100, paid: true, servedAt: 200 })
-    await status('Titi_2', 'todo')
+    await status('Thibou_1', 'served', { at: 100, paid: true, servedAt: 200 })
+    await status('Thibou_2', 'todo')
     expect(screen.queryByRole('button', { name: 'Passer devant tout le monde' })).toBeNull()
   })
   it.each([[0, 'Tu étais déjà dernier'], [2, 'derrière 2 commandes de plus']])('paie avec %i commandes derrière', async (others, said) => {
     await enter()
-    await status('Titi_1', 'todo', { at: 100 })
+    await status('Thibou_1', 'todo', { at: 100 })
     for (let i = 0; i < others; i += 1) await change(() => fake.seed(`orders/x_${i}`, stored('a', 'Manou', 'daiquiri', 'todo', 200 + i)))
     click('Passer devant tout le monde')
     click('Payer')
@@ -202,29 +202,29 @@ describe('commander', () => {
   })
   it('annule tant que le bar n’a pas pris la commande ; elle reste affichée jusqu’à la suivante', async () => {
     await enter()
-    await status('Titi_1', 'todo')
+    await status('Thibou_1', 'todo')
     click('Annuler', mine())
     await waitFor(() => expect(mine().textContent).toContain('Annulée'))
-    await status('Titi_2', 'todo')
+    await status('Thibou_2', 'todo')
     expect(mine().textContent).not.toContain('Annulée')
   })
   it('montre ce que le bar a commandé pour ce pseudo, sans le bloquer', async () => {
     await enter()
-    await change(() => fake.seed('orders/bar_1', stored('bar', 'Titi', 'licorne')))
+    await change(() => fake.seed('orders/bar_1', stored('bar', 'Thibou', 'licorne')))
     expect(mine().textContent).toContain('Cocktail inconnu')
     expect(within(mine()).queryByRole('button', { name: 'Annuler' })).toBeNull()
     expect(button('Commander', article('Planteur')).hasAttribute('disabled')).toBe(false)
   })
   it('dit que l’envoi est en cours, et que le réseau manque', async () => {
     await enter()
-    await status('Titi_1', 'todo')
+    await status('Thibou_1', 'todo')
     await change(() => fake.setMeta({ hasPendingWrites: true, fromCache: true }))
     expect(text()).toContain('Envoi en cours…')
     expect(text()).toContain('Pas de réseau')
   })
   it('s’arrête à vingt commandes, ou quand la soirée ferme', async () => {
     await enter()
-    for (let i = 1; i <= 20; i += 1) await status(`Titi_${i}`, 'served', { servedAt: Date.now() })
+    for (let i = 1; i <= 20; i += 1) await status(`Thibou_${i}`, 'served', { servedAt: Date.now() })
     expect(text()).toContain('Limite atteinte : 20 commandes')
     expect(button('Limite atteinte', article('Planteur')).hasAttribute('disabled')).toBe(true)
     await change(() => fake.seed('parties/1234', { open: false, at: Date.now() }))
@@ -252,7 +252,7 @@ describe('commander', () => {
     click('Me déconnecter')
     await screen.findByText('Un cocktail ?')
     expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: '' })
-    expect(button('Titi').getAttribute('aria-pressed')).toBe('false')
+    expect(button('Thibou').getAttribute('aria-pressed')).toBe('false')
     expect(button('Valider').hasAttribute('disabled')).toBe(true)
     expect(fake.paths('members')).toHaveLength(cut ? 1 : 0)
   })
@@ -292,7 +292,7 @@ describe('réseau coupé', () => {
     fake.failNext('members')
     fake.setMeta({ fromCache: true })
     render(<Order />)
-    await screen.findByRole('heading', { name: 'Titi' })
+    await screen.findByRole('heading', { name: 'Thibou' })
     expect(text()).toContain('Pas de réseau')
   })
 })
@@ -315,7 +315,7 @@ describe('commander pour qui n’a pas de téléphone', () => {
     await waitFor(() => expect(fake.get('orders/Alicianou_1')).toMatchObject({ name: 'Alicianou', cocktail: 'lait' }))
     expect(document.querySelector('#lait')).toBeNull()
   })
-  it.each([['Flopidou', 'Ellanou'], ['Aliçou', 'Cyrielou'], ['Jackou', 'Charlinou']])('%s commande pour %s, sans alcool, en plus de la sienne', async (name, other) => {
+  it.each([['Flopidou', 'Ellanou'], ['Aliçou', 'Cyrielou'], ['Jackou', 'Charlidou']])('%s commande pour %s, sans alcool, en plus de la sienne', async (name, other) => {
     await enter(name)
     click('Commander', article('Virgin Sunrise'))
     await waitFor(() => expect(fake.get(`orders/${name}_1`)).toBeDefined())
@@ -351,7 +351,7 @@ it('range la carte en deux onglets, l’alcool d’abord, le sans-alcool pour ch
 
 describe('cocktail à débloquer', () => {
   const punch = 'Fish House Punch'
-  const drunk = (list: string[]) => change(() => list.forEach((c, i) => fake.seed(`orders/bar_${c}`, stored('bar', 'Titi', c, 'served', i, { servedAt: i + 1 }))))
+  const drunk = (list: string[]) => change(() => list.forEach((c, i) => fake.seed(`orders/bar_${c}`, stored('bar', 'Thibou', c, 'served', i, { servedAt: i + 1 }))))
   const four = ['summertime', 'virgin-sunrise', 'daiquiri', 'planteur']
   it('demande quatre cocktails différents, puis se prend une fois', async () => {
     await enter()
@@ -363,12 +363,12 @@ describe('cocktail à débloquer', () => {
     expect(screen.getByRole('dialog', { name: 'Il faut avoir bu 4 cocktails différents, avec ou sans alcool. Tu en es à 3.' })).toBeTruthy()
     click('J’ai compris')
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(fake.get('orders/Titi_1')).toBeUndefined()
+    expect(fake.get('orders/Thibou_1')).toBeUndefined()
     await drunk(four)
     click('Commander', article(punch))
-    await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ cocktail: 'fish-house-punch' }))
+    await waitFor(() => expect(fake.get('orders/Thibou_1')).toMatchObject({ cocktail: 'fish-house-punch' }))
     expect(button('Une seule fois par personne', article(punch)).hasAttribute('disabled')).toBe(true)
-    await status('Titi_1', 'cancelled', { cocktail: 'fish-house-punch' })
+    await status('Thibou_1', 'cancelled', { cocktail: 'fish-house-punch' })
     expect(button('Commander', article(punch))).toBeTruthy()
   })
 })
@@ -389,12 +389,12 @@ it('grise l’alcool sans le cacher, pour qui n’en prend pas', async () => {
 })
 
 describe('étoiles', () => {
-  const served = (id: string, cocktail: string) => change(() => fake.seed(`orders/${id}`, stored('moi', 'Titi', cocktail, 'served', Date.now(), { servedAt: Date.now() })))
+  const served = (id: string, cocktail: string) => change(() => fake.seed(`orders/${id}`, stored('moi', 'Thibou', cocktail, 'served', Date.now(), { servedAt: Date.now() })))
   it('note en un clic, change la note, et montre la moyenne', async () => {
     await enter()
-    await served('Titi_1', 'summertime')
+    await served('Thibou_1', 'summertime')
     click('4 sur 5', mine())
-    await waitFor(() => expect(fake.get('ratings/moi_summertime')).toEqual({ uid: 'moi', name: 'Titi', cocktail: 'summertime', stars: 4, order: 'Titi_1' }))
+    await waitFor(() => expect(fake.get('ratings/moi_summertime')).toEqual({ uid: 'moi', name: 'Thibou', cocktail: 'summertime', stars: 4, order: 'Thibou_1' }))
     expect(article('Summertime').textContent).toContain('★ 4 sur 5 (1 note)')
     await change(() => fake.seed('ratings/autre_summertime', { uid: 'autre', name: 'Manou', cocktail: 'summertime', stars: 5 }))
     expect(article('Summertime').textContent).toContain('★ 4,5 sur 5 (2 notes)')
@@ -403,17 +403,17 @@ describe('étoiles', () => {
   })
   it('ne se propose pas avant le service, et accepte un cocktail retiré de la carte', async () => {
     await enter()
-    await status('Titi_1', 'taken')
+    await status('Thibou_1', 'taken')
     expect(screen.queryByRole('button', { name: '5 sur 5' })).toBeNull()
-    await served('Titi_1', 'licorne')
+    await served('Thibou_1', 'licorne')
     expect(button('5 sur 5')).toBeTruthy()
   })
   it('annonce un haut fait débloqué, une seule fois', async () => {
     await enter()
     const three = ['summertime', 'virgin-sunrise', 'virgin-colada']
-    for (const [i, c] of three.entries()) await served(`Titi_${i + 1}`, c)
+    for (const [i, c] of three.entries()) await served(`Thibou_${i + 1}`, c)
     click('Stats')
-    for (const c of three) await change(() => fake.seed(`ratings/moi_${c}`, { uid: 'moi', name: 'Titi', cocktail: c, stars: 5 }))
+    for (const c of three) await change(() => fake.seed(`ratings/moi_${c}`, { uid: 'moi', name: 'Thibou', cocktail: c, stars: 5 }))
     expect(text()).toContain('Haut fait débloqué : Tout est parfait')
     click('Cocktails')
     expect(text()).not.toContain('Haut fait débloqué')
@@ -441,12 +441,12 @@ describe('stats', () => {
     const at = Date.now()
     fake.seed('orders/a_1', stored('a', 'Manou', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
     fake.seed('orders/a_2', stored('a', 'Manou', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
-    fake.seed('orders/Titi_1', stored('moi', 'Titi', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
+    fake.seed('orders/Thibou_1', stored('moi', 'Thibou', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
     for (const [id, stars] of [['daiquiri', 5], ['planteur', 3], ['summertime', 3], ['licorne', 5]] as const) fake.seed(`ratings/a_${id}`, { uid: 'a', name: 'Manou', cocktail: id, stars })
     await enter()
     click('Stats')
     const people = (await screen.findByRole('heading', { name: 'Classement des invités' })).nextElementSibling!
-    expect([...people.children].map((li) => li.textContent)).toEqual(['1Manou2 verres', '2Titi1 verre'])
+    expect([...people.children].map((li) => li.textContent)).toEqual(['1Manou2 verres', '2Thibou1 verre'])
     expect([...people.closest('section')!.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['En chiffres', 'Classement des invités', 'Les mieux notés', 'Classement des cocktails'])
     // Autant de glaçons dessinés que comptés.
     expect(document.querySelectorAll('.ice-pile rect')).toHaveLength(Number(/([0-9]+) glaçons≈/.exec(people.closest('section')!.textContent)![1]))
@@ -460,7 +460,7 @@ describe('stats', () => {
     for (const gone of ['Bouteilles vidées', 'par personne en moyenne', 'Copier le bilan', 'Estimations']) expect(text()).not.toContain(gone)
   })
   it('attend la liste complète avant de classer', async () => {
-    fake.seed('orders/Titi_1', stored('moi', 'Titi', 'summertime', 'served', Date.now(), { servedAt: Date.now() }))
+    fake.seed('orders/Thibou_1', stored('moi', 'Thibou', 'summertime', 'served', Date.now(), { servedAt: Date.now() }))
     await enter()
     fake.setMeta({ hasPendingWrites: false, fromCache: true })
     click('Stats')

@@ -115,11 +115,11 @@ describe('textes', () => {
 
 describe('stats', () => {
   const night = [
-    orderOf('bloody-mary', { name: 'Titi', at: 0, servedAt: 120_000 }),
-    orderOf('summertime', { name: 'Titi', at: 600_000, servedAt: 660_000 }),
+    orderOf('bloody-mary', { name: 'Thibou', at: 0, servedAt: 120_000 }),
+    orderOf('summertime', { name: 'Thibou', at: 600_000, servedAt: 660_000 }),
     orderOf('bloody-mary', { name: 'Manou', at: 700_000, servedAt: 1_000_000 }),
     orderOf('daiquiri', { name: 'Manou', at: 900_000, status: 'todo', servedAt: undefined }),
-    orderOf('licorne', { name: 'Titi', at: 950_000, status: 'cancelled' }),
+    orderOf('licorne', { name: 'Thibou', at: 950_000, status: 'cancelled' }),
   ]
   const stats = statsOf(night)
   it('ne compte que les verres servis', () => {
@@ -140,8 +140,8 @@ describe('stats', () => {
     expect(strongRank(orderOf('licorne'), [])).toBe(0)
   })
   it('classe au nombre de verres, ex æquo compris', () => {
-    const extra = [...night, orderOf('summertime', { name: 'Lorou' })]
-    expect(leaderboard(extra)).toEqual([{ name: 'Titi', count: 2, rank: 1 }, { name: 'Lorou', count: 1, rank: 2 }, { name: 'Manou', count: 1, rank: 2 }])
+    const extra = [...night, orderOf('summertime', { name: 'Laurettou' })]
+    expect(leaderboard(extra)).toEqual([{ name: 'Thibou', count: 2, rank: 1 }, { name: 'Laurettou', count: 1, rank: 2 }, { name: 'Manou', count: 1, rank: 2 }])
   })
   it('fait la moyenne des notes', () => {
     expect(scoresOf([ratingOf('daiquiri', 5), ratingOf('daiquiri', 2, 'autre'), ratingOf('planteur', 3)])).toEqual({ daiquiri: { count: 2, average: 3.5 }, planteur: { count: 1, average: 3 } })
@@ -176,7 +176,7 @@ describe('attente', () => {
     expect(waitOf(queue[0], [queue[0], todo('d', 'vodka-sunrise', 9, 'taken')]).minutes).toBe(Math.ceil((slow.prep + quick.prep) * SLACK))
   })
   it('compte les personnes devant, une fois chacune', () => {
-    const named = queue.map((o, i) => ({ ...o, name: ['Titi', 'Manou', 'Titi'][i] }))
+    const named = queue.map((o, i) => ({ ...o, name: ['Thibou', 'Manou', 'Thibou'][i] }))
     expect(waitFor(quick, named).people).toBe(2)
     expect(waitOf(named[1], named).people).toBe(1)
     expect([waitText({ minutes: 5, people: 3 }), waitText({ minutes: 5, people: 0 })]).toEqual(['≈ 5 min / 3 pers.', '≈ 5 min'])
