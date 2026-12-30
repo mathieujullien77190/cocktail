@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { alreadyHad, lockOf } from '../src/helpers/bonus.ts'
+import { isForbidden } from '../src/helpers/refusal.ts'
 import { leftOf } from '../src/helpers/left.ts'
-import { BAR, HELPED, MILK_ONLY, NAMES, PHONE_NAMES, SOFT_ONLY, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
+import { BAR, HELPED, MILK, MILK_ONLY, NAMES, PHONE_NAMES, SOFT_ONLY, INGREDIENTS, RECIPES, START_GLASSES, AT_HOME } from '../src/constants/index.ts'
 import { costOf, glassesFrom, needOf, shoppingOf, standardDrinks, totalOf, withNew } from '../src/helpers/calc.ts'
 import { achievementsOf } from '../src/helpers/achievements.ts'
 import { leaderboard, scoresOf, statsOf, strongRank } from '../src/helpers/stats.ts'
@@ -45,6 +46,9 @@ assert.deepEqual(listed('function helped()'), HELPED, 'pseudos sans téléphone 
 assert.deepEqual(listed('function milkOnly()'), MILK_ONLY, 'pseudos sans cocktail des règles')
 assert.deepEqual(listed('function softOnly()'), SOFT_ONLY, 'pseudos sans alcool des règles')
 assert(RECIPES.every((r) => standardDrinks(r) > 0 || !r.lines.some((l) => l.id === 'egg')), 'œuf cru dans un cocktail sans alcool')
+
+assert(!RECIPES.includes(MILK) && !isForbidden('Alicianou', MILK) && isForbidden('Titi', MILK) && rules.includes(`data().cocktail == '${MILK.id}'`), 'verre de lait')
+assert(RECIPES.every((r) => isForbidden('Alicianou', r)), 'que du lait')
 
 // Bilan : seuls les verres servis comptent.
 const served = (n, uid, cocktail, at, wait) => ({ id: `${uid}_${n}`, uid, name: uid, cocktail, status: 'served', at, servedAt: at + wait, pending: false })

@@ -261,12 +261,17 @@ describe('commander pour quelqu’un', () => {
     click('Ellanou', take())
     expect(button('Commander : Summertime pour Ellanou')).toBeTruthy()
   })
-  it('n’a rien pour Alicianou', async () => {
+  it('n’a qu’un verre de lait pour Alicianou', async () => {
     await open()
     click('Summertime', take())
     click('Alicianou', take())
-    expect(button('Alicianou : que du lait !').hasAttribute('disabled')).toBe(true)
+    expect(button('Pour Alicianou : quel cocktail ?').hasAttribute('disabled')).toBe(true)
     expect(button('Summertime', take()).hasAttribute('disabled')).toBe(true)
+    click('Verre de lait', take())
+    expect(button('Commander : Verre de lait pour Alicianou').hasAttribute('disabled')).toBe(false)
+    click('Titi', take())
+    expect(button('Pour Titi : quel cocktail ?')).toBeTruthy()
+    expect(take().textContent).not.toContain('Verre de lait')
   })
   it('dit pourquoi si c’est refusé', async () => {
     await open()

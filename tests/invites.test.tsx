@@ -298,19 +298,22 @@ describe('réseau coupé', () => {
 })
 
 describe('commander pour qui n’a pas de téléphone', () => {
-  it('grise toute la carte pour Alicianou', async () => {
+  it('n’a qu’un verre de lait pour Alicianou, le reste en gris sans un mot', async () => {
     await enter()
     click('Alicianou')
-    const cards = [...document.querySelectorAll('.drink')]
+    const cards = [...document.querySelectorAll('.drink')].filter((c) => c.id !== 'lait')
     expect(cards).toHaveLength(RECIPES.length)
-    expect(cards.every((c) => c.classList.contains('refused') && c.querySelector('button')!.disabled && c.textContent!.includes('Que du lait !'))).toBe(true)
+    expect(cards.every((c) => !c.classList.contains('refused') && c.querySelector('button')!.disabled && c.querySelector('button')!.textContent === 'Commander')).toBe(true)
+    click('Commander', article('Verre de lait'))
+    await waitFor(() => expect(fake.get('orders/Alicianou_1')).toMatchObject({ name: 'Alicianou', cocktail: 'lait' }))
+    expect(document.querySelector('#lait')).toBeNull()
   })
   it.each([['Flopidou', 'Ellanou'], ['Aliçou', 'Cyrielou'], ['Jackou', 'Charlinou']])('%s commande pour %s, sans alcool, en plus de la sienne', async (name, other) => {
     await enter(name)
     click('Commander', article('Virgin Sunrise'))
     await waitFor(() => expect(fake.get(`orders/${name}_1`)).toBeDefined())
     click(other)
-    expect(button('Sans alcool seulement', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
+    expect(button('Commander', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
     click('Commander', article('Summertime'))
     await waitFor(() => expect(fake.get(`orders/${other}_1`)).toMatchObject({ uid: other, name: other, cocktail: 'summertime' }))
     click(other)
@@ -368,8 +371,8 @@ it('grise un cocktail que le bar dit fini', async () => {
 
 it('grise l’alcool sans le cacher, pour qui n’en prend pas', async () => {
   await enter('Aliçou')
-  expect(button('Sans alcool seulement', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
-  expect(article('Daiquiri').className).toContain('refused')
+  expect(button('Commander', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
+  expect(article('Daiquiri').className).not.toContain('refused')
   expect(button('Commander', article('Summertime')).hasAttribute('disabled')).toBe(false)
 })
 

@@ -8,7 +8,7 @@ import { decimal } from '@/helpers/format'
 import { waitText } from '@/helpers/wait'
 import type { DrinkProps } from './types'
 
-export const Drink = ({ recipe, score, wait, blocked, refused, locked, onOrder }: DrinkProps) => {
+export const Drink = ({ recipe, score, wait, blocked, refused, forbidden, locked, onOrder }: DrinkProps) => {
   const drinks = standardDrinks(recipe)
   const [asked, setAsked] = useState(false)
   const close = () => setAsked(false)
@@ -25,7 +25,7 @@ export const Drink = ({ recipe, score, wait, blocked, refused, locked, onOrder }
           </div>
         </header>
         {wait !== undefined && <p className="muted">Attente estimée {waitText(wait)}</p>}
-        <button type="button" className="action main" disabled={Boolean(refused ?? blocked)} onClick={locked ? () => setAsked(true) : onOrder}>{refused ?? blocked ?? 'Commander'}</button>
+        <button type="button" className="action main" disabled={forbidden || Boolean(refused ?? blocked)} onClick={locked ? () => setAsked(true) : onOrder}>{refused ?? blocked ?? 'Commander'}</button>
       </article>
       {asked && locked && <Popup title={locked} action="J’ai compris" onClose={close} onAction={close} />}
     </>

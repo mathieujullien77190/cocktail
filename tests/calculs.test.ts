@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AT_HOME, BAR, INGREDIENTS, NAMES, RECIPES, searchUrl, SLACK, START_GLASSES } from '@/constants'
+import { AT_HOME, BAR, INGREDIENTS, MILK, NAMES, RECIPES, searchUrl, SLACK, START_GLASSES } from '@/constants'
 import { achievementsOf } from '@/helpers/achievements'
 import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helpers/format'
@@ -56,7 +56,7 @@ describe('recettes et courses', () => {
     expect(totalIce({ 'bloody-mary': 2 })).toBe(2 * iceOf(mary))
   })
   it('dessine chaque cocktail, avec la déco de sa recette seulement', () => {
-    expect(Object.keys(LOOKS).sort()).toEqual(RECIPES.map((r) => r.id).sort())
+    expect(Object.keys(LOOKS).sort()).toEqual([...RECIPES, MILK].map((r) => r.id).sort())
     const from: Record<string, string> = { orange: 'orangeSlice', salt: 'celerySalt', lime: 'limeFruit', limeSlice: 'limeFruit' }
     for (const r of RECIPES) {
       expect(LOOKS[r.id].fill.length).toBeGreaterThan(1)

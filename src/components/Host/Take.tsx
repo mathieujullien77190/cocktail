@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { HELPED, MILK_ONLY, PHONE_NAMES, RECIPES } from '@/constants'
+import { HELPED, MILK, PHONE_NAMES, RECIPES } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
 import { reasonOf, sendFor } from '@/helpers/orders'
-import { refusalOf } from '@/helpers/refusal'
+import { isForbidden, onlyMilk } from '@/helpers/refusal'
+import { recipeOf } from '@/helpers/stats'
 import type { TakeProps } from './types'
 
 /** Sans alcool d'abord, comme chez l'invité ; les autres à part. */
@@ -14,11 +15,11 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
   const [drink, setDrink] = useState('')
   if (!party) return <section className="take"><p>Ouvre d’abord une soirée, dans Board.</p></section>
 
-  const recipe = RECIPES.find((r) => r.id === drink && !party.out.includes(r.id))
+  const recipe = party.out.includes(drink) ? undefined : recipeOf(drink)
   const chosen = recipe?.name
   const choose = (who: string) => {
     setName(who)
-    if (recipe && refusalOf(who, recipe)) setDrink('')
+    if (recipe && isForbidden(who, recipe)) setDrink('')
   }
   const send = () => {
     sendFor(name, party.code, drink).catch((e) => onError(reasonOf(e)))
@@ -26,7 +27,7 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
     setDrink('')
     onSent()
   }
-  const label = MILK_ONLY.includes(name) ? `${name} : que du lait !` : name && chosen ? `Commander : ${chosen} pour ${name}` : name || chosen ? (name ? `Pour ${name} : quel cocktail ?` : `${chosen} : pour qui ?`) : 'Choisis qui et quoi'
+  const label = name && chosen ? `Commander : ${chosen} pour ${name}` : name || chosen ? (name ? `Pour ${name} : quel cocktail ?` : `${chosen} : pour qui ?`) : 'Choisis qui et quoi'
   return (
     <section className="take">
       <h2>Pour qui ?</h2>
@@ -36,9 +37,9 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
         </div>
       ))}
       <h2>Quoi ?</h2>
-      {DRINKS.map((drinks) => (
+      {DRINKS.map((drinks, i) => (
         <div className="pick what" key={drinks[0].id}>
-          {drinks.map((r) => <button type="button" key={r.id} className={standardDrinks(r) === 0 ? 'soft' : r.bonus ? 'bonus' : undefined} disabled={party.out.includes(r.id) || Boolean(refusalOf(name, r))} aria-pressed={r.id === drink} onClick={() => setDrink(r.id)}>{r.name}</button>)}
+          {(i === 0 && onlyMilk(name) ? [MILK, ...drinks] : drinks).map((r) => <button type="button" key={r.id} className={standardDrinks(r) === 0 ? 'soft' : r.bonus ? 'bonus' : undefined} disabled={party.out.includes(r.id) || isForbidden(name, r)} aria-pressed={r.id === drink} onClick={() => setDrink(r.id)}>{r.name}</button>)}
         </div>
       ))}
       <div aria-live="polite">

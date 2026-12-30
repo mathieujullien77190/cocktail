@@ -2,6 +2,7 @@ import type { Look } from '../types/index.ts'
 
 /** Allure de chaque verre, d'après de vraies photos : couleurs du haut vers le bas, et seulement la déco de la recette. */
 export const LOOKS: Record<string, Look> = {
+  lait: { fill: ['#ffffff', '#f6f1e6'], deco: [] },
   painkiller: { fill: ['#fdeaa0', '#f8d566', '#efbb45'], ice: 'crushed', deco: ['orange', 'mint', 'nutmeg'] },
   summertime: { fill: ['#fbb040', '#f58f2c'], ice: 'cubes', deco: ['mint'] },
   'virgin-sunrise': { fill: ['#fcb92e', '#f98f24', '#d4263c'], ice: 'cubes', deco: ['lemonSlice'] },

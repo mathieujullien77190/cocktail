@@ -20,7 +20,7 @@ service cloud.firestore {
     function guests() { return ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Gregou', 'Aliçou', 'Jackou', 'Aurianou']; }
     // Sans téléphone : n'importe quel invité de la soirée commande à leur place.
     function helped() { return ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']; }
-    // Rien du tout, même au bar.
+    // Seulement un verre de lait, même au bar.
     function milkOnly() { return ['Alicianou']; }
     // Sans alcool seulement, même au bar.
     function softOnly() { return ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou', 'Aliçou']; }
@@ -134,8 +134,8 @@ service cloud.firestore {
           && data().keys().hasAll(['uid', 'name', 'cocktail', 'code', 'status', 'at'])
           && data().name is string && data().name.size() <= 20 && data().name.trim().size() > 0
           && data().cocktail is string && data().cocktail.matches('[a-z0-9-]{1,40}')
-          && !(data().name in milkOnly())
-          && (!(data().name in softOnly()) || data().cocktail in ['summertime', 'virgin-sunrise', 'virgin-colada', 'rose-des-vergers', 'planteur-doux'])
+          && (data().name in milkOnly() ? data().cocktail == 'lait'
+            : (!(data().name in softOnly()) || data().cocktail in ['summertime', 'virgin-sunrise', 'virgin-colada', 'rose-des-vergers', 'planteur-doux']))
           && data().status == 'todo'
           && data().at == request.time
           && data().code is string && data().code.matches('[0-9]{4}');

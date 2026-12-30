@@ -12,9 +12,9 @@ export const NAMES = ['Matou', 'Lorou', 'Titi', 'Flopidou', 'Manou', 'Ellanou', 
 
 /** Sans téléphone : n'importe quel invité commande à leur place. Comme dans les règles. */
 export const HELPED = ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']
-/** Tout s'affiche en gris, pour rire. Comme dans les règles. */
+/** Seulement un verre de lait (`MILK`). Comme dans les règles. */
 export const MILK_ONLY = ['Alicianou']
-/** Sans alcool seulement : le reste s'affiche en gris. Comme dans les règles. */
+/** Sans alcool seulement : pour le reste, bouton en gris. Comme dans les règles. */
 export const SOFT_ONLY = [...HELPED, 'Aliçou']
 /** Pseudos à choisir sur son téléphone. */
 export const PHONE_NAMES = NAMES.filter((n) => !HELPED.includes(n))

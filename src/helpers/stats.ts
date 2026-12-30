@@ -1,10 +1,10 @@
-import { BAR, INGREDIENTS, RECIPES } from '../constants/index.ts'
+import { BAR, INGREDIENTS, MILK, RECIPES } from '../constants/index.ts'
 import type { Counts, Order, Rating, Recipe } from '../types/index.ts'
 import { alcoholOf, costOf, needOf, totalIce } from './calc.ts'
 
 const QUARTER = 15 * 60_000
 
-export const recipeOf = (id: string): Recipe | undefined => RECIPES.find((r) => r.id === id)
+export const recipeOf = (id: string): Recipe | undefined => [...RECIPES, MILK].find((r) => r.id === id)
 
 export type Stats = {
   glasses: number

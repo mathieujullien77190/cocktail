@@ -141,3 +141,12 @@ export const RECIPES: Recipe[] = [
     garnish: 'De la muscade dessus, une tranche d’orange et une tête de menthe.',
   },
 ]
+
+/** Pour qui n'a droit à rien d'autre (`MILK_ONLY`) : hors de la carte, des courses et du décompte. */
+export const MILK: Recipe = {
+  id: 'lait', name: 'Verre de lait', prep: 1, kind: 'Sans alcool', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+  teaser: 'Du lait',
+  ice: { shaker: 0, glass: 0 },
+  lines: [],
+  steps: ['Verse le lait dans le verre.'],
+}

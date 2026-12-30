@@ -164,6 +164,7 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .visits .shared b { color: var(--accent); }
 .people { list-style: none; padding: 0; }
 .people li { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.drink .main:disabled { opacity: 1; background: #d3d7d7; border-color: #d3d7d7; color: #5c6666; }
 .drink.refused { filter: grayscale(1); background: var(--plain-paper); }
 .drink.refused header { opacity: .45; }
 .stars { display: flex; flex-basis: 100%; }
