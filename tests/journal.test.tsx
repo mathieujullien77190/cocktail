@@ -26,13 +26,15 @@ describe('journal', () => {
     expect(second.textContent).toContain('Titi : 2e téléphone')
     expect(last.textContent).not.toContain('téléphone')
   })
-  it.each([['permission-denied', 'Mauvais code.'], ['unavailable', 'Vérifie le réseau']])('explique un refus : %s', async (code, message) => {
+  it.each([['permission-denied', 'Mauvais code.'], ['unavailable', 'pas de chance']])('explique un refus : %s', async (code, message) => {
     render(<Logs />)
     await screen.findByText('Code')
     typeCode('5079')
     fake.failNext('readers', code)
     click('Valider')
     expect((await screen.findByRole('alert')).textContent).toContain(message)
+    if (code === 'unavailable') click('OK')
+    expect(screen.queryByRole('dialog')).toBeNull()
     expect(button('5').hasAttribute('disabled')).toBe(false)
   })
   it('mêle les commandes aux connexions, la dernière en haut', async () => {

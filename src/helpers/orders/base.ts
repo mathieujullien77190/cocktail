@@ -1,7 +1,7 @@
 // Ce que les trois pages partagent : collections, lecture des documents, connexion.
 import { signInAnonymously } from 'firebase/auth'
 import { collection, doc, onSnapshot, type DocumentData, type DocumentSnapshot, type Query } from 'firebase/firestore'
-import { PARTY_HOURS } from '@/constants'
+import { OOPS, PARTY_HOURS } from '@/constants'
 import type { Order, Party } from '@/types'
 import { firebase } from '../firebase'
 
@@ -41,7 +41,7 @@ export const isOpen = (party: Party): boolean => party.open && Date.now() < part
 
 /** Pourquoi ça n'est pas passé, pour qui lit. */
 export const reasonOf = (error: { code?: string }): string =>
-  error.code === 'resource-exhausted' ? 'La limite gratuite du jour est atteinte : commandez à voix haute au bar.' : 'Ça n’est pas passé. Vérifie le réseau et réessaie, ou demande au bar.'
+  error.code === 'resource-exhausted' ? 'La limite gratuite du jour est atteinte : commandez à voix haute au bar.' : OOPS
 
 /** Connexion sans compte, gardée par le navigateur. */
 export const enter = async (): Promise<void> => {

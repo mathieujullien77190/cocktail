@@ -31,6 +31,9 @@ export const SLACK = 1.5
 /** Cocktails différents à avoir bus, avec ou sans alcool, pour commander celui en rouge. */
 export const UNLOCK = 6
 
+/** Dit pour toute erreur du serveur ou de la page, en fenêtre, à sa demande. */
+export const OOPS = 'Une erreur est survenue, pas de chance'
+
 export const MAX_STARS = 5
 
 export const CODE_SIZE = 4

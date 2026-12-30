@@ -57,7 +57,7 @@ describe('commandes dans la base', () => {
   })
   it('explique un refus', () => {
     expect(api.reasonOf({ code: 'resource-exhausted' })).toContain('limite gratuite')
-    expect(api.reasonOf({})).toContain('Vérifie le réseau')
+    expect(api.reasonOf({})).toContain('pas de chance')
   })
   it('prend la dernière soirée ouverte', async () => {
     let party: Party | null | undefined

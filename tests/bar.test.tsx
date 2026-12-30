@@ -34,21 +34,23 @@ describe('mot de passe', () => {
     await change(() => fake.setMeta({ hasPendingWrites: false }))
     expect(text()).toContain('En attente')
   })
-  it.each([['permission-denied', 'Mauvais mot de passe.'], ['unavailable', 'Vérifie le réseau']])('explique un refus : %s', async (code, message) => {
+  it.each([['permission-denied', 'Mauvais mot de passe.'], ['unavailable', 'pas de chance']])('explique un refus : %s', async (code, message) => {
     await ask()
     fake.failNext('hosts', code)
     click('Voir les commandes')
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain(message))
+    if (code === 'unavailable') click('OK')
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
   it('dit quand la connexion ou la lecture échoue', async () => {
     fake.failNext('auth')
     render(<Host />)
-    await screen.findByText(/Ça n’est pas passé/)
+    await screen.findByText(/pas de chance/)
   })
   it('dit quand l’appareil ne peut pas être vérifié', async () => {
     await open()
     await change(() => fake.breakWatch('hosts'))
-    expect(text()).toContain('Ça n’est pas passé')
+    expect(text()).toContain('pas de chance')
   })
 })
 
@@ -121,7 +123,9 @@ describe('soirée', () => {
     await open()
     fake.failNext('parties')
     click('Fermer les commandes')
-    await screen.findByRole('alert')
+    expect((await screen.findByRole('dialog')).textContent).toContain('Une erreur est survenue, pas de chance')
+    click('OK')
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 })
 

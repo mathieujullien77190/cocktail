@@ -59,7 +59,9 @@ describe('entrée', () => {
     typeCode('1234')
     click('Valider')
     click('Confirmer')
-    await screen.findByText(/Connexion impossible/)
+    await screen.findByText(/pas de chance/)
+    click('OK')
+    expect(screen.queryByRole('dialog')).toBeNull()
     expect(text()).toContain('Un cocktail ?')
   })
   it('refuse un code sans soirée, mais pas seulement parce que le réseau manque', async () => {
@@ -264,7 +266,9 @@ describe('erreurs de lecture', () => {
   it.each(['parties', 'orders', 'ratings'])('les affiche : %s', async (name) => {
     await enter()
     await change(() => fake.breakWatch(name))
-    expect(screen.getByRole('alert').textContent).toContain('Ça n’est pas passé')
+    expect(screen.getByRole('alert').textContent).toContain('pas de chance')
+    click('OK')
+    expect(screen.queryByRole('alert')).toBeNull()
   })
   it('les affiche même avant la carte', async () => {
     known()
@@ -274,14 +278,14 @@ describe('erreurs de lecture', () => {
     render(<Order />)
     await act(async () => undefined)
     await change(() => fake.breakWatch('parties'))
-    expect(text()).toContain('Ça n’est pas passé')
+    expect(text()).toContain('pas de chance')
   })
   it('dit quand l’accès à la soirée est refusé', async () => {
     known()
     fake.signedIn('moi')
     fake.failNext('members')
     render(<Order />)
-    await screen.findByText(/Ça n’est pas passé/)
+    await screen.findByText(/pas de chance/)
   })
 })
 

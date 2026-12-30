@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { joinBar } from '@/helpers/orders'
+import Oops from '@/components/ui/Oops'
+import { joinBar, reasonOf } from '@/helpers/orders'
 import type { PasswordProps } from './types'
 
 /** Demandé une seule fois par appareil. */
 export const Password = ({ uid }: PasswordProps) => {
   const [password, setPassword] = useState('')
+  const [wrong, setWrong] = useState(false)
   const [problem, setProblem] = useState<string>()
   const join = () => {
-    setProblem(undefined)
-    joinBar(uid, password).catch((e: { code?: string }) => setProblem(e.code === 'permission-denied' ? 'Mauvais mot de passe.' : 'Ça n’est pas passé. Vérifie le réseau et réessaie.'))
+    setWrong(false)
+    joinBar(uid, password).catch((e: { code?: string }) => (e.code === 'permission-denied' ? setWrong(true) : setProblem(reasonOf(e))))
   }
   return (
     <main className="entry">
@@ -16,10 +18,11 @@ export const Password = ({ uid }: PasswordProps) => {
       <form onSubmit={(e) => { e.preventDefault(); join() }}>
         <label>Mot de passe du bar<input type="text" value={password} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} onChange={(e) => setPassword(e.target.value)} /></label>
         <button type="submit" className="action main" disabled={password === ''}>Voir les commandes</button>
-        {problem && <p role="alert" className="problem">{problem}</p>}
+        {wrong && <p role="alert" className="problem">Mauvais mot de passe.</p>}
       </form>
       <p className="muted">Demandé une seule fois sur cet appareil.</p>
       <p><a href="./commande.html">Je veux commander</a></p>
+      {problem && <Oops text={problem} onClose={() => setProblem(undefined)} />}
     </main>
   )
 }

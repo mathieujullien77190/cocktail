@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Oops from '@/components/ui/Oops'
 import Tabs from '@/components/ui/Tabs'
 import { HOST_VIEWS, STORAGE } from '@/constants'
 import { enter, leaveBar, reasonOf, watchBlocked, watchHost, watchOrders, watchParties } from '@/helpers/orders'
@@ -49,13 +50,12 @@ export const Host = () => {
   }, [todo])
 
   if (host === false && uid) return <Password uid={uid} />
-  if (!uid || !host || party === undefined || !orders) return <main><p>{problem ?? 'Chargement…'}</p></main>
+  if (!uid || !host || party === undefined || !orders) return <main><p>Chargement…</p>{problem && <Oops text={problem} />}</main>
 
   return (
     <main className="host" data-view={view}>
       <Header code={party?.code} onLogout={() => { leaveBar(uid).catch((e) => setProblem(reasonOf(e))) }} />
       {!live && <p role="status" className="problem">Pas de réseau : les nouvelles commandes n’arrivent pas. Celles-ci restent, et tes boutons repartiront au retour.</p>}
-      {problem && <p role="alert" className="problem">{problem}</p>}
       <div className="commandes">
         <PartyPanel party={party} onError={setProblem} />
         <Queue orders={orders} onError={setProblem} />
@@ -64,6 +64,7 @@ export const Host = () => {
       </div>
       <Take party={party} onSent={() => show('commandes')} onError={setProblem} />
       <Tabs tabs={HOST_VIEWS} value={view} onChange={show} />
+      {problem && <Oops text={problem} onClose={() => setProblem(undefined)} />}
     </main>
   )
 }

@@ -1,18 +1,21 @@
 import { useState } from 'react'
 import Keypad from '@/components/ui/Keypad'
+import Oops from '@/components/ui/Oops'
 import { CODE_SIZE } from '@/constants'
-import { joinLogs } from '@/helpers/orders'
+import { joinLogs, reasonOf } from '@/helpers/orders'
 import type { LockProps } from './types'
 
 /** Code vérifié par les règles de la base, demandé une seule fois par appareil. */
 export const Lock = ({ uid }: LockProps) => {
   const [code, setCode] = useState('')
+  const [wrong, setWrong] = useState(false)
   const [problem, setProblem] = useState<string>()
   const open = () => {
-    setProblem(undefined)
+    setWrong(false)
     joinLogs(uid, code).catch((e: { code?: string }) => {
       setCode('')
-      setProblem(e.code === 'permission-denied' ? 'Mauvais code.' : 'Ça n’est pas passé. Vérifie le réseau et réessaie.')
+      if (e.code === 'permission-denied') setWrong(true)
+      else setProblem(reasonOf(e))
     })
   }
   return (
@@ -20,7 +23,8 @@ export const Lock = ({ uid }: LockProps) => {
       <h1>Journal</h1>
       <Keypad label="Code" value={code} onChange={setCode} />
       <button type="button" className="action main" disabled={code.length < CODE_SIZE} onClick={open}>Valider</button>
-      {problem && <p role="alert" className="problem">{problem}</p>}
+      {wrong && <p role="alert" className="problem">Mauvais code.</p>}
+      {problem && <Oops text={problem} onClose={() => setProblem(undefined)} />}
     </main>
   )
 }

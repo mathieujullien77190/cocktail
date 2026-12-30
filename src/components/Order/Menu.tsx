@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import PartyStats, { Achievements, Personal } from '@/components/Stats'
+import Oops from '@/components/ui/Oops'
 import Tabs from '@/components/ui/Tabs'
 import { GUEST_VIEWS, HELPED, MAX_ORDERS, MILK, RECIPES } from '@/constants'
 import { alreadyHad, lockOf } from '@/helpers/bonus'
@@ -31,7 +32,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const myRatings = (ratings ?? []).filter((r) => r.uid === uid)
   const [feat, clearFeat] = useFeat(all, myRatings, Boolean(party && ratings))
 
-  if (!party) return <main><p>{problem ?? 'Chargement…'}</p></main>
+  if (!party) return <main><p>Chargement…</p>{problem && <Oops text={problem} />}</main>
 
   // Pour soi, ou pour qui n'a pas de téléphone : chacun sa commande en cours.
   const target = other ? { uid: other, name: other, orders: numbered(other, helped) } : { uid, name: guest.name, orders: numbered(guest.name, all) }
@@ -70,7 +71,6 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       <header className="top">
         {!live && <p role="status" className="problem">Pas de réseau : ta commande partira quand il revient. Laisse la page ouverte.</p>}
         {!open && <p role="status" className="problem">Le bar ne prend plus de commandes.</p>}
-        {problem && <p role="alert" className="problem">{problem}</p>}
         {joke && <p role="status" className="feat">{joke}</p>}
         {feat && <p role="status" className="feat">{feat}</p>}
       </header>
@@ -111,6 +111,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       </section>
       {member && <PartyStats shown={view === 'bilan'} ratings={ratings ?? []} onError={setProblem} />}
       <Tabs tabs={GUEST_VIEWS} value={view} onChange={show} />
+      {problem && <Oops text={problem} onClose={() => setProblem(undefined)} />}
     </main>
   )
 }

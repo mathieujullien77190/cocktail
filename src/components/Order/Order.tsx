@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Oops from '@/components/ui/Oops'
 import { PHONE_NAMES, STORAGE } from '@/constants'
 import { enter, leaveParty } from '@/helpers/orders'
 import { useStored } from '@/helpers/useStored'
@@ -15,6 +16,7 @@ export const Order = () => {
   const [linked] = useState(() => codeFrom(location.hash))
   const [inside, setInside] = useState(PHONE_NAMES.includes(guest.name) && (linked || codeFrom(guest.code)) !== '')
   const [problem, setProblem] = useState<string>()
+  const [failed, setFailed] = useState(false)
 
   // Un nouveau lien remplace le code de la soirée d'avant.
   useEffect(() => {
@@ -32,17 +34,20 @@ export const Order = () => {
         setInside(false)
       }} />
   return (
-    <Entry
-      guest={guest}
-      problem={problem}
-      onEnter={(next) => {
-        setProblem(undefined)
-        setGuest(next)
-        return enter().then(
-          () => { setInside(true); return true },
-          () => { setProblem('Connexion impossible. Vérifie ton réseau et réessaie.'); return false },
-        )
-      }}
-    />
+    <>
+      <Entry
+        guest={guest}
+        problem={problem}
+        onEnter={(next) => {
+          setProblem(undefined)
+          setGuest(next)
+          return enter().then(
+            () => { setInside(true); return true },
+            () => { setFailed(true); return false },
+          )
+        }}
+      />
+      {failed && <Oops onClose={() => setFailed(false)} />}
+    </>
   )
 }

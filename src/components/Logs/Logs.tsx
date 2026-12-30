@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Oops from '@/components/ui/Oops'
 import { enter, reasonOf, watchOrders, watchReader, watchVisits } from '@/helpers/orders'
 import { useUser } from '@/helpers/useUser'
 import type { Order, Visit } from '@/types'
@@ -27,7 +28,7 @@ export const Logs = () => {
     return () => stops.forEach((stop) => stop())
   }, [reader])
 
-  if (problem) return <main><p role="alert" className="problem">{problem}</p></main>
+  if (problem) return <main><Oops text={problem} /></main>
   if (uid && reader === false) return <Lock uid={uid} />
   if (!visits || !orders) return <main><p>Chargement…</p></main>
   return (
