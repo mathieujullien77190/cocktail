@@ -10,7 +10,6 @@ export type Award = { title: string; name: string; why: string }
 
 export type Stats = {
   glasses: number
-  soft: number
   guests: number
   /** Du plus servi au moins servi. */
   ranking: { recipe: Recipe; count: number }[]
@@ -77,7 +76,6 @@ export const statsOf = (orders: Order[]): Stats => {
   const rush = topOf(tally(served.map((o) => String(Math.floor(o.at / QUARTER) * QUARTER))))
   return {
     glasses: served.length,
-    soft: sum((r) => (isSoft(r) ? 1 : 0)),
     guests: new Set(served.map((o) => o.name)).size,
     ranking,
     alcohol: sum(alcoholOf),

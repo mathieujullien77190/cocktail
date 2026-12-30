@@ -392,7 +392,7 @@ describe('stats', () => {
     await change(() => fake.breakWatch('orders'))
     expect(screen.getByRole('alert')).toBeTruthy()
   })
-  it('montre les siennes, le classement, les notes et le repère santé', async () => {
+  it('montre les siennes, le classement et les notes', async () => {
     const at = Date.now()
     fake.seed('orders/a_1', stored('a', 'Manou', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
     fake.seed('orders/a_2', stored('a', 'Manou', 'daiquiri', 'served', at, { servedAt: at + 1000 }))
@@ -404,8 +404,7 @@ describe('stats', () => {
     expect([...people.children].map((li) => li.textContent)).toEqual(['1Manou2 verres', '2Titi1 verre'])
     expect(text()).toContain('Les mieux notés')
     expect(text()).toContain('Rhum')
-    expect(text()).toContain('verres standard d’alcool.')
-    expect(text()).toContain('Qui a bu ne conduit pas')
+    expect(document.querySelector('.bilan [role=note]')).toBeNull()
     for (const gone of ['Bouteilles vidées', 'par personne en moyenne', 'Copier le bilan', 'Estimations']) expect(text()).not.toContain(gone)
   })
   it('attend la liste complète avant de classer', async () => {
@@ -417,12 +416,5 @@ describe('stats', () => {
     expect(screen.queryByRole('heading', { name: 'Classement des invités' })).toBeNull()
     await change(() => fake.setMeta({ hasPendingWrites: false, fromCache: false }))
     expect(screen.getByRole('heading', { name: 'Classement des invités' })).toBeTruthy()
-  })
-  it('se passe du repère santé sans alcool', async () => {
-    fake.seed('orders/Titi_1', stored('moi', 'Titi', 'summertime', 'served', Date.now(), { servedAt: Date.now() }))
-    screenIs.wide = true
-    await enter()
-    await screen.findByRole('heading', { name: 'Classement des invités' })
-    expect(text()).not.toContain('Le repère santé')
   })
 })

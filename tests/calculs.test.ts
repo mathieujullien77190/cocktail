@@ -6,7 +6,7 @@ import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helper
 import { layersOf } from '@/helpers/layers'
 import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
 import { waitFor, waitOf } from '@/helpers/wait'
-import { averageDrinks, factsOf, personalFacts } from '@/components/Stats/helpers'
+import { factsOf, personalFacts } from '@/components/Stats/helpers'
 import { minutes } from '@/components/Host/helpers'
 import { codeFrom } from '@/components/Order/helpers'
 import type { Recipe } from '@/types'
@@ -97,7 +97,7 @@ describe('stats', () => {
   ]
   const stats = statsOf(night)
   it('ne compte que les verres servis', () => {
-    expect(stats).toMatchObject({ glasses: 3, soft: 1, guests: 2, bar: 2 * BAR.strong + BAR.soft, wait: { average: 160_000, best: 60_000 }, rush: { count: 3 } })
+    expect(stats).toMatchObject({ glasses: 3, guests: 2, bar: 2 * BAR.strong + BAR.soft, wait: { average: 160_000, best: 60_000 }, rush: { count: 3 } })
     expect(stats.ranking[0]).toMatchObject({ count: 2, recipe: { id: 'bloody-mary' } })
     expect(stats.alcohol).toBeCloseTo(2 * 40 * 0.4 * 0.789)
   })
@@ -109,7 +109,6 @@ describe('stats', () => {
   })
   it('reste vide sans verre servi', () => {
     expect(statsOf([])).toMatchObject({ glasses: 0, awards: [], wait: undefined, rush: undefined })
-    expect(averageDrinks(statsOf([]))).toBe(0)
   })
   it('compte les verres avec alcool de la personne, même commandés par le bar', () => {
     expect(strongRank(night[3], night)).toBe(2)

@@ -11,7 +11,7 @@ const clock = (at: number): string => new Date(at).toLocaleTimeString('fr-FR', {
 export const factsOf = (s: Stats): Fact[] => {
   const kilos = (s.cubes * FUN.cubeGrams) / 1000
   const facts: Fact[] = [
-    { value: glassWord(s.glasses), label: `servis à ${plural(s.guests, 'personne')}`, joke: `dont ${s.soft} sans alcool` },
+    { value: glassWord(s.glasses), label: `servis à ${plural(s.guests, 'personne')}` },
     { value: euros(s.bar), label: 'au bar, à peu près', joke: `Ici : ${euros(s.cost)}. Économisé : ${euros(s.bar - s.cost)}` },
     { value: `${decimal(s.alcohol / 7.89)} cl`, label: 'd’alcool pur, tous ensemble', joke: `soit ${plural(s.alcohol / FUN.wineGrams, 'bouteille')} de vin, ou ${plural(s.alcohol / FUN.beerGrams, 'demi')} de bière` },
     { value: `${decimal(s.litres)} l`, label: 'de liquide versé' },
@@ -28,7 +28,7 @@ export const factsOf = (s: Stats): Fact[] => {
 export const personalFacts = (s: Stats): Fact[] => {
   const [favourite] = s.ranking
   const facts: Fact[] = [
-    { value: glassWord(s.glasses), label: 'servis', joke: `dont ${s.soft} sans alcool` },
+    { value: glassWord(s.glasses), label: 'servis' },
     { value: `${s.ranking.length} sur ${RECIPES.length}`, label: 'cocktails de la carte goûtés' },
     { value: euros(s.bar), label: 'au bar, à peu près', joke: `Ici : ${euros(s.cost)}. Économisé : ${euros(s.bar - s.cost)}` },
     { value: `${decimal(s.litres * 100)} cl`, label: 'de liquide, en tout' },
@@ -38,5 +38,3 @@ export const personalFacts = (s: Stats): Fact[] => {
   if (s.wait) facts.push({ value: minutes(s.wait.average), label: 'd’attente en moyenne' })
   return facts
 }
-
-export const averageDrinks = (s: Stats): number => (s.guests ? s.alcohol / 10 / s.guests : 0)
