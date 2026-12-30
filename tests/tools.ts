@@ -7,7 +7,7 @@ export const orderOf = (cocktail: string, more: Partial<Order> = {}): Order => (
 export const ratingOf = (cocktail: string, stars: number, uid = 'moi'): Rating => ({ uid, name: 'Titi', cocktail, stars })
 
 /** Une commande telle qu'elle est dans la base. */
-export const stored = (uid: string, name: string, cocktail: string, status: OrderStatus | 'ready' = 'todo', at = Date.now(), more = {}) => ({ uid, name, cocktail, code: '1234', status, at, ...more })
+export const stored = (uid: string, name: string, cocktail: string, status: OrderStatus = 'todo', at = Date.now(), more = {}) => ({ uid, name, cocktail, code: '1234', status, at, ...more })
 
 export const button = (name: string | RegExp, inside: HTMLElement = document.body) => within(inside).getByRole('button', { name })
 export const click = (name: string | RegExp, inside?: HTMLElement) => fireEvent.click(button(name, inside))

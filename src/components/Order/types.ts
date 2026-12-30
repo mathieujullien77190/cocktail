@@ -1,5 +1,5 @@
 import type { Score } from '@/helpers/stats'
-import type { Order, Rating, Recipe } from '@/types'
+import type { Order, Party, Rating, Recipe } from '@/types'
 
 export type Guest = { name: string; code: string }
 
@@ -10,3 +10,8 @@ export type MenuProps = { uid: string; guest: Guest; /** Retour à l'entrée, av
 export type DrinkProps = { recipe: Recipe; score?: Score; /** Minutes d'attente estimées ; absentes quand on ne peut pas commander. */ wait?: number; /** Pourquoi on ne peut rien commander pour l'instant. */ blocked?: string; /** Pourquoi il est en gris. */ refused?: string; onOrder: () => void }
 
 export type MineProps = { title: string; orders: Order[]; /** Tout ce que le bar a à faire. */ queue: Order[]; ratings: Rating[]; onCancel: (id: string) => void; /** « Je l'ai » : signale le verre servi. */ onGot: (id: string) => void; /** Absent : ces verres ne se notent pas ici. */ onRate?: (order: Order, stars: number) => void }
+
+export type SkipProps = { order: Order; /** Tout ce que le bar a à faire. */ queue: Order[]; /** Reçoit le mot drôle à montrer. */ onPay: (joke: string) => void }
+
+/** `party` : absente tant que l'invité n'est pas entré. `all` : tout ce qui est commandé à ce pseudo. */
+export type PartyView = { party?: Party; all: Order[]; queue: Order[]; helped: Order[]; ratings?: Rating[]; member: boolean; live: boolean; problem?: string; setProblem: (text?: string) => void }

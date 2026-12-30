@@ -28,7 +28,7 @@ describe('commandes dans la base', () => {
   it('lit les commandes de la plus ancienne à la plus récente, anciennes données comprises', async () => {
     let seen: Order[] = []
     let live = false
-    fake.seed('orders/a_2', stored('a', 'Titi', 'daiquiri', 'ready', 200))
+    fake.seed('orders/a_2', stored('a', 'Titi', 'daiquiri', 'taken', 200))
     fake.seed('orders/a_1', stored('a', 'Titi', 'planteur', 'served', 100, { servedAt: 150 }))
     fake.seed('orders/b_1', stored('b', 'Manou', 'planteur'))
     const stop = api.watchMine('a', (orders, fresh) => { seen = orders; live = fresh }, fail)

@@ -180,6 +180,11 @@ await admin(`parties/${CODE}`, { open: { booleanValue: true }, at: { timestampVa
 await no(put(bob, 2, { name: 'Manou' }), 'soirée d’hier')
 await updateDoc(doc(host.db, 'parties', CODE), { open: true, at: serverTimestamp() })
 await put(bob, 2, { name: 'Manou' })
+// Supprimer une servie : la suite reprend au numéro libre.
+await no(deleteDoc(at(bob, 'Manou_2')), 'seul le bar supprime')
+await deleteDoc(at(host, 'Manou_2'))
+await put(bob, 2, { name: 'Manou' })
+await getDocs(query(collection(host.db, 'ratings'), where('order', '==', 'Titi_2')))
 await no(setDoc(doc(host.db, 'parties', 'ABC234'), { open: true, at: serverTimestamp() }), 'quatre chiffres')
 for (const name of ['orders', 'ratings']) for (const d of (await getDocs(collection(host.db, name))).docs) await deleteDoc(d.ref)
 await deleteDoc(doc(host.db, 'parties', CODE))

@@ -1,14 +1,16 @@
+import { useState } from 'react'
 import Warning from '@/components/ui/Warning'
 import { BAR_UID, HELPED, ORDER_STATUS } from '@/constants'
 import { ingredientOf } from '@/helpers/calc'
 import { iceText, quantity } from '@/helpers/format'
-import { block, reasonOf, setStatus } from '@/helpers/orders'
+import { block, reasonOf, removeOrder, setStatus } from '@/helpers/orders'
 import { recipeOf } from '@/helpers/stats'
 import type { OrderStatus } from '@/types'
 import { minutes } from './helpers'
 import type { RowProps } from './types'
 
 export const Row = ({ order, rank, now, onError }: RowProps) => {
+  const [sure, setSure] = useState(false)
   const recipe = recipeOf(order.cocktail)
   const act = (work: Promise<void>) => work.catch((e) => onError(reasonOf(e)))
   const move = (status: OrderStatus) => act(setStatus(order.id, status))
@@ -23,7 +25,10 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
         {order.status === 'todo' && <button type="button" className="action main" onClick={() => move('taken')}>Prendre</button>}
         {order.status === 'todo' && <button type="button" className="action" onClick={() => move('cancelled')}>Refuser</button>}
         {order.status === 'taken' && <button type="button" className="action main" onClick={() => move('served')}>Servi</button>}
-        {(order.status === 'taken' || order.status === 'served') && <button type="button" className="action" aria-label={`Annuler : ${ORDER_STATUS[order.status]}`} onClick={() => move(order.status === 'served' ? 'taken' : 'todo')}>Annuler</button>}
+        {order.status === 'taken' && <button type="button" className="action" aria-label={`Annuler : ${ORDER_STATUS.taken}`} onClick={() => move('todo')}>Annuler</button>}
+        {order.status === 'served' && !sure && <button type="button" className="action" onClick={() => setSure(true)}>Supprimer</button>}
+        {sure && <button type="button" className="action main" onClick={() => act(removeOrder(order.id))}>Oui, supprimer</button>}
+        {sure && <button type="button" className="action" onClick={() => setSure(false)}>Non</button>}
       </div>
       {(order.status === 'todo' || order.status === 'taken') && (
         <details open={order.status === 'taken'}>

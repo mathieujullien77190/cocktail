@@ -41,7 +41,6 @@ export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
       </div>
       <Keypad label="Code de la soirée" value={code} onChange={setCode} />
       <button type="button" className="action main" disabled={name === '' || code.length < CODE_SIZE} onClick={() => setAsking(true)}>Valider</button>
-      <p className="muted">Pas de compte à créer, et ton pseudo reste gardé dans ce téléphone. Les autres invités voient tes verres et tes notes ; l’organisateur voit aussi l’heure de tes connexions et le modèle de ton téléphone, et peut tout effacer après la soirée.</p>
     </main>
   )
 }
