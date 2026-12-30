@@ -90,6 +90,17 @@ describe('courses', () => {
     expect(photo('Cordial rose et framboise Belvoir').innerHTML).toBe('')
     expect(text()).toContain('Open Food Facts, licence CC BY-SA')
   })
+  it('signale un produit sans prix, dans la recette et les courses', () => {
+    const nutmeg = INGREDIENTS.find((i) => i.id === 'nutmeg')!
+    const { pack } = nutmeg
+    delete nutmeg.pack
+    render(<App />)
+    expect(article('Painkiller').textContent).toContain('sans ce qui n’a pas de prix')
+    document.body.innerHTML = ''
+    render(<Shopping list={shoppingOf({ painkiller: 1 }, {}).filter((b) => b.ingredient === nutmeg)} done={{}} onDone={() => undefined} />)
+    expect(text()).toContain('Épicerie —')
+    nutmeg.pack = pack
+  })
   it('dit la quantité entière, et ce qu’on a déjà', () => {
     render(<Shopping list={shoppingOf({ 'clover-club': 8, 'french-75': 8 }, { gin: 35 })} done={{}} onDone={() => undefined} />)
     expect(text()).toContain('1 × Bombay Sapphire, 70 clil en faut 56 cl, on a déjà 35 cl')

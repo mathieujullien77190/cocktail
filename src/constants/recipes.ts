@@ -77,10 +77,10 @@ export const RECIPES: Recipe[] = [
     lines: [
       { id: 'gin', amount: 4 }, { id: 'cordial', amount: 2 }, { id: 'lemon', amount: 1 }, { id: 'lime', amount: 1 },
       { id: 'sugar', amount: 3, text: '1 cuillère de bar' }, { id: 'egg', amount: 1 / 3, text: '1 trait' },
-      { id: 'raspberry', amount: 2, garnish: true }, { id: 'rose', amount: 1, garnish: true },
+      { id: 'raspberry', amount: 2, garnish: true },
     ],
     steps: ['Remplis le shaker de glace aux deux tiers.', 'Ajoute tout et frappe fort, pour la mousse.', 'Filtre dans le verre froid.'],
-    garnish: 'Un pétale de rose et des framboises.',
+    garnish: 'Des framboises.',
   },
   {
     id: 'caipirinha', name: 'Caipirinha', prep: 4, kind: 'Short drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',

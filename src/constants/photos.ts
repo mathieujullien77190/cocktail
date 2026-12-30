@@ -26,6 +26,6 @@ const PHOTOS: Record<string, string> = {
 }
 
 /** Produits sans marque ou sans bonne photo. */
-export const ICONS: Record<string, string> = { lemon: '🍋', lime: '🍋‍🟩', orangeSlice: '🍊', celery: '🥬', egg: '🥚', rose: '🌹' }
+export const ICONS: Record<string, string> = { lemon: '🍋', lime: '🍋‍🟩', orangeSlice: '🍊', celery: '🥬', egg: '🥚' }
 
 export const photoOf = (id: string): string | undefined => PHOTOS[id] && `https://images.openfoodfacts.org/images/products/${PHOTOS[id]}.200.jpg`
