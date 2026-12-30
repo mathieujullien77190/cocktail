@@ -20,7 +20,7 @@ const buy = (glasses, stock = {}) => Object.fromEntries(shoppingOf(glasses, stoc
 assert.equal(buy({ 'bloody-mary': 17 }).vodka, 1, '70 cl font 17 Bloody Mary')
 assert.equal(buy({ 'bloody-mary': 18 }).vodka, 2)
 assert.equal(buy({ 'clover-club': 6 }, { gin: 24 }).gin, 0, 'la réserve couvre le gin')
-assert.equal(buy({ 'clover-club': 3 }).egg, 1)
+assert.equal(buy({ 'clover-club': 3 }).egg, 0, 'œufs achetés à part')
 assert.equal(shoppingOf({}, {}).length, 0)
 assert.deepEqual(withNew({}), START_GLASSES)
 assert.deepEqual([START_GLASSES.caipirinha, START_GLASSES.barbotage, START_GLASSES['french-75']], [5, 4, 7], 'nombres choisis avec lui')

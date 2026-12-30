@@ -17,7 +17,7 @@ export const Row = ({ buy: { ingredient: i, need, stock, missing, packs, cost },
         <span className="what">
           <b>{i.name}</b> {i.status !== 'found' && <Badge status={i.status} />}
           <span>{i.pack ? <><strong>{packs} ×</strong> {i.pack.name}, {i.pack.label}</> : i.status === 'unpriced' ? 'Prix à voir en rayon' : 'À trouver ailleurs'}</span>
-          <small>il en faut {quantity(need, i.unit)}{stock > 0 && <>, <b>on a déjà {quantity(stock, i.unit)}</b></>}</small>
+          <small>il en faut {quantity(need, i.unit)}{stock > 0 && <>, <b>on a déjà {quantity(stock, i.unit)}</b></>}{i.aside && <>, <b>{i.aside}</b></>}</small>
         </span>
         <span className="price">{i.pack ? euros(cost) : '—'}</span>
       </Line>

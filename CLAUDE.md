@@ -83,6 +83,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 
 - Fond blanc, thème clair seulement. Une seule police partout (`system-ui`), titres compris, à sa demande. Deux sections : avec alcool en rose pâle tirant sur le vin, sans alcool en bleu ; gris pour ce qui est refusé à l'invité. Cocktails ajoutés après coup (`extra`) : cadre orange épais, et étiquette « Ajouté » sur la recette, à sa demande.
 - Réglage recette par recette seulement : pas de bouton commun, à sa demande.
+- Œufs : à 0, il les prend à part (`aside` du produit).
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
 - Rhum : ambré pour le Painkiller et le Planteur, blanc pour le Daiquiri, choisi avec lui.
 - Verres dessinés d'après de vraies photos (`src/constants/looks.ts`), à sa demande : couleur du mélange, mousse, glaçons, bulles, et la déco de la recette seulement.

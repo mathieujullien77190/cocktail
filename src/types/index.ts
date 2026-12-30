@@ -17,6 +17,8 @@ export type Ingredient = {
   /** Mots cherchés sur le site. */
   search: string
   pack?: Pack
+  /** Acheté à part : hors de la liste et du total, avec ce texte. */
+  aside?: string
   note?: string
   /** Degré d'alcool, en %. */
   proof?: number

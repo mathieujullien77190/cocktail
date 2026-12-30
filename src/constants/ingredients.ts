@@ -35,5 +35,5 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'mint', aisle: 'Fruits et légumes', name: 'Menthe fraîche', unit: 'tête', status: 'found', search: 'menthe fraîche', pack: { name: 'Menthe fraîche', label: 'le bouquet', size: 15, price: 0.99, about: true }, note: 'Pour décorer. Environ 15 têtes par bouquet : garde les tiges dans un verre d’eau.' },
   { id: 'celery', aisle: 'Fruits et légumes', name: 'Céleri branche', unit: 'branche', status: 'found', search: 'céleri branche', pack: { name: 'Céleri branche', label: 'le kilo', size: 8, price: 2.29, about: true } },
   { id: 'sugar', aisle: 'Épicerie', name: 'Sucre en poudre', unit: 'g', status: 'found', search: 'sucre en poudre', pack: { name: 'Simpl', label: '1 kg', size: 1000, price: 0.89 } },
-  { id: 'egg', aisle: 'Épicerie', name: 'Œufs, pour le blanc', unit: 'blanc', status: 'found', search: 'œufs plein air', pack: { name: 'Œufs plein air', label: '12 œufs', size: 12, price: 3.09 }, note: 'Prix du catalogue, pas vérifié en magasin.' },
+  { id: 'egg', aisle: 'Épicerie', name: 'Œufs, pour le blanc', unit: 'blanc', status: 'found', search: 'œufs plein air', pack: { name: 'Œufs plein air', label: '12 œufs', size: 12, price: 3.09 }, aside: 'à prendre à part, pas au Drive' },
 ]

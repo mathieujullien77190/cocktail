@@ -118,6 +118,13 @@ describe('courses', () => {
     expect(within(row).queryByRole('checkbox')).toBeNull()
     expect(text()).toContain('0 / 2 pris')
   })
+  it('laisse les œufs à zéro : ils s’achètent à part', () => {
+    render(<Shopping list={shoppingOf({ 'clover-club': 8 }, {})} done={{}} onDone={() => undefined} />)
+    const row = screen.getByText('Œufs, pour le blanc').closest('li')!
+    expect(row.textContent).toContain('0 × Œufs plein air')
+    expect(row.textContent).toContain('à prendre à part')
+    expect(within(row).queryByRole('checkbox')).toBeNull()
+  })
   it('sépare ce qui est déjà là, ce qui n’a pas de prix et ce qui est introuvable', () => {
     const sold = INGREDIENTS.find((i) => i.pack)!
     const buy = (more: Partial<Buy>, item = {}): Buy => ({ ingredient: { ...sold, ...item }, need: 5, stock: 0, missing: 5, packs: 1, cost: 2, ...more })

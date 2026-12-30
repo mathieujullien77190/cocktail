@@ -27,7 +27,7 @@ export const shoppingOf = (glasses: Counts, stock: Counts): Buy[] =>
     const need = needOf(ingredient.id, glasses)
     if (need < EPSILON) return []
     const have = stock[ingredient.id] ?? 0
-    const missing = Math.max(0, need - have)
+    const missing = ingredient.aside ? 0 : Math.max(0, need - have)
     const packs = ingredient.pack ? Math.ceil(Math.max(0, missing / ingredient.pack.size - EPSILON)) : 0
     return [{ ingredient, need, stock: have, missing, packs, cost: packs * (ingredient.pack?.price ?? 0) }]
   })
