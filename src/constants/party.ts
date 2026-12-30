@@ -36,7 +36,11 @@ export const OOPS = 'Une erreur est survenue, pas de chance'
 
 export const MAX_STARS = 5
 
+/** Code du journal. */
 export const CODE_SIZE = 4
+
+/** Nom de la soirée dans la base. Les invités ne le voient pas : ils n'ont pas de code à donner. */
+export const PARTY = '2026'
 
 export const ORDER_STATUS: Record<OrderStatus, string> = { todo: 'En attente', taken: 'En préparation', served: 'Servi', cancelled: 'Annulée' }
 

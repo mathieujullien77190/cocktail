@@ -5,5 +5,5 @@ export const minutes = (ms: number): string => {
   return n < 1 ? 'à l’instant' : `il y a ${minutesText(n)}`
 }
 
-/** Lien des invités : le code est après #, il ne part pas dans les journaux du serveur. */
-export const inviteUrl = (code: string): string => new URL(`./commande.html#${code}`, location.href).href
+/** Lien des invités. */
+export const inviteUrl = (): string => new URL('./commande.html', location.href).href

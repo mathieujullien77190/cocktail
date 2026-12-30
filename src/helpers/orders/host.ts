@@ -50,13 +50,6 @@ export const removeOrder = async (id: string): Promise<void> => {
   await batch.commit()
 }
 
-/** Change le code sans toucher aux commandes : qui a l'ancien ne peut plus commander. */
-export const renewCode = async ({ code: old, out }: Party, code: string): Promise<void> => {
-  if (code === old) return
-  await startParty(code, out)
-  await deleteDoc(doc(parties(), old))
-}
-
 export const watchBlocked = (onBlocked: (list: Blocked[]) => void, onError: Fail): Stop =>
   onSnapshot(blocked(), (snap) => onBlocked(snap.docs.map((d) => ({ uid: d.id, name: d.get('name') }))), onError)
 
@@ -79,5 +72,5 @@ const eraseAll = async (): Promise<void> => {
   }
 }
 
-/** Efface la soirée : son code d'abord, pour que plus rien n'arrive, puis les commandes, les notes et les pseudos. */
+/** Efface la soirée : elle d'abord, pour que plus rien n'arrive, puis les commandes, les notes et les pseudos. */
 export const eraseParty = (): Promise<void> => (erasing = eraseAll())

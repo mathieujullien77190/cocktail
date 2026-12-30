@@ -43,7 +43,7 @@ describe('commandes dans la base', () => {
     let seen: Order[] = []
     fake.seed('parties/1234', { open: true })
     fake.seed('orders/a_1', { uid: 'a', name: 'Titi', cocktail: 'daiquiri', status: 'todo' })
-    api.watchParty('1234', (p) => { party = p }, fail)
+    api.watchParty((p) => { party = p }, fail)
     api.watchOrders((o) => { seen = o }, fail)
     await settle()
     expect(Date.now() - party!.at).toBeLessThan(2000)
@@ -67,16 +67,6 @@ describe('commandes dans la base', () => {
     fake.seed('parties/1111', { open: false, at: 100 })
     fake.seed('parties/2222', { open: true, at: 200 })
     expect(party).toMatchObject({ code: '2222', open: true })
-  })
-  it('change le code sans toucher aux commandes', async () => {
-    fake.seed('orders/a_1', stored('a', 'Titi', 'daiquiri'))
-    await api.startParty('1234')
-    await api.renewCode({ code: '1234', open: true, at: 0, out: ['daiquiri'] }, '1234')
-    expect(fake.paths('parties')).toEqual(['parties/1234'])
-    await api.renewCode({ code: '1234', open: true, at: 0, out: ['daiquiri'] }, '5678')
-    expect(fake.paths('parties')).toEqual(['parties/5678'])
-    expect(fake.get('parties/5678')).toMatchObject({ out: ['daiquiri'] })
-    expect(fake.paths('orders')).toHaveLength(1)
   })
   it('efface tout, par lots, sauf le mot de passe et les appareils du bar', async () => {
     for (let i = 0; i < 501; i += 1) fake.seed(`orders/a_${i}`, stored('a', 'Titi', 'daiquiri'))

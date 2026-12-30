@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { initializeApp } from 'firebase/app'
 import { connectAuthEmulator, getAuth, signInAnonymously } from 'firebase/auth'
-import { collection, connectFirestoreEmulator, deleteDoc, deleteField, doc, getDoc, getDocs, getFirestore, limit, query, serverTimestamp, setDoc, setLogLevel, terminate, updateDoc, where } from 'firebase/firestore'
+import { collection, connectFirestoreEmulator, deleteDoc, deleteField, doc, getDoc, getDocs, getFirestore, limit, orderBy, query, serverTimestamp, setDoc, setLogLevel, terminate, updateDoc, where } from 'firebase/firestore'
 
 setLogLevel('silent')
 const PROJECT = 'demo-cocktail'
@@ -23,7 +23,7 @@ const LOGS = '5079'
 const admin = (path, fields) => fetch(`http://127.0.0.1:8085/v1/projects/${PROJECT}/databases/(default)/documents/${path}`, { method: 'PATCH', headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) })
 for (const [name, value] of [['bar', PASSWORD], ['logs', LOGS]]) assert((await admin(`secrets/${name}`, { password: { stringValue: value } })).ok)
 
-const CODE = '1234'
+const CODE = '2026'
 const deleteReader = () => fetch(`http://127.0.0.1:8085/v1/projects/${PROJECT}/databases/(default)/documents/readers/${bob.uid}`, { method: 'DELETE', headers: { Authorization: 'Bearer owner' } })
 const orderOf = (who, more = {}) => ({ uid: who.uid, name: 'Titi', cocktail: 'daiquiri', code: CODE, status: 'todo', at: serverTimestamp(), ...more })
 const put = (who, n, more = {}, key = more.name ?? who.name) => setDoc(doc(who.db, 'orders', `${key}_${n}`), orderOf(who, more))
@@ -49,7 +49,8 @@ await setDoc(doc(host.db, 'parties', CODE), { open: false, at: serverTimestamp()
 await no(put(ana, 1), 'soirée fermée')
 await updateDoc(doc(host.db, 'parties', CODE), { open: true })
 assert((await getDoc(doc(ana.db, 'parties', CODE))).exists())
-await no(getDocs(collection(ana.db, 'parties')), 'les codes ne se cherchent pas')
+await no(getDocs(collection(ana.db, 'parties')), 'la soirée se cherche une à la fois')
+assert.equal((await getDocs(query(collection(ana.db, 'parties'), orderBy('at', 'desc'), limit(1)))).docs[0].id, CODE, 'un invité trouve la soirée sans code')
 await no(updateDoc(doc(ana.db, 'parties', CODE), { out: ['daiquiri'] }), 'un invité ne dit pas ce qui est fini')
 await no(updateDoc(doc(host.db, 'parties', CODE), { out: 'daiquiri' }), 'les cocktails finis sont une liste')
 
@@ -67,7 +68,7 @@ await setDoc(doc(bob.db, 'readers', bob.uid), { password: LOGS })
 assert.equal((await getDocs(collection(bob.db, 'visits'))).size, 1)
 await no(deleteDoc(doc(bob.db, 'visits', `${ana.uid}_0`)), 'le journal se lit, sans plus')
 await no(deleteDoc(doc(ana.db, 'visits', `${ana.uid}_0`)), 'une visite ne s’efface pas')
-await no(join(ana, '9999'), 'mauvais code')
+await no(join(ana, '9999'), 'soirée qui n’existe pas')
 await no(join(bob, CODE, 'Titi', ana.uid), 'pas pour un autre')
 await join(ana, CODE)
 await join(bob, CODE, 'Manou')
@@ -98,7 +99,7 @@ assert.equal((await some(bob, 'orders')).size, 1, 'le journal lit les commandes'
 await no(getDocs(collection(bob.db, 'orders')), 'jamais sans limite, même le journal')
 await no(updateDoc(at(bob, 'Titi_1'), { status: 'cancelled' }), 'le journal se lit, sans plus')
 await deleteReader()
-await no(some(bob, 'orders'), 'pas les commandes des autres sans le code')
+await no(some(bob, 'orders'), 'pas les commandes des autres sans être entré')
 await no(some(bob, 'ratings'), 'ni les notes')
 assert.equal((await some(ana, 'orders')).size, 1)
 await no(getDocs(collection(ana.db, 'orders')), 'jamais sans limite')
@@ -195,10 +196,10 @@ await no(deleteDoc(at(bob, 'Manou_2')), 'seul le bar supprime')
 await deleteDoc(at(host, 'Manou_2'))
 await put(bob, 2, { name: 'Manou' })
 await getDocs(query(collection(host.db, 'ratings'), where('order', '==', 'Titi_2')))
-await no(setDoc(doc(host.db, 'parties', 'ABC234'), { open: true, at: serverTimestamp() }), 'quatre chiffres')
+await no(setDoc(doc(host.db, 'parties', '1234'), { open: true, at: serverTimestamp() }), 'une seule soirée')
 for (const name of ['orders', 'ratings']) for (const d of (await getDocs(collection(host.db, name))).docs) await deleteDoc(d.ref)
 await deleteDoc(doc(host.db, 'parties', CODE))
-await no(some(ana, 'orders'), 'l’ancien code ne donne plus rien')
+await no(some(ana, 'orders'), 'la soirée effacée ne donne plus rien')
 for (const name of ['members', 'visits']) for (const d of (await getDocs(collection(host.db, name))).docs) await deleteDoc(d.ref)
 
 console.log('Règles : tout est bon')

@@ -1,20 +1,17 @@
 import { useState } from 'react'
-import Keypad from '@/components/ui/Keypad'
 import Loading from '@/components/ui/Loading'
-import { CODE_SIZE, PHONE_NAMES } from '@/constants'
-import { codeFrom } from './helpers'
+import { PHONE_NAMES } from '@/constants'
 import type { EntryProps } from './types'
 
-/** Un pseudo dans la liste, le code, puis deux boutons : valider, et confirmer. */
+/** Un pseudo dans la liste, puis deux boutons : valider, et confirmer. */
 export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
   const [name, setName] = useState(PHONE_NAMES.includes(guest.name) ? guest.name : '')
-  const [code, setCode] = useState(codeFrom(guest.code))
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
-  // L'attente reste là jusqu'à la carte : revenir au code pendant la connexion ferait croire à un refus.
+  // L'attente reste là jusqu'à la carte : revenir au choix pendant la connexion ferait croire à un refus.
   const confirm = async () => {
     setBusy(true)
-    if (await onEnter({ name, code })) return
+    if (await onEnter({ name })) return
     setBusy(false)
     setAsking(false)
   }
@@ -41,8 +38,7 @@ export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
           {PHONE_NAMES.map((n) => <button type="button" key={n} aria-pressed={n === name} onClick={() => setName(n)}>{n}</button>)}
         </div>
       </div>
-      <Keypad label="Code de la soirée" value={code} onChange={setCode} />
-      <button type="button" className="action main" disabled={name === '' || code.length < CODE_SIZE} onClick={() => setAsking(true)}>Valider</button>
+      <button type="button" className="action main" disabled={name === ''} onClick={() => setAsking(true)}>Valider</button>
     </main>
   )
 }

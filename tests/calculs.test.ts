@@ -9,7 +9,6 @@ import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/
 import { waitFor, waitOf, waitText } from '@/helpers/wait'
 import { factsOf, personalFacts } from '@/components/Stats/helpers'
 import { minutes } from '@/components/Host/helpers'
-import { codeFrom } from '@/components/Order/helpers'
 import type { Recipe } from '@/types'
 import { orderOf, ratingOf } from './tools'
 
@@ -111,9 +110,6 @@ describe('textes', () => {
     expect(minutes(59_000)).toBe('à l’instant')
     expect(minutes(125_000)).toBe('il y a 2 min')
     expect([59, 60, 283].map((n) => minutes(n * 60_000))).toEqual(['il y a 59 min', 'il y a 1h', 'il y a 4h43min'])
-  })
-  it('ne lit que quatre chiffres comme code', () => {
-    expect(['#1234', '1234', '123', '12345', 'abcd', ''].map(codeFrom)).toEqual(['1234', '1234', '', '', '', ''])
   })
 })
 

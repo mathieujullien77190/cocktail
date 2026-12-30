@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import Order from '@/components/Order'
 import { LOADING_TURN, PHONE_NAMES, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
-import { article, button, change, click, stored, text, typeCode } from './tools'
+import { article, button, change, click, stored, text } from './tools'
 
-const known = (code = '1234', name = 'Titi') => localStorage.setItem(STORAGE.guest, JSON.stringify({ name, code }))
+const known = (name = 'Titi') => localStorage.setItem(STORAGE.guest, JSON.stringify({ name }))
 /** Entre comme un invité déjà connu de ce téléphone. */
 const enter = async (name = 'Titi') => {
-  known('1234', name)
+  known(name)
   fake.signedIn('moi')
   render(<Order />)
   await screen.findByRole('heading', { name })
@@ -21,11 +21,11 @@ const status = (id: string, value: string, more = {}) => change(() => fake.seed(
 beforeEach(() => fake.seed('parties/1234', { open: true, at: Date.now() }))
 
 describe('entrée', () => {
-  it('demande un pseudo de la liste et le code, puis de confirmer', async () => {
+  it('demande un pseudo de la liste, sans code, puis de confirmer', async () => {
     render(<Order />)
     await screen.findByText('Un cocktail ?')
     for (const n of PHONE_NAMES) expect(button(n)).toBeTruthy()
-    typeCode('1234')
+    expect(screen.queryByText('Code de la soirée')).toBeNull()
     expect(button('Valider').hasAttribute('disabled')).toBe(true)
     click('Titi')
     click('Valider')
@@ -38,7 +38,7 @@ describe('entrée', () => {
     expect(screen.getAllByRole('status')[0].textContent).toBe('Connexion…')
     expect(document.querySelector('.splash')).toBeTruthy()
     await screen.findByRole('heading', { name: 'Manou' })
-    expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: 'Manou', code: '1234' })
+    expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: 'Manou' })
     expect(fake.get('members/moi')).toEqual({ code: '1234', name: 'Manou' })
     expect(fake.get('visits/moi_0')).toMatchObject({ name: 'Manou' })
   })
@@ -53,22 +53,11 @@ describe('entrée', () => {
     await act(() => vi.advanceTimersByTimeAsync(100))
     expect(document.querySelector('.splash')).toBeNull()
   })
-  it('verrouille chaque chiffre touché, et s’efface', async () => {
-    render(<Order />)
-    await screen.findByText('Un cocktail ?')
-    click('1')
-    expect(button('1').hasAttribute('disabled')).toBe(true)
-    click('Effacer')
-    expect(button('1').hasAttribute('disabled')).toBe(false)
-    typeCode('5079')
-    expect(button('1').hasAttribute('disabled')).toBe(true)
-  })
-  it('revient au pavé si la connexion échoue', async () => {
+  it('revient au choix du pseudo si la connexion échoue', async () => {
     fake.failNext('auth')
     render(<Order />)
     await screen.findByText('Un cocktail ?')
     click('Titi')
-    typeCode('1234')
     click('Valider')
     click('Confirmer')
     await screen.findByText(/pas de chance/)
@@ -77,33 +66,27 @@ describe('entrée', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(text()).toContain('Un cocktail ?')
   })
-  it('refuse un code sans soirée, mais pas seulement parce que le réseau manque', async () => {
-    known('9999')
+  it('dit quand il n’y a pas de soirée, mais pas seulement parce que le réseau manque', async () => {
+    known()
+    fake.drop('parties/1234')
     fake.signedIn('moi')
     fake.setMeta({ fromCache: true })
     render(<Order />)
     await act(async () => undefined)
     expect(text()).toContain('Chargement…')
     await change(() => fake.setMeta({ fromCache: false }))
-    expect(text()).toContain('Aucune soirée avec ce code.')
+    expect(text()).toContain('La soirée est fermée')
   })
-  it('préfère le code du lien à celui d’une ancienne soirée', async () => {
-    known('9999')
+  it('entre avec un ancien lien et son code, sans s’en servir', async () => {
+    localStorage.setItem(STORAGE.guest, JSON.stringify({ name: 'Titi', code: '9999' }))
     fake.signedIn('moi')
-    location.hash = '#1234'
+    location.hash = '#9999'
     render(<Order />)
     await screen.findByRole('heading', { name: 'Titi' })
-  })
-  it('attend le code du lien quand le téléphone n’en a pas', async () => {
-    known('')
-    fake.signedIn('moi')
-    location.hash = '#1234'
-    render(<Order />)
-    expect(text()).toContain('Connexion…')
-    await screen.findByRole('heading', { name: 'Titi' })
+    expect(fake.get('members/moi')).toEqual({ code: '1234', name: 'Titi' })
   })
   it('oublie un pseudo qui n’est plus dans la liste', async () => {
-    localStorage.setItem(STORAGE.guest, JSON.stringify({ name: 'Inconnu', code: '1234' }))
+    localStorage.setItem(STORAGE.guest, JSON.stringify({ name: 'Inconnu' }))
     render(<Order />)
     await screen.findByText('Un cocktail ?')
     expect(PHONE_NAMES.every((n) => button(n).getAttribute('aria-pressed') === 'false')).toBe(true)
@@ -239,14 +222,14 @@ describe('commander', () => {
     expect(text()).toContain('Envoi en cours…')
     expect(text()).toContain('Pas de réseau')
   })
-  it('s’arrête à vingt commandes, ou quand le bar ferme', async () => {
+  it('s’arrête à vingt commandes, ou quand la soirée ferme', async () => {
     await enter()
     for (let i = 1; i <= 20; i += 1) await status(`Titi_${i}`, 'served', { servedAt: Date.now() })
     expect(text()).toContain('Limite atteinte : 20 commandes')
     expect(button('Limite atteinte', article('Planteur')).hasAttribute('disabled')).toBe(true)
     await change(() => fake.seed('parties/1234', { open: false, at: Date.now() }))
-    expect(text()).toContain('Le bar ne prend plus de commandes.')
-    expect(button('Bar fermé', article('Planteur')).hasAttribute('disabled')).toBe(true)
+    expect(text()).toContain('La soirée est fermée : plus de commandes.')
+    expect(button('Soirée fermée', article('Planteur')).hasAttribute('disabled')).toBe(true)
   })
   it('dit quand une commande ne passe pas', async () => {
     await enter()
@@ -261,14 +244,14 @@ describe('commander', () => {
   it('ressort quand la soirée disparaît', async () => {
     await enter()
     await change(() => fake.drop('parties/1234'))
-    expect(text()).toContain('Aucune soirée avec ce code.')
+    expect(text()).toContain('La soirée est fermée')
   })
   it.each([false, true])('se déconnecte : le téléphone oublie, même (réseau coupé : %s)', async (cut) => {
     await enter()
     if (cut) fake.failNext('members')
     click('Me déconnecter')
     await screen.findByText('Un cocktail ?')
-    expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: '', code: '' })
+    expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: '' })
     expect(button('Titi').getAttribute('aria-pressed')).toBe('false')
     expect(button('Valider').hasAttribute('disabled')).toBe(true)
     expect(fake.paths('members')).toHaveLength(cut ? 1 : 0)

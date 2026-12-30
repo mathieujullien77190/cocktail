@@ -55,7 +55,7 @@ export const Host = () => {
 
   return (
     <main className="host" data-view={view}>
-      <Header code={party?.code} onLogout={() => { leaveBar(uid).catch((e) => setProblem(reasonOf(e))) }} />
+      <Header onLogout={() => { leaveBar(uid).catch((e) => setProblem(reasonOf(e))) }} />
       {!live && <p role="status" className="problem">Pas de réseau : les nouvelles commandes n’arrivent pas. Celles-ci restent, et tes boutons repartiront au retour.</p>}
       <div className="commandes">
         <PartyPanel party={party} onError={setProblem} />

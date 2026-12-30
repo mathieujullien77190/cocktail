@@ -16,17 +16,17 @@ export const useParty = (uid: string, guest: Guest, onLeave: (problem: string) =
   const [problem, setProblem] = useState<string>()
   const fail = (e: { code?: string }) => setProblem(reasonOf(e))
 
-  useEffect(() => watchParty(guest.code, (found) => (found ? setParty(found) : onLeave('Aucune soirée avec ce code.')), fail), [guest.code])
+  useEffect(() => watchParty((found) => (found ? setParty(found) : onLeave('La soirée est fermée.')), fail), [])
   useEffect(() => watchMine(uid, (orders, fresh) => { setMine(orders); setLive(fresh) }, fail), [uid])
 
-  const found = Boolean(party)
+  const code = party?.code
   useEffect(() => {
-    if (!found) return
-    joinParty(uid, guest.code, guest.name).then(() => {
+    if (!code) return
+    joinParty(uid, code, guest.name).then(() => {
       setMember(true)
-      void logVisit(uid, guest.code, guest.name)
+      void logVisit(uid, code, guest.name)
     }, fail)
-  }, [found, uid, guest.code, guest.name])
+  }, [code, uid, guest.name])
   useEffect(() => {
     if (!member) return
     const stops = [watchFor(guest.name, setForMe, fail), watchHelped(setHelped, fail), watchQueue(setQueue, fail), watchRatings(setRatings, fail)]

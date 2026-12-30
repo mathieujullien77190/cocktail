@@ -8,7 +8,7 @@ service cloud.firestore {
     function signed() { return request.auth != null; }
     function isHost() { return signed() && exists(/databases/$(db)/documents/hosts/$(request.auth.uid)); }
 
-    // Un invité qui a donné le bon code voit les commandes et les notes de la soirée. Un nouveau code le fait ressortir.
+    // Un invité qui a choisi un pseudo voit les commandes et les notes de la soirée. Il ressort quand elle est effacée.
     function isMember() {
       return signed() && exists(/databases/$(db)/documents/members/$(request.auth.uid))
         && exists(/databases/$(db)/documents/parties/$(get(/databases/$(db)/documents/members/$(request.auth.uid)).data.code));
@@ -92,11 +92,12 @@ service cloud.firestore {
     // Cocktails finis, dits par le bar.
     function outOk() { return !('out' in request.resource.data) || (request.resource.data.out is list && request.resource.data.out.size() <= 40); }
 
-    // L'identifiant est le code de la soirée : qui le connaît la trouve, personne ne peut la chercher.
+    // Sans code, à sa demande : chacun trouve la soirée. Il n'y en a qu'une, ouverte ou fermée.
     match /parties/{code} {
       allow get: if signed();
-      allow list, delete: if isHost();
-      allow create: if isHost() && code.matches('[0-9]{4}')
+      allow list: if isHost() || (signed() && request.query.limit <= 1);
+      allow delete: if isHost();
+      allow create: if isHost() && code == '2026'
         && request.resource.data.keys().hasOnly(['open', 'at', 'out']) && request.resource.data.open is bool && outOk()
         && request.resource.data.at == request.time;
       allow update: if isHost()

@@ -2,7 +2,7 @@ import type { Score } from '@/helpers/stats'
 import type { Wait } from '@/helpers/wait'
 import type { Order, Party, Rating, Recipe } from '@/types'
 
-export type Guest = { name: string; code: string }
+export type Guest = { name: string }
 
 export type EntryProps = { guest: Guest; problem?: string; /** Faux si la connexion n'a pas marché. */ onEnter: (guest: Guest) => Promise<boolean> }
 

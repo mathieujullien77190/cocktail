@@ -2,7 +2,7 @@ import type { Blocked, Order, Party } from '@/types'
 
 export type PasswordProps = { uid: string }
 
-export type HeaderProps = { /** Absent tant qu'aucune soirée n'est ouverte. */ code?: string; onLogout: () => void }
+export type HeaderProps = { onLogout: () => void }
 
 export type PartyPanelProps = { party: Party | null; onError: (text: string) => void }
 

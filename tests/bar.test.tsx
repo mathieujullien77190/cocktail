@@ -1,10 +1,10 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import Host from '@/components/Host'
-import { NAMES, RECIPES, STORAGE } from '@/constants'
+import { NAMES, PARTY, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
 import { clipboard } from './setup'
-import { button, change, click, stored, text, typeCode } from './tools'
+import { button, change, click, stored, text } from './tools'
 
 /** Ouvre la page sur un appareil déjà du bar. */
 const open = async (party = true) => {
@@ -55,27 +55,25 @@ describe('mot de passe', () => {
 })
 
 describe('soirée', () => {
-  it('s’ouvre avec un code, se ferme, se rouvre', async () => {
+  it('s’ouvre sans code, se ferme, se rouvre', async () => {
     await open(false)
-    expect(text()).toContain('Ouvre d’abord une soirée')
-    expect(button('Ouvrir la soirée').hasAttribute('disabled')).toBe(true)
-    typeCode('5079')
+    expect(text()).toContain('Ouvre d’abord la soirée')
     click('Ouvrir la soirée')
-    await screen.findByText('5079')
+    await screen.findByText('Soirée ouverte')
+    expect(fake.paths('parties')).toEqual([`parties/${PARTY}`])
     expect(text()).toContain('Board')
-    click('Fermer les commandes')
-    await screen.findByText(/commandes fermées/)
-    click('Rouvrir pour 24 h')
-    await screen.findByText(/commandes ouvertes/)
+    click('Fermer la soirée')
+    await screen.findByText(/Soirée fermée/)
+    click('Ouvrir la soirée')
+    await screen.findByText(/Soirée ouverte/)
   })
-  it('montre le carré au centre en touchant le code, un clic le cache', async () => {
+  it('montre le carré au centre en touchant son bouton, un clic le cache', async () => {
     await open()
-    const code = 'Code 1234, montrer le carré à scanner'
-    click(code)
+    click('Carré à scanner')
     expect(document.querySelector('.popup .qr svg')).not.toBeNull()
     click('Fermer le carré')
     expect(document.querySelector('.popup')).toBeNull()
-    click(code)
+    click('Carré à scanner')
     fireEvent.keyDown(button('Fermer le carré'), { key: 'a' })
     fireEvent.keyDown(button('Fermer le carré'), { key: 'Escape' })
     expect(document.querySelector('.popup')).toBeNull()
@@ -96,18 +94,10 @@ describe('soirée', () => {
     await open()
     click('Copier le lien')
     await screen.findByText('Lien copié')
-    expect(clipboard.text).toMatch(/commande\.html#1234$/)
+    expect(clipboard.text).toMatch(/commande\.html$/)
     clipboard.refuse = true
     click('Lien copié')
     await screen.findByText('Copie refusée par le navigateur.')
-  })
-  it('change de code', async () => {
-    await open()
-    click('Changer le code')
-    typeCode('5678', )
-    click('Enregistrer ce code')
-    await screen.findByText('5678')
-    expect(fake.paths('parties')).toEqual(['parties/5678'])
   })
   it('ne s’efface qu’après confirmation', async () => {
     await open()
@@ -122,7 +112,7 @@ describe('soirée', () => {
   it('dit quand ça ne passe pas', async () => {
     await open()
     fake.failNext('parties')
-    click('Fermer les commandes')
+    click('Fermer la soirée')
     expect((await screen.findByRole('dialog')).textContent).toContain('Une erreur est survenue, pas de chance')
     click('OK')
     expect(screen.queryByRole('dialog')).toBeNull()

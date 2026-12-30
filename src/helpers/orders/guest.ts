@@ -1,14 +1,14 @@
 // L'invité.
-import { deleteDoc, doc, limit, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore'
+import { deleteDoc, doc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore'
 import { HELPED, MAX_SHOWN } from '@/constants'
 import type { Order, Party, Rating } from '@/types'
 import { partyOf, watch, orders, parties, ratings, members, type Stop, type Fail, type OnOrders } from './base'
 
-/** `null` : aucune soirée avec ce code. */
-export const watchParty = (code: string, onParty: (party: Party | null) => void, onError: Fail): Stop =>
-  onSnapshot(doc(parties(), code), (snap) => {
-    // Hors réseau, « absente du téléphone » ne veut pas dire « code faux ».
-    if (snap.exists()) onParty(partyOf(snap))
+/** La dernière soirée ouverte par le bar, sans code à donner ; `null` : aucune. */
+export const watchParty = (onParty: (party: Party | null) => void, onError: Fail): Stop =>
+  onSnapshot(query(parties(), orderBy('at', 'desc'), limit(1)), (snap) => {
+    // Hors réseau, « absente du téléphone » ne veut pas dire « pas de soirée ».
+    if (snap.docs.length > 0) onParty(partyOf(snap.docs[0]))
     else if (!snap.metadata.fromCache) onParty(null)
   }, onError)
 
@@ -29,7 +29,7 @@ export const watchQueue = (onOrders: OnOrders, onError: Fail): Stop =>
 export const watchRatings = (onRatings: (list: Rating[]) => void, onError: Fail): Stop =>
   onSnapshot(query(ratings(), limit(MAX_SHOWN)), (snap) => onRatings(snap.docs.map((d) => d.data() as Rating)), onError)
 
-/** Le bon code donne accès à la soirée. Deux téléphones peuvent prendre le même pseudo : le journal le montre. */
+/** Choisir un pseudo donne accès à la soirée. Deux téléphones peuvent prendre le même pseudo : le journal le montre. */
 export const joinParty = (uid: string, code: string, name: string): Promise<void> => setDoc(doc(members(), uid), { code, name })
 
 /** Le téléphone garde son identifiant : ses commandes restent les siennes. */

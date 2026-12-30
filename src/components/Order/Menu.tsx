@@ -45,7 +45,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const scores = scoresOf(ratings ?? [])
   const open = isOpen(party)
   const full = target.orders.length >= MAX_ORDERS
-  const blocked = !open ? 'Bar fermé' : waiting ? 'Déjà une commande en cours' : full ? 'Limite atteinte' : undefined
+  const blocked = !open ? 'Soirée fermée' : waiting ? 'Déjà une commande en cours' : full ? 'Limite atteinte' : undefined
   const act = (work: Promise<void>) => {
     setProblem(undefined)
     work.catch((e) => setProblem(reasonOf(e)))
@@ -64,7 +64,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   // Une fois par personne et par soirée.
   const skippable = all.some((o) => o.paid) ? undefined : numbered(guest.name, all).find((o) => o.status === 'todo' && !o.pending)
   const order = (cocktail: string) => {
-    act(send(nextId(target.name, target.orders), target.uid, target.name, guest.code, cocktail))
+    act(send(nextId(target.name, target.orders), target.uid, target.name, party.code, cocktail))
     // Prêt pour la personne suivante.
     choose()
     show('commandes')
@@ -78,7 +78,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
       </div>
       <header className="top">
         {!live && <p role="status" className="problem">Pas de réseau : ta commande partira quand il revient. Laisse la page ouverte.</p>}
-        {!open && <p role="status" className="problem">Le bar ne prend plus de commandes.</p>}
+        {!open && <p role="status" className="problem">La soirée est fermée : plus de commandes.</p>}
         {joke && <p role="status" className="feat">{joke}</p>}
         {feat && <p role="status" className="feat">{feat}</p>}
       </header>

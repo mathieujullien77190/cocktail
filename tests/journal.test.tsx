@@ -26,6 +26,15 @@ describe('journal', () => {
     expect(second.textContent).toContain('Titi : 2e téléphone')
     expect(last.textContent).not.toContain('téléphone')
   })
+  it('verrouille chaque chiffre touché, et s’efface', async () => {
+    fake.signedIn('moi')
+    render(<Logs />)
+    await screen.findByText('Code')
+    click('1')
+    expect(button('1').hasAttribute('disabled')).toBe(true)
+    click('Effacer')
+    expect(button('1').hasAttribute('disabled')).toBe(false)
+  })
   it.each([['permission-denied', 'Mauvais code.'], ['unavailable', 'pas de chance']])('explique un refus : %s', async (code, message) => {
     render(<Logs />)
     await screen.findByText('Code')
