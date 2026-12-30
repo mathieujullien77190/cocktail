@@ -15,8 +15,8 @@ export const RECIPES: Recipe[] = [
   {
     id: 'summertime', name: 'Summertime', prep: 3, kind: 'Sans alcool', glass: 'Tumbler plein de glace', shape: 'tumbler', method: 'Blender',
     ice: { shaker: 0, glass: 7 },
-    lines: [{ id: 'apricot', amount: 10 }, { id: 'peach', amount: 10 }, { id: 'mango', amount: 5 }, { id: 'vanilla', amount: 1 }, { id: 'mint', amount: 1, garnish: true }],
-    steps: ['Mixe les jus en bouteille, bien froids, avec les grains de vanille.', 'Verse sur la glace.'],
+    lines: [{ id: 'apricot', amount: 10 }, { id: 'peach', amount: 10 }, { id: 'mango', amount: 5 }, { id: 'vanilla', amount: 0.5, text: '½ gousse' }, { id: 'mint', amount: 1, garnish: true }],
+    steps: ['Fends la gousse et gratte les grains. Mieux, la veille : laisse infuser grains et gousses dans les jus, au frigo.', 'Retire les gousses, puis mixe les jus bien froids avec les grains.', 'Verse sur la glace.'],
     garnish: 'Une tête de menthe.',
   },
   {

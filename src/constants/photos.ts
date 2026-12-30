@@ -20,7 +20,7 @@ const PHOTOS: Record<string, string> = {
   peach: '312/334/901/8516/front_fr.5',
   tomato: '356/007/047/9900/front_fr.60',
   nutmeg: '316/629/154/3262/front_fr.32',
-  vanilla: '356/007/123/5055/front_fr.21',
+  vanilla: '317/914/206/0276/front_en.4',
   worcester: '500/015/716/1918/front_fr.3',
   tabasco: '871/410/090/3506/front_fr.850',
   celerySalt: '316/629/020/1088/front_fr.36',

@@ -87,6 +87,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Rhum : ambré pour le Painkiller et le Planteur, blanc pour le Daiquiri, choisi avec lui.
 - Verres dessinés d'après de vraies photos (`src/constants/looks.ts`), à sa demande : couleur du mélange, mousse, glaçons, bulles, et la déco de la recette seulement.
 - Citron : jus en bouteille, plus simple, à sa demande. Vrais citrons seulement pilés (Caipirinha) et en rondelles (Daiquiri, French 75, Virgin Sunrise).
+- Vanille : une demi-gousse par Summertime (une entière dans le livre), paquet Vahiné de 4, choisi par lui pour le prix.
 - Menthe : une tête sur les cocktails de fruits, à sa demande.
 - Photo de chaque produit dans les courses (`src/constants/photos.ts`), à sa demande : Open Food Facts, trouvées par le code-barres, source citée en bas. Jamais celles de Carrefour, protégées. Changer un produit : changer sa photo.
 - Nombres choisis avec lui, à garder au départ : 8 de chaque, sauf 6 Virgin Coladas (ses 50 cl de crème de coco suffisent), 5 Caipirinhas (sa cachaça suffit), 7 French 75 et 4 Barbotages (une bouteille de champagne). `start` de la recette. Il peut monter au-delà : les courses suivent.
