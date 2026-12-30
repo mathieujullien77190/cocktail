@@ -57,7 +57,7 @@ describe('recettes et courses', () => {
     expect(costOf(mary).price).toBeGreaterThan(0)
     const free: Recipe = { ...mary, lines: INGREDIENTS.filter((i) => !i.pack).slice(0, 1).map((i) => ({ id: i.id, amount: 1 })) }
     if (free.lines.length) expect(costOf(free)).toEqual({ price: 0, partial: true })
-    expect(standardDrinks(mary)).toBeCloseTo(1.26, 2)
+    expect(standardDrinks(mary)).toBeCloseTo(1.18, 2)
     expect(alcoholOf(recipeOf('summertime')!)).toBe(0)
     expect(totalIce({ 'bloody-mary': 2 })).toBe(2 * iceOf(mary))
   })

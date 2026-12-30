@@ -4,7 +4,7 @@ import type { Ingredient } from '../types/index.ts'
 export const READ_ON = '29 décembre 2026'
 
 export const INGREDIENTS: Ingredient[] = [
-  { id: 'vodka', aisle: 'Alcools', name: 'Vodka Grey Goose', unit: 'cl', status: 'found', search: 'vodka grey goose', proof: 40, pack: { name: 'Grey Goose Original', label: '70 cl', size: 70, price: 29.5 }, note: 'En promotion : 37,50 € sinon.' },
+  { id: 'vodka', aisle: 'Alcools', name: 'Vodka Eristoff', unit: 'cl', status: 'found', search: 'vodka eristoff', proof: 37.5, pack: { name: 'Eristoff Original', label: '70 cl', size: 70, price: 10.79 }, note: 'En promotion : 11,99 € sinon. Une autre vodka nature va aussi.' },
   { id: 'gin', aisle: 'Alcools', name: 'Gin Bombay Sapphire', unit: 'cl', status: 'found', search: 'gin bombay sapphire', proof: 40, pack: { name: 'Bombay Sapphire', label: '70 cl', size: 70, price: 20.69 }, note: 'En promotion : 22,99 € sinon.' },
   { id: 'rum', aisle: 'Alcools', name: 'Rhum brun', unit: 'cl', status: 'swap', search: 'rhum ambré', proof: 40, pack: { name: 'Rhum ambré traditionnel UTC4', label: '1 l', size: 100, price: 14.15 }, note: 'La recette veut un rhum brun de marine. Un ambré est plus léger, mais facile à trouver.' },
   { id: 'coconut', aisle: 'Épicerie', name: 'Crème de coco', unit: 'cl', status: 'found', search: 'crème de coco', pack: { name: 'Carrefour Sensation', label: '20 cl', size: 20, price: 1.25 }, note: 'Celle-ci est pour la cuisine, peu sucrée : d’où le sirop de canne dans la recette.' },

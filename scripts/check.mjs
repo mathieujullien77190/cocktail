@@ -29,7 +29,7 @@ assert.equal(withNew({ painkiller: 0, daiquiri: 4 }).planteur, 8)
 assert.equal(withNew({ painkiller: 0, daiquiri: 4 }).painkiller, 0)
 const mary = RECIPES.find((r) => r.id === 'bloody-mary')
 assert.equal(glassesFrom(mary.lines[0], 70), 17)
-assert(Math.abs(standardDrinks(mary) - 1.262) < 0.01)
+assert(Math.abs(standardDrinks(mary) - 1.184) < 0.01)
 
 assert(new Set(NAMES).size === NAMES.length && NAMES.every((n) => n.length <= 20), 'pseudos')
 

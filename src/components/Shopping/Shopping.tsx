@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import { AISLES, READ_ON } from '@/constants'
 import { totalOf } from '@/helpers/calc'
-import { euros, listText, quantity } from '@/helpers/format'
-import { isTaken, without } from './helpers'
+import { euros, listText } from '@/helpers/format'
+import { isOwned, isTaken, without } from './helpers'
 import { Row } from './Row'
 import type { ShoppingProps } from './types'
 
 export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
   const [copied, setCopied] = useState('')
-  const toBuy = list.filter((b) => b.missing > 1e-6)
-  const ready = list.filter((b) => b.missing <= 1e-6 && !b.ingredient.homeOnly)
+  const toBuy = list.filter((b) => !isOwned(b.missing))
   const left = toBuy.filter((b) => !isTaken(b, done))
   const sold = toBuy.filter((b) => b.ingredient.pack)
   const taken = sold.filter((b) => isTaken(b, done)).length
@@ -31,7 +30,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
             <progress max={sold.length} value={taken} aria-label="Avancement des courses" />
           </div>
           {AISLES.map((aisle) => {
-            const rows = list.filter((b) => b.ingredient.aisle === aisle && (b.missing > 1e-6 || b.ingredient.homeOnly))
+            const rows = list.filter((b) => b.ingredient.aisle === aisle)
             if (rows.length === 0) return null
             return (
               <div className="aisle" key={aisle}>
@@ -39,7 +38,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
                 <ul>
                   {rows.map((b) => {
                     const { id } = b.ingredient
-                    const on = !b.ingredient.homeOnly && isTaken(b, done)
+                    const on = !isOwned(b.missing) && isTaken(b, done)
                     return <Row key={id} buy={b} taken={on} onToggle={() => onDone(on ? without(done, id) : { ...done, [id]: Math.max(1, b.packs) })} />
                   })}
                 </ul>
@@ -53,7 +52,6 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
           </p>
         </>
       )}
-      {ready.length > 0 && <p>Déjà assez chez toi : {ready.map((b) => `${b.ingredient.name} (environ ${quantity(b.stock, b.ingredient.unit)})`).join(', ')}.</p>}
       <p className="muted">
         Prix lus sur carrefour.fr le {READ_ON}, dans un magasin précis : prix et stock changent d’un magasin à l’autre, et les promotions finissent. Les coches restent dans ce téléphone.
       </p>

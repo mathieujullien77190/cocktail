@@ -86,17 +86,16 @@ describe('courses', () => {
     expect(row.textContent).toContain('0 × Aguacana, 70 clil en faut 25 cl, on a déjà 25 cl')
     expect(within(row).queryByRole('checkbox')).toBeNull()
     expect(text()).toContain('0 / 2 pris')
-    expect(text()).not.toContain('Déjà assez')
   })
   it('sépare ce qui est déjà là, ce qui n’a pas de prix et ce qui est introuvable', () => {
     const sold = INGREDIENTS.find((i) => i.pack)!
     const buy = (more: Partial<Buy>, item = {}): Buy => ({ ingredient: { ...sold, ...item }, need: 5, stock: 0, missing: 5, packs: 1, cost: 2, ...more })
     render(<Shopping done={{}} onDone={() => undefined} list={[
-      buy({ missing: 0, stock: 9 }, { id: 'a', name: 'Déjà là' }),
+      buy({ missing: 0, stock: 9, packs: 0, cost: 0 }, { id: 'a', name: 'Déjà là' }),
       buy({ packs: 0 }, { id: 'b', name: 'Au rayon', pack: undefined, status: 'unpriced', note: undefined }),
       buy({ packs: 0 }, { id: 'c', name: 'Ailleurs', pack: undefined, status: 'missing', note: 'Chez le fleuriste' }),
     ]} />)
-    for (const part of ['Déjà assez chez toi : Déjà là', 'Prix à voir en rayon', 'À trouver ailleurs', 'Chez le fleuriste']) expect(text()).toContain(part)
+    for (const part of ['Déjà là 0 × ', 'Prix à voir en rayon', 'À trouver ailleurs', 'Chez le fleuriste']) expect(text()).toContain(part)
   })
 })
 
