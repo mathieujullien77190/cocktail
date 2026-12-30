@@ -17,7 +17,7 @@ const PHOTOS: Record<string, string> = {
   pineappleJuice: '356/007/027/5236/front_fr.67',
   apricot: '356/007/030/9177/front_en.80',
   mango: '356/007/030/9320/front_fr.39',
-  peach: '312/334/901/8516/front_fr.5',
+  peach: '356/007/058/3409/front_fr.144',
   tomato: '356/007/047/9900/front_fr.60',
   nutmeg: '316/629/154/3262/front_fr.32',
   vanilla: '317/914/206/0276/front_en.4',
