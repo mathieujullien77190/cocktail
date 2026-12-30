@@ -130,7 +130,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'fish-house-punch', name: 'Fish House Punch', prep: 3, kind: 'Long drink', glass: 'Tumbler', shape: 'bowl', method: 'Shaker',
-    bonus: true, teaser: 'Un bon vieux punch américain',
+    bonus: true, teaser: 'La surprise du chef',
     start: { glasses: 8, why: 'il faudra acheter une autre bouteille de cognac' },
     ice: { shaker: 6, glass: 5 },
     lines: [

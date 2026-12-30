@@ -345,19 +345,19 @@ it('range la carte en deux onglets, le sans-alcool d’abord et pour chaque enfa
 describe('cocktail à débloquer', () => {
   const punch = 'Fish House Punch'
   const drunk = (list: string[]) => change(() => list.forEach((c, i) => fake.seed(`orders/bar_${c}`, stored('bar', 'Titi', c, 'served', i, { servedAt: i + 1 }))))
-  const six = ['summertime', 'virgin-sunrise', 'virgin-colada', 'daiquiri', 'planteur', 'bloody-mary']
-  it('demande six cocktails différents, puis se prend une fois', async () => {
+  const four = ['summertime', 'virgin-sunrise', 'daiquiri', 'planteur']
+  it('demande quatre cocktails différents, puis se prend une fois', async () => {
     await enter()
-    await drunk(six.slice(1))
+    await drunk(four.slice(1))
     expect(article(punch).className).toContain('bonus')
-    expect(article(punch).textContent).toContain('Un bon vieux punch américain')
+    expect(article(punch).textContent).toContain('La surprise du chef')
     expect(article(punch).textContent).not.toContain('Cognac')
     click('Commander', article(punch))
-    expect(screen.getByRole('dialog', { name: 'Il faut avoir bu 6 cocktails différents, avec ou sans alcool. Tu en es à 5.' })).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: 'Il faut avoir bu 4 cocktails différents, avec ou sans alcool. Tu en es à 3.' })).toBeTruthy()
     click('J’ai compris')
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(fake.get('orders/Titi_1')).toBeUndefined()
-    await drunk(six)
+    await drunk(four)
     click('Commander', article(punch))
     await waitFor(() => expect(fake.get('orders/Titi_1')).toMatchObject({ cocktail: 'fish-house-punch' }))
     expect(button('Une seule fois par personne', article(punch)).hasAttribute('disabled')).toBe(true)
