@@ -1,7 +1,7 @@
 import type { Ingredient } from '../types/index.ts'
 
 /** Jour où les prix ont été lus sur carrefour.fr, avec un magasin choisi (jamais nommé ici). */
-export const READ_ON = '29 décembre 2026'
+export const READ_ON = '29 et 30 décembre 2026'
 
 export const INGREDIENTS: Ingredient[] = [
   { id: 'vodka', aisle: 'Alcools', name: 'Vodka Eristoff', unit: 'cl', status: 'found', search: 'vodka eristoff', proof: 37.5, pack: { name: 'Eristoff Original', label: '70 cl', size: 70, price: 10.79 }, note: 'En promotion : 11,99 € sinon. Une autre vodka nature va aussi.' },
