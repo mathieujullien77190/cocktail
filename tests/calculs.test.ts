@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { AT_HOME, BAR, INGREDIENTS, NAMES, RECIPES, searchUrl, SLACK, START_GLASSES } from '@/constants'
 import { achievementsOf } from '@/helpers/achievements'
-import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
+import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, limitOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helpers/format'
 import { layersOf } from '@/helpers/layers'
 import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
@@ -37,9 +37,20 @@ describe('recettes et courses', () => {
     expect(totalOf(list)).toBeCloseTo(list.reduce((sum, b) => sum + b.cost, 0))
   })
   it('donne le nombre des autres à un nouveau cocktail', () => {
-    expect(withNew({})).toEqual(START_GLASSES)
+    expect(withNew({})).toEqual({ ...START_GLASSES, caipirinha: 5 })
     expect(withNew({ painkiller: 4, daiquiri: 4 }).planteur).toBe(4)
     expect(withNew({ painkiller: 0, daiquiri: 4 })).toMatchObject({ painkiller: 0, planteur: 8 })
+  })
+  it('limite un cocktail à la bouteille qu’on ne rachète pas', () => {
+    const caipirinha = recipeOf('caipirinha')!
+    const kept = AT_HOME.cachaca
+    expect(limitOf(caipirinha)).toBe(5)
+    expect(limitOf(mary)).toBe(50)
+    expect(withNew({ caipirinha: 12 }).caipirinha).toBe(5)
+    expect(shoppingOf(withNew({}), AT_HOME).find((b) => b.ingredient.id === 'cachaca')).toMatchObject({ need: 25, packs: 0, cost: 0 })
+    delete AT_HOME.cachaca
+    expect(limitOf(caipirinha)).toBe(0)
+    AT_HOME.cachaca = kept
   })
   it('calcule verres, prix, glaçons et alcool', () => {
     expect(glassesFrom(mary.lines[0], 70)).toBe(17)

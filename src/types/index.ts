@@ -18,6 +18,8 @@ export type Ingredient = {
   search: string
   pack?: Pack
   note?: string
+  /** On n'en rachète pas : la réserve limite le nombre de verres. */
+  homeOnly?: true
   /** Degré d'alcool, en %. */
   proof?: number
 }

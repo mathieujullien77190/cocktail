@@ -3,7 +3,7 @@ import Shopping from '@/components/Shopping'
 import Tabs from '@/components/ui/Tabs'
 import { AT_HOME, EACH, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
 import { ORDERS_READY } from '@/constants/firebase'
-import { shoppingOf, standardDrinks, totalIce, withNew } from '@/helpers/calc'
+import { limitOf, shoppingOf, standardDrinks, totalIce, withNew } from '@/helpers/calc'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
 
@@ -30,7 +30,7 @@ export const App = () => {
         <p>Choisis combien de verres tu veux de chacun : les quantités et les courses suivent.</p>
         {ORDERS_READY && <p className="party">Soirée : <a href="./commande.html">commander</a> · <a href="./hote.html">bar</a></p>}
         <p className="quick">
-          De chaque : {EACH.map((n) => <button type="button" key={n} aria-pressed={RECIPES.every((r) => glasses[r.id] === n)} onClick={() => all(n)}>{n}</button>)}
+          De chaque : {EACH.map((n) => <button type="button" key={n} aria-pressed={RECIPES.every((r) => glasses[r.id] === Math.min(n, limitOf(r)))} onClick={() => all(n)}>{n}</button>)}
         </p>
         <p>Glaçons à faire en tout : <strong>≈ {totalIce(glasses)}</strong>. Commence à les faire la veille.</p>
       </header>

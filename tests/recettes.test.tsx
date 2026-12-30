@@ -4,7 +4,7 @@ import App from '@/components/App'
 import RecipeCard from '@/components/RecipeCard'
 import Shopping from '@/components/Shopping'
 import { INGREDIENTS, RECIPES, STORAGE } from '@/constants'
-import { shoppingOf } from '@/helpers/calc'
+import { limitOf, shoppingOf } from '@/helpers/calc'
 import type { Buy } from '@/types'
 import { article, button, click, text } from './tools'
 import { clipboard } from './setup'
@@ -15,7 +15,9 @@ describe('page des recettes', () => {
   it('s’ouvre sur huit verres de chaque, bouton 8 allumé', () => {
     render(<App />)
     expect(button('8').getAttribute('aria-pressed')).toBe('true')
-    for (const r of RECIPES) expect(within(article(r.name)).getByRole('status').textContent).toBe('8')
+    for (const r of RECIPES) expect(within(article(r.name)).getByRole('status').textContent).toBe(String(Math.min(8, limitOf(r))))
+    expect(button('Un verre de plus', article('Caipirinha')).hasAttribute('disabled')).toBe(true)
+    expect(article('Caipirinha').textContent).toContain('5 verres au plus')
   })
   it('change un verre, puis tous', () => {
     render(<App />)

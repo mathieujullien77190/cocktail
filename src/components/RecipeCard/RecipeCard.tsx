@@ -3,7 +3,7 @@ import Glass from '@/components/ui/Glass'
 import Stepper from '@/components/ui/Stepper'
 import Warning from '@/components/ui/Warning'
 import { COLOURS, MAX_GLASSES } from '@/constants'
-import { costOf, glassesFrom, iceOf, ingredientOf, standardDrinks } from '@/helpers/calc'
+import { costOf, glassesFrom, iceOf, ingredientOf, limitOf, standardDrinks } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
 import { layersOf } from '@/helpers/layers'
 import type { RecipeCardProps } from './types'
@@ -11,6 +11,7 @@ import type { RecipeCardProps } from './types'
 export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProps) => {
   const { price, partial } = costOf(recipe)
   const drinks = standardDrinks(recipe)
+  const limit = limitOf(recipe)
   const shown = Math.max(1, glasses)
   return (
     <article className={`card${drinks > 0 ? '' : ' soft'}${recipe.extra ? ' extra' : ''}`} id={recipe.id}>
@@ -25,7 +26,8 @@ export const RecipeCard = ({ recipe, glasses, stock, onGlasses }: RecipeCardProp
             {recipe.extra && <span className="extra-tag">Ajouté</span>}
           </p>
         </div>
-        <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={MAX_GLASSES} onChange={onGlasses} />
+        <Stepper label={`Verres de ${recipe.name}`} value={glasses} max={limit} onChange={onGlasses} />
+        {limit < MAX_GLASSES && <p className="limit">{glassWord(limit)} au plus, avec ce qu’on a : on n’en rachète pas.</p>}
       </header>
 
       <div className="scroll">
