@@ -12,9 +12,8 @@ import { clipboard } from './setup'
 const stored = (key: string) => JSON.parse(localStorage.getItem(key)!)
 
 describe('page des recettes', () => {
-  it('s’ouvre sur huit verres de chaque, bouton 8 allumé', () => {
+  it('s’ouvre sur huit verres de chaque, ou sur la limite de la recette', () => {
     render(<App />)
-    expect(button('8').getAttribute('aria-pressed')).toBe('true')
     for (const r of RECIPES) expect(within(article(r.name)).getByRole('status').textContent).toBe(String(Math.min(8, limitOf(r))))
     expect(button('Un verre de plus', article('Caipirinha')).hasAttribute('disabled')).toBe(true)
     expect(article('Caipirinha').textContent).toContain('5 verres au plus, avec ce qu’on a')
@@ -24,13 +23,16 @@ describe('page des recettes', () => {
     render(<App />)
     expect(article('Andrea’s Clover Club').textContent).toContain('Remplacé par Sirop de framboise Teisseire')
   })
-  it('change un verre, puis tous', () => {
+  it('change un verre', () => {
     render(<App />)
     click('Un verre de plus', article('Daiquiri'))
     expect(stored(STORAGE.glasses).daiquiri).toBe(9)
-    expect(button('8').getAttribute('aria-pressed')).toBe('false')
     click('Un verre de moins', article('Daiquiri'))
-    click('0')
+    expect(stored(STORAGE.glasses).daiquiri).toBe(8)
+  })
+  it('descend à zéro, pas plus bas', () => {
+    localStorage.setItem(STORAGE.glasses, JSON.stringify(Object.fromEntries(RECIPES.map((r) => [r.id, 0]))))
+    render(<App />)
     expect(button('Un verre de moins', article('Daiquiri')).hasAttribute('disabled')).toBe(true)
     expect(text()).toContain('Rien à acheter')
   })

@@ -15,9 +15,6 @@ export const VIEWS = [{ id: 'recettes', label: 'Recettes' }, { id: 'courses', la
 
 export const MAX_GLASSES = 50
 
-/** Choix rapides, pareils pour toutes les recettes : de 0 à 12 verres, de 2 en 2. */
-export const EACH = Array.from({ length: 7 }, (_, n) => n * 2)
-
 /** Verres de chaque au départ. */
 export const START_EACH = 8
 export const START_GLASSES: Counts = Object.fromEntries(RECIPES.map((r) => [r.id, START_EACH]))
