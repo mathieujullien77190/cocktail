@@ -1,4 +1,6 @@
 import IcePile from '@/components/ui/IcePile'
+import { START_GLASSES } from '@/constants'
+import { totalIce } from '@/helpers/calc'
 import { decimal, glassWord } from '@/helpers/format'
 import { leaderboard, recipeOf, scoresOf, statsOf } from '@/helpers/stats'
 import { factsOf } from './helpers'
@@ -33,8 +35,7 @@ export const Stats = ({ orders, ratings }: StatsProps) => {
         ))}
       </ol>
 
-      <p className="ice-count"><b>{stats.cubes}</b> glaçons pour la soirée</p>
-      <IcePile count={stats.cubes} />
+      <IcePile count={stats.cubes} full={totalIce(START_GLASSES)} />
     </section>
   )
 }

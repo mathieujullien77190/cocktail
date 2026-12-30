@@ -466,7 +466,12 @@ describe('stats', () => {
     expect([...people.children].map((li) => li.textContent)).toEqual(['1Manou2 verres', '2Titi1 verre'])
     expect([...people.closest('section')!.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['En chiffres', 'Classement des invités', 'Les mieux notés', 'Classement des cocktails'])
     // Autant de glaçons dessinés que comptés.
-    expect(document.querySelectorAll('.ice-pile rect')).toHaveLength(Number(document.querySelector('.ice-count b')!.textContent))
+    expect(document.querySelectorAll('.ice-pile rect')).toHaveLength(Number(/([0-9]+) glaçons≈/.exec(people.closest('section')!.textContent)![1]))
+    // Le tas suit la taille de la page.
+    const main = document.querySelector('main')!
+    Object.defineProperties(main, { clientWidth: { value: 500 }, clientHeight: { value: 3000 } })
+    for (let i = 0; i < 2; i++) fireEvent(window, new Event('resize'))
+    expect(document.querySelector('.ice-pile')!.getAttribute('viewBox')).toMatch(/^0 0 500 /)
     expect(text()).toContain('Rhum')
     expect(document.querySelector('.bilan [role=note]')).toBeNull()
     for (const gone of ['Bouteilles vidées', 'par personne en moyenne', 'Copier le bilan', 'Estimations']) expect(text()).not.toContain(gone)

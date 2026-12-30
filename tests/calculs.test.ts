@@ -70,13 +70,17 @@ describe('recettes et courses', () => {
       expect([r.id, LOOKS[r.id].ice]).toEqual([r.id, r.ice.glass === 0 ? undefined : crushed ? 'crushed' : 'cubes'])
     }
   })
-  it('empile autant de glaçons que demandé, sans déborder derrière la page', () => {
-    for (const count of [0, 1, 12, 300, 1500]) {
-      const { cubes, height, size } = pileOf(count)
+  it('empile autant de glaçons que demandé, de plus en plus haut, presque jusqu’en haut à la fin', () => {
+    const room = { width: 390, height: 2400 }
+    const piles = [0, 1, 12, 300, 787].map((count) => ({ count, ...pileOf(count, 787, room) }))
+    for (const { count, cubes, size } of piles) {
       expect(cubes).toHaveLength(count)
-      expect(height).toBeLessThan(170)
-      expect(cubes.every((c) => c.x > -size && c.x < 100 && c.y <= height)).toBe(true)
+      expect(size).toBe(piles[0].size)
     }
+    const heights = piles.map((p) => p.height)
+    expect(heights).toEqual([...heights].sort((a, b) => a - b))
+    expect(heights[4]).toBeGreaterThan(2400 * 0.85)
+    for (const h of [heights[4], pileOf(2361, 787, room).height]) expect(h).toBeLessThanOrEqual(2400)
   })
   it('garde des constantes cohérentes', () => {
     expect(new Set(NAMES).size).toBe(NAMES.length)
