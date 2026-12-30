@@ -74,7 +74,7 @@ footer { margin-top: 40px; color: var(--muted); }
 .progress { position: sticky; top: 0; z-index: 1; background: var(--paper); padding: 10px 0; border-bottom: 1px solid var(--line); }
 .progress p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin: 0 0 6px; }
 progress { display: block; width: 100%; height: 10px; accent-color: var(--good); }
-.aisle h3 { font-size: 1.2rem; margin: 22px 0 6px; }
+.aisle h3 { display: flex; justify-content: space-between; gap: 12px; font-size: 1.2rem; margin: 22px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
 .aisle ul { list-style: none; margin: 0; padding: 0; }
 .aisle li { border-bottom: 1px solid var(--line); padding: 6px 0; }
 .aisle label { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; min-height: 56px; cursor: pointer; }

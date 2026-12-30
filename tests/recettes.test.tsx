@@ -66,6 +66,13 @@ describe('courses', () => {
     click('Copier la liste')
     await screen.findByText('Copie refusée par le navigateur')
   })
+  it('donne le prix de chaque rayon, qui font ensemble le total', () => {
+    const list = shoppingOf(Object.fromEntries(RECIPES.map((r) => [r.id, 8])), {})
+    render(<Shopping list={list} done={{}} onDone={() => undefined} />)
+    const sums = [...document.querySelectorAll('.aisle h3 span')].map((s) => Number(s.textContent!.replace(',', '.').replace(/[^0-9.]/g, '') || 0))
+    expect(sums.length).toBeGreaterThan(2)
+    expect(sums.reduce((a, b) => a + b, 0)).toBeCloseTo(list.reduce((sum, b) => sum + b.cost, 0))
+  })
   it('sépare ce qui est déjà là, ce qui n’a pas de prix et ce qui est introuvable', () => {
     const sold = INGREDIENTS.find((i) => i.pack)!
     const buy = (more: Partial<Buy>, item = {}): Buy => ({ ingredient: { ...sold, ...item }, need: 5, stock: 0, missing: 5, packs: 1, cost: 2, ...more })

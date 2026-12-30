@@ -35,7 +35,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
             if (rows.length === 0) return null
             return (
               <div className="aisle" key={aisle}>
-                <h3>{aisle}</h3>
+                <h3>{aisle} <span>{rows.some((b) => b.ingredient.pack) ? euros(totalOf(rows)) : '—'}</span></h3>
                 <ul>
                   {rows.map((b) => {
                     const { id } = b.ingredient
