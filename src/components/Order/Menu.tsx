@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import PartyStats, { Achievements, Personal } from '@/components/Stats'
+import Loading from '@/components/ui/Loading'
 import Oops from '@/components/ui/Oops'
 import Tabs from '@/components/ui/Tabs'
 import { GUEST_VIEWS, HELPED, MAX_ORDERS, MILK, RECIPES, SOFT_ONLY } from '@/constants'
@@ -33,7 +34,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const myRatings = (ratings ?? []).filter((r) => r.uid === uid)
   const [feat, clearFeat] = useFeat(all, myRatings, Boolean(party && ratings))
 
-  if (!party) return <main><p>Chargement…</p>{problem && <Oops text={problem} />}</main>
+  if (!party) return <main><Loading text="Chargement…" />{problem && <Oops text={problem} />}</main>
 
   // Pour soi, ou pour qui n'a pas de téléphone : chacun sa commande en cours.
   const target = other ? { uid: other, name: other, orders: numbered(other, helped) } : { uid, name: guest.name, orders: numbered(guest.name, all) }

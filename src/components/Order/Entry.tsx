@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Keypad from '@/components/ui/Keypad'
+import Loading from '@/components/ui/Loading'
 import { CODE_SIZE, PHONE_NAMES } from '@/constants'
 import { codeFrom } from './helpers'
 import type { EntryProps } from './types'
@@ -10,7 +11,7 @@ export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
   const [code, setCode] = useState(codeFrom(guest.code))
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
-  // L'écran reste là jusqu'à la carte : revenir au code pendant la connexion ferait croire à un refus.
+  // L'attente reste là jusqu'à la carte : revenir au code pendant la connexion ferait croire à un refus.
   const confirm = async () => {
     setBusy(true)
     if (await onEnter({ name, code })) return
@@ -18,14 +19,15 @@ export const Entry = ({ guest, problem, onEnter }: EntryProps) => {
     setAsking(false)
   }
 
+  if (busy) return <main className="entry"><Loading text="Connexion…" /></main>
   if (asking)
     return (
       <main className="entry">
         <h1>Tu es {name} ?</h1>
         <p>Tes commandes seront à ce nom.</p>
         <p className="buttons">
-          <button type="button" className="action main" disabled={busy} onClick={confirm}>{busy ? 'Connexion…' : 'Confirmer'}</button>
-          <button type="button" className="action" disabled={busy} onClick={() => setAsking(false)}>Corriger</button>
+          <button type="button" className="action main" onClick={confirm}>Confirmer</button>
+          <button type="button" className="action" onClick={() => setAsking(false)}>Corriger</button>
         </p>
       </main>
     )

@@ -35,7 +35,7 @@ describe('entrée', () => {
     for (const n of ['Ellanou', 'Cyrielou', 'Charlinou', 'Alicianou']) expect(screen.queryByRole('button', { name: n })).toBeNull()
     expect(text()).toContain('Tu es Manou ?')
     click('Confirmer')
-    expect(button('Connexion…').hasAttribute('disabled')).toBe(true)
+    expect(screen.getByRole('status').textContent).toBe('Connexion…')
     await screen.findByRole('heading', { name: 'Manou' })
     expect(JSON.parse(localStorage.getItem(STORAGE.guest)!)).toEqual({ name: 'Manou', code: '1234' })
     expect(fake.get('members/moi')).toEqual({ code: '1234', name: 'Manou' })
@@ -302,13 +302,13 @@ describe('réseau coupé', () => {
 })
 
 describe('commander pour qui n’a pas de téléphone', () => {
-  it('n’a qu’un verre de lait pour Alicianou, le reste en gris sans un mot', async () => {
+  it('n’a qu’un biberon de lait pour Alicianou, le reste en gris sans un mot', async () => {
     await enter()
     click('Alicianou')
     const cards = [...document.querySelectorAll('.drink')].filter((c) => c.id !== 'lait')
     expect(cards).toHaveLength(RECIPES.length)
     expect(cards.every((c) => !c.classList.contains('refused') && c.querySelector('button')!.disabled && c.querySelector('button')!.textContent === 'Commander')).toBe(true)
-    click('Commander', article('Verre de lait'))
+    click('Commander', article('Biberon de lait'))
     await waitFor(() => expect(fake.get('orders/Alicianou_1')).toMatchObject({ name: 'Alicianou', cocktail: 'lait' }))
     expect(document.querySelector('#lait')).toBeNull()
   })

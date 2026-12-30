@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Loading from '@/components/ui/Loading'
 import { reasonOf, watchOrders } from '@/helpers/orders'
 import type { Order } from '@/types'
 import { Stats } from './Stats'
@@ -11,5 +12,5 @@ export const PartyStats = ({ shown, ratings, onError }: PartyStatsProps) => {
     // La première réponse vient du téléphone, incomplète : le classement serait faux un instant.
     if (shown) return watchOrders((list, complete) => setOrders((old) => (complete ? list : old)), (e) => onError(reasonOf(e)))
   }, [shown])
-  return orders ? <Stats orders={orders} ratings={ratings} /> : <section className="bilan"><p>Chargement…</p></section>
+  return orders ? <Stats orders={orders} ratings={ratings} /> : <section className="bilan"><Loading text="Chargement…" /></section>
 }

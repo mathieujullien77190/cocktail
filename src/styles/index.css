@@ -226,3 +226,23 @@ button.popup { width: 100%; font: inherit; color: inherit; border: 0; border-rad
   .take .pick + .pick { padding-top: 4px; }
   .take .pick button { min-height: 28px; font-size: .8rem; line-height: 1.05; }
 }
+
+/* Attente : le shaker secoue, se penche, verse, et le verre se remplit. */
+.loading { display: grid; place-items: center; align-content: center; gap: 14px; min-height: 60dvh; animation: appear .3s .15s both; }
+.bilan .loading { min-height: 240px; }
+.loading svg { width: 150px; overflow: visible; }
+.loading p { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--accent); animation: glow 1.6s ease-in-out infinite; }
+.loading .steel { fill: #c9d2d0; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.loading .cube { fill: #fff; fill-opacity: .4; stroke: #fff; stroke-opacity: .85; stroke-width: 1.2; }
+.loading .shaker { animation: shake 3.6s ease-in-out infinite; }
+.loading .cap { animation: cap 3.6s infinite; }
+.loading .stream { transform-origin: 84px 62px; animation: stream 3.6s linear infinite; }
+.loading .poured { animation: fill 3.6s linear infinite; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes glow { 50% { opacity: .45; } }
+@keyframes shake { 0%, 44%, 92%, 100% { transform: none; } 3% { transform: translateY(3px) rotate(-6deg); } 6% { transform: translateY(-9px) rotate(6deg); } 9% { transform: translateY(3px) rotate(-6deg); } 12% { transform: translateY(-9px) rotate(6deg); } 15% { transform: translateY(3px) rotate(-6deg); } 18% { transform: translateY(-9px) rotate(6deg); } 21% { transform: translateY(3px) rotate(-6deg); } 24% { transform: translateY(-9px) rotate(6deg); } 27% { transform: translateY(3px) rotate(-6deg); } 30% { transform: translateY(-9px) rotate(6deg); } 33% { transform: translateY(3px) rotate(-6deg); } 36% { transform: translateY(-9px) rotate(6deg); } 39% { transform: translateY(3px) rotate(-6deg); } 54%, 82% { transform: rotate(115deg); } }
+@keyframes cap { 0%, 44%, 94%, 100% { opacity: 1; } 47%, 90% { opacity: 0; } }
+@keyframes stream { 0%, 54% { transform: scaleY(0); opacity: 1; } 58%, 79% { transform: scaleY(1); opacity: 1; } 82%, 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes fill { 0%, 57% { transform: translateY(62px); opacity: 1; } 81%, 94% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+/* Animations coupées sur le téléphone : l'image reste, verre plein. */
+@media (prefers-reduced-motion: reduce) { .loading, .loading * { animation: none; } .loading .stream { display: none; } }

@@ -104,7 +104,7 @@ export const RECIPES: Recipe[] = [
     garnish: 'Une rondelle de citron vert.',
   },
   {
-    id: 'planteur', name: 'Planteur', prep: 3, kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+    id: 'planteur', name: 'Planteur', prep: 3, kind: 'Long drink', glass: 'Tumbler', shape: 'hurricane', method: 'Directement au verre',
     extra: true,
     ice: { shaker: 0, glass: 5 },
     lines: [{ id: 'rum', amount: 5 }, { id: 'orange', amount: 6 }, { id: 'pineappleJuice', amount: 6 }, { id: 'lime', amount: 1 }, { id: 'grenadine', amount: 1 }, { id: 'mint', amount: 1, garnish: true }],
@@ -144,9 +144,9 @@ export const RECIPES: Recipe[] = [
 
 /** Pour qui n'a droit à rien d'autre (`MILK_ONLY`) : hors de la carte, des courses et du décompte. */
 export const MILK: Recipe = {
-  id: 'lait', name: 'Verre de lait', prep: 1, kind: 'Sans alcool', glass: 'Tumbler', shape: 'tumbler', method: 'Directement au verre',
+  id: 'lait', name: 'Biberon de lait', prep: 1, kind: 'Sans alcool', glass: 'Biberon', shape: 'bottle', method: 'Au biberon',
   teaser: 'Du lait',
   ice: { shaker: 0, glass: 0 },
   lines: [],
-  steps: ['Verse le lait dans le verre.'],
+  steps: ['Verse le lait dans le biberon.'],
 }

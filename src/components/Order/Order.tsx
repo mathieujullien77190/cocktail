@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Loading from '@/components/ui/Loading'
 import Oops from '@/components/ui/Oops'
 import { PHONE_NAMES, STORAGE } from '@/constants'
 import { enter, leaveParty } from '@/helpers/orders'
@@ -23,7 +24,7 @@ export const Order = () => {
     if (linked && linked !== guest.code) setGuest({ ...guest, code: linked })
   }, [])
 
-  if (user === undefined || (inside && linked && guest.code === '')) return <main><p>Connexion…</p></main>
+  if (user === undefined || (inside && linked && guest.code === '')) return <main><Loading text="Connexion…" /></main>
   if (user && inside)
     return <Menu uid={user.uid} guest={guest} onLeave={(why) => { setProblem(why); setInside(false) }}
       onLogout={() => {

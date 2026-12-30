@@ -47,7 +47,7 @@ assert.deepEqual(listed('function milkOnly()'), MILK_ONLY, 'pseudos sans cocktai
 assert.deepEqual(listed('function softOnly()'), SOFT_ONLY, 'pseudos sans alcool des règles')
 assert(RECIPES.every((r) => standardDrinks(r) > 0 || !r.lines.some((l) => l.id === 'egg')), 'œuf cru dans un cocktail sans alcool')
 
-assert(!RECIPES.includes(MILK) && !isForbidden('Alicianou', MILK) && isForbidden('Titi', MILK) && rules.includes(`data().cocktail == '${MILK.id}'`), 'verre de lait')
+assert(!RECIPES.includes(MILK) && !isForbidden('Alicianou', MILK) && isForbidden('Titi', MILK) && rules.includes(`data().cocktail == '${MILK.id}'`), 'biberon de lait')
 assert(RECIPES.every((r) => isForbidden('Alicianou', r)), 'que du lait')
 
 // Bilan : seuls les verres servis comptent.

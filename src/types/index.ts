@@ -26,8 +26,8 @@ export type Ingredient = {
 
 export type Line = { id: string; amount: number; /** Texte du livre, quand il ne donne pas une vraie mesure. */ text?: string; garnish?: boolean }
 
-/** `bowl` : saladier à punch avec sa louche, pour le dessin seulement. */
-export type Shape = 'tumbler' | 'martini' | 'flute' | 'bowl'
+/** `hurricane` : verre en courbes, et `bowl` : saladier à punch avec sa louche, pour le dessin seulement. `bottle` : biberon. */
+export type Shape = 'tumbler' | 'martini' | 'flute' | 'hurricane' | 'bowl' | 'bottle'
 
 /** Dessin de la boisson dans son verre. */
 export type Look = { /** Du haut vers le bas, deux couleurs au moins. */ fill: string[]; foam?: string; ice?: 'cubes' | 'crushed'; bubbles?: true; deco: ('mint' | 'orange' | 'celery' | 'raspberry' | 'lime' | 'limeSlice' | 'lemonSlice' | 'nutmeg' | 'salt')[] }

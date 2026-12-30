@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Loading from '@/components/ui/Loading'
 import Oops from '@/components/ui/Oops'
 import { enter, reasonOf, watchOrders, watchReader, watchVisits } from '@/helpers/orders'
 import { useUser } from '@/helpers/useUser'
@@ -30,7 +31,7 @@ export const Logs = () => {
 
   if (problem) return <main><Oops text={problem} /></main>
   if (uid && reader === false) return <Lock uid={uid} />
-  if (!visits || !orders) return <main><p>Chargement…</p></main>
+  if (!visits || !orders) return <main><Loading text="Chargement…" /></main>
   return (
     <main>
       <h1>Journal</h1>

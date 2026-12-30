@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Loading from '@/components/ui/Loading'
 import Oops from '@/components/ui/Oops'
 import Tabs from '@/components/ui/Tabs'
 import { HOST_VIEWS, STORAGE } from '@/constants'
@@ -50,7 +51,7 @@ export const Host = () => {
   }, [todo])
 
   if (host === false && uid) return <Password uid={uid} />
-  if (!uid || !host || party === undefined || !orders) return <main><p>Chargement…</p>{problem && <Oops text={problem} />}</main>
+  if (!uid || !host || party === undefined || !orders) return <main><Loading text="Chargement…" />{problem && <Oops text={problem} />}</main>
 
   return (
     <main className="host" data-view={view}>

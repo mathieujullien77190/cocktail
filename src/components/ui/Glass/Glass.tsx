@@ -1,13 +1,14 @@
 import { Deco } from './Deco'
 import type { GlassProps } from './types'
 
-const OUTLINE = { tumbler: 'M18 8 L24 112 Q24 116 28 116 H72 Q76 116 76 112 L82 8', martini: 'M6 14 L50 66 L94 14 Z', flute: 'M32 6 L42 74 Q50 82 58 74 L68 6', bowl: 'M4 40 Q8 96 50 98 Q92 96 96 40' }
-const INSIDE = { tumbler: { d: 'M20 26 L25 111 Q25 114 28 114 H72 Q75 114 75 111 L80 26 Z', top: 26, bottom: 114, foam: 9 }, martini: { d: 'M16 24 L50 63 L84 24 Z', top: 24, bottom: 63, foam: 6 }, flute: { d: 'M35 16 L44 73 Q50 79 56 73 L65 16 Z', top: 16, bottom: 77, foam: 5 }, bowl: { d: 'M7 54 Q14 94 50 95 Q86 94 93 54 Z', top: 54, bottom: 95, foam: 5 } }
-const RIM = { tumbler: 80, martini: 85, flute: 67, bowl: 84 }
+const OUTLINE = { tumbler: 'M18 8 L24 112 Q24 116 28 116 H72 Q76 116 76 112 L82 8', martini: 'M6 14 L50 66 L94 14 Z', flute: 'M32 6 L42 74 Q50 82 58 74 L68 6', hurricane: 'M26 6 Q20 40 34 60 Q40 70 36 80 Q34 97 50 98 Q66 97 64 80 Q60 70 66 60 Q80 40 74 6', bowl: 'M4 40 Q8 96 50 98 Q92 96 96 40', bottle: 'M30 41 Q22 47 22 57 V108 Q22 116 30 116 H70 Q78 116 78 108 V57 Q78 47 70 41' }
+const INSIDE = { tumbler: { d: 'M20 26 L25 111 Q25 114 28 114 H72 Q75 114 75 111 L80 26 Z', top: 26, bottom: 114, foam: 9 }, martini: { d: 'M16 24 L50 63 L84 24 Z', top: 24, bottom: 63, foam: 6 }, flute: { d: 'M35 16 L44 73 Q50 79 56 73 L65 16 Z', top: 16, bottom: 77, foam: 5 }, hurricane: { d: 'M26 24 Q25 45 36 59 Q42.5 70 38.5 81 Q37 95 50 95.5 Q63 95 61.5 81 Q57.5 70 64 59 Q75 45 74 24 Z', top: 24, bottom: 96, foam: 6 }, bowl: { d: 'M7 54 Q14 94 50 95 Q86 94 93 54 Z', top: 54, bottom: 95, foam: 5 }, bottle: { d: 'M24 60 H76 V107 Q76 114 69 114 H31 Q24 114 24 107 Z', top: 60, bottom: 114, foam: 5 } }
+const RIM = { tumbler: 80, martini: 85, flute: 67, hurricane: 74, bowl: 84, bottle: 78 }
 /** Hauteur du bord. */
-const EDGE = { tumbler: 8, martini: 8, flute: 8, bowl: 42 }
+const EDGE = { tumbler: 8, martini: 8, flute: 8, hurricane: 8, bowl: 42, bottle: 41 }
 
 const CUBES = [[30, 24, -12], [53, 20, 14], [40, 45, 22], [58, 50, -8], [30, 64, 8]]
+const CURVED_CUBES = [[32, 24, -12], [51, 22, 14], [42, 42, 22]]
 const BOWL_CUBES = [[20, 52, -12], [43, 50, 14], [32, 68, 22], [58, 66, -8]]
 /** Glace pilée : un petit tas qui dépasse de la boisson. */
 const CRUSHED = [[24, 24, 10], [32, 26, 40], [41, 24, 5], [50, 27, 30], [59, 24, 60], [68, 25, 15], [28, 17, 55], [37, 16, 20], [46, 17, 70], [55, 16, 35], [64, 17, 5], [41, 9, 45], [51, 9, 12], [33, 34, 25], [47, 36, 50], [62, 34, 10]]
@@ -29,12 +30,20 @@ export const Glass = ({ shape, look: { fill, foam, ice, bubbles, deco }, id }: G
         {foam && <rect y={top} width="100" height={thick} fill={foam} />}
       </g>
       {ice === 'crushed' && CRUSHED.map(([x, y, turn]) => <rect key={`${x}-${y}`} x={x} y={y} width="9" height="8" rx="2" transform={`rotate(${turn} ${x + 4} ${y + 4})`} fill="#fff" fillOpacity=".8" stroke="#d9c98f" strokeWidth=".7" />)}
-      {ice === 'cubes' && (shape === 'bowl' ? BOWL_CUBES : CUBES).map(([x, y, turn]) => <rect key={`${x}-${y}`} x={x} y={y} width="17" height="17" rx="3" transform={`rotate(${turn} ${x + 8} ${y + 8})`} fill="#fff" fillOpacity=".32" stroke="#fff" strokeOpacity=".75" strokeWidth="1.3" />)}
+      {ice === 'cubes' && (shape === 'bowl' ? BOWL_CUBES : shape === 'hurricane' ? CURVED_CUBES : CUBES).map(([x, y, turn]) => <rect key={`${x}-${y}`} x={x} y={y} width="17" height="17" rx="3" transform={`rotate(${turn} ${x + 8} ${y + 8})`} fill="#fff" fillOpacity=".32" stroke="#fff" strokeOpacity=".75" strokeWidth="1.3" />)}
       {shape === 'bowl' && <path d="M60 70 L80 2 Q83 -8 90 -4" stroke="#8d9896" strokeWidth="5" strokeLinecap="round" fill="none" />}
       <path className="outline" d={OUTLINE[shape]} />
       {shape === 'flute' && <path className="outline" d="M50 79 V114 M34 116 H66" />}
+      {shape === 'hurricane' && <path className="outline" d="M50 98 V112 M32 116 H68" />}
       {shape === 'martini' && <path className="outline" d="M50 66 V114 M30 116 H70" />}
       {shape === 'bowl' && <path className="outline" d="M50 98 V108 M28 112 Q50 104 72 112 Z" />}
+      {shape === 'bottle' && (
+        <g className="outline">
+          <path d="M37 28 Q38 19 44 15 Q43 1 50 1 Q57 1 56 15 Q62 19 63 28 Z" style={{ fill: '#f0c9a0' }} />
+          <rect x="26" y="28" width="48" height="13" rx="4" style={{ fill: '#5fa8d3' }} />
+          <path d="M66 70 H76 M70 81 H76 M66 92 H76 M70 103 H76" strokeWidth="2" />
+        </g>
+      )}
       <Deco names={deco} edge={EDGE[shape]} top={ice === 'crushed' ? top - 10 : top} rim={RIM[shape]} />
     </svg>
   )
