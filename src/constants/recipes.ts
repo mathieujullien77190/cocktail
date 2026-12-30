@@ -129,7 +129,7 @@ export const RECIPES: Recipe[] = [
     garnish: 'Une rondelle de citron jaune.',
   },
   {
-    id: 'fish-house-punch', name: 'Fish House Punch', prep: 3, kind: 'Long drink', glass: 'Tumbler', shape: 'tumbler', method: 'Shaker',
+    id: 'fish-house-punch', name: 'Fish House Punch', prep: 3, kind: 'Long drink', glass: 'Tumbler', shape: 'bowl', method: 'Shaker',
     bonus: true, teaser: 'Un bon vieux punch américain',
     start: { glasses: 8, why: 'il faudra acheter une autre bouteille de cognac' },
     ice: { shaker: 6, glass: 5 },

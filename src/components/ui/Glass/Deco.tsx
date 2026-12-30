@@ -15,13 +15,13 @@ const Slice = ({ x, y, r, skin, flesh }: { x: number; y: number; r: number; skin
 )
 
 /** Déco de la recette : `behind` dessine ce qui passe derrière la boisson. */
-export const Deco = ({ names, behind, top, rim }: DecoProps) => {
+export const Deco = ({ names, behind, top, rim, edge }: DecoProps) => {
   const has = (name: DecoProps['names'][number]) => names.includes(name)
   if (behind) return has('celery') ? <path d="M58 60 L62 -10 M62 -4 L54 -14 M62 -4 L70 -15" stroke="#8cc63f" strokeWidth="7" strokeLinecap="round" fill="none" /> : null
   return (
     <>
       {has('lime') && <><Slice x={40} y={92} r={11} skin="#6fa52c" flesh="#d5e88a" /><Slice x={62} y={80} r={10} skin="#6fa52c" flesh="#d5e88a" /></>}
-      {RIM_FRUITS.map(({ name, skin, flesh }) => has(name) && <Slice key={name} x={rim} y={8} r={14} skin={skin} flesh={flesh} />)}
+      {RIM_FRUITS.map(({ name, skin, flesh }) => has(name) && <Slice key={name} x={rim} y={edge} r={14} skin={skin} flesh={flesh} />)}
       {has('mint') && <g transform={`translate(38 ${top})`}>{LEAVES.map(([x, y, turn]) => <ellipse key={turn} cx={x} cy={y} rx="5" ry="9" transform={`rotate(${turn} ${x} ${y})`} fill="#3f9a45" stroke="#26702f" strokeWidth="1" />)}</g>}
       {has('raspberry') && [58, 69].map((x) => (
         <g key={x} transform={`translate(${x} ${top - 3})`} fill="#d3213f" stroke="#a01230" strokeWidth=".7">
