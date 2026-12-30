@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { pileOf } from '@/components/ui/IcePile/helpers'
 import { AT_HOME, BAR, INGREDIENTS, MILK, NAMES, RECIPES, searchUrl, SLACK, START_GLASSES } from '@/constants'
 import { achievementsOf } from '@/helpers/achievements'
 import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
@@ -67,6 +68,14 @@ describe('recettes et courses', () => {
     for (const r of RECIPES) {
       const crushed = /glace,? pilée/.test([r.glass, ...r.steps].join(' '))
       expect([r.id, LOOKS[r.id].ice]).toEqual([r.id, r.ice.glass === 0 ? undefined : crushed ? 'crushed' : 'cubes'])
+    }
+  })
+  it('empile autant de glaçons que demandé, sans déborder derrière la page', () => {
+    for (const count of [0, 1, 12, 300, 1500]) {
+      const { cubes, height, size } = pileOf(count)
+      expect(cubes).toHaveLength(count)
+      expect(height).toBeLessThan(170)
+      expect(cubes.every((c) => c.x > -size && c.x < 100 && c.y <= height)).toBe(true)
     }
   })
   it('garde des constantes cohérentes', () => {

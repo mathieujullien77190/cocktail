@@ -7,12 +7,14 @@ const plural = (n: number, word: string): string => `${decimal(n)} ${word}${n >=
 const minutes = (ms: number): string => (ms < 60_000 ? `${Math.round(ms / 1000)} s` : minutesText(Math.round(ms / 60_000)))
 const clock = (at: number): string => new Date(at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
 
+const saved = (s: Stats): string => `Ici : ${euros(s.cost)}. Économisé : ${euros(s.bar - s.cost)}, mais payé : 0 €, car tout est gratos`
+
 /** Les chiffres du bilan, avec leur comparaison. */
 export const factsOf = (s: Stats): Fact[] => {
   const kilos = (s.cubes * FUN.cubeGrams) / 1000
   const facts: Fact[] = [
     { value: glassWord(s.glasses), label: `servis à ${plural(s.guests, 'personne')}` },
-    { value: euros(s.bar), label: 'au bar, à peu près', joke: `Ici : ${euros(s.cost)}. Économisé : ${euros(s.bar - s.cost)}` },
+    { value: euros(s.bar), label: 'au bar, à peu près', joke: saved(s) },
     { value: `${decimal(s.litres)} l`, label: 'de liquide versé' },
     { value: plural(s.cubes, 'glaçon'), label: `≈ ${decimal(kilos)} kg de glace` },
   ]
@@ -29,7 +31,7 @@ export const personalFacts = (s: Stats): Fact[] => {
   const facts: Fact[] = [
     { value: glassWord(s.glasses), label: 'servis' },
     { value: `${s.ranking.length} sur ${RECIPES.length}`, label: 'cocktails de la carte goûtés' },
-    { value: euros(s.bar), label: 'au bar, à peu près', joke: `Ici : ${euros(s.cost)}. Économisé : ${euros(s.bar - s.cost)}` },
+    { value: euros(s.bar), label: 'au bar, à peu près', joke: saved(s) },
     { value: `${decimal(s.litres * 100)} cl`, label: 'de liquide, en tout' },
     { value: plural(s.cubes, 'glaçon'), label: 'utilisés' },
   ]

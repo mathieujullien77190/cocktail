@@ -465,6 +465,8 @@ describe('stats', () => {
     const people = (await screen.findByRole('heading', { name: 'Classement des invités' })).nextElementSibling!
     expect([...people.children].map((li) => li.textContent)).toEqual(['1Manou2 verres', '2Titi1 verre'])
     expect([...people.closest('section')!.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['En chiffres', 'Classement des invités', 'Les mieux notés', 'Classement des cocktails'])
+    // Autant de glaçons dessinés que comptés.
+    expect(document.querySelectorAll('.ice-pile rect')).toHaveLength(Number(document.querySelector('.ice-count b')!.textContent))
     expect(text()).toContain('Rhum')
     expect(document.querySelector('.bilan [role=note]')).toBeNull()
     for (const gone of ['Bouteilles vidées', 'par personne en moyenne', 'Copier le bilan', 'Estimations']) expect(text()).not.toContain(gone)

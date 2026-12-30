@@ -1,3 +1,4 @@
+import IcePile from '@/components/ui/IcePile'
 import { decimal, glassWord } from '@/helpers/format'
 import { leaderboard, recipeOf, scoresOf, statsOf } from '@/helpers/stats'
 import { factsOf } from './helpers'
@@ -31,6 +32,9 @@ export const Stats = ({ orders, ratings }: StatsProps) => {
           <li key={recipe.id}><span>{recipe.name}</span><meter min={0} max={most} value={count} aria-label={recipe.name} /><b>{count}</b></li>
         ))}
       </ol>
+
+      <p className="ice-count"><b>{stats.cubes}</b> glaçons pour la soirée</p>
+      <IcePile count={stats.cubes} />
     </section>
   )
 }
