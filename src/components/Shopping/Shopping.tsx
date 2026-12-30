@@ -9,7 +9,7 @@ import type { ShoppingProps } from './types'
 export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
   const [copied, setCopied] = useState('')
   const toBuy = list.filter((b) => b.missing > 1e-6)
-  const ready = list.filter((b) => b.missing <= 1e-6)
+  const ready = list.filter((b) => b.missing <= 1e-6 && !b.ingredient.homeOnly)
   const left = toBuy.filter((b) => !isTaken(b, done))
   const sold = toBuy.filter((b) => b.ingredient.pack)
   const taken = sold.filter((b) => isTaken(b, done)).length
@@ -31,7 +31,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
             <progress max={sold.length} value={taken} aria-label="Avancement des courses" />
           </div>
           {AISLES.map((aisle) => {
-            const rows = toBuy.filter((b) => b.ingredient.aisle === aisle)
+            const rows = list.filter((b) => b.ingredient.aisle === aisle && (b.missing > 1e-6 || b.ingredient.homeOnly))
             if (rows.length === 0) return null
             return (
               <div className="aisle" key={aisle}>
@@ -39,7 +39,7 @@ export const Shopping = ({ list, done, onDone }: ShoppingProps) => {
                 <ul>
                   {rows.map((b) => {
                     const { id } = b.ingredient
-                    const on = isTaken(b, done)
+                    const on = !b.ingredient.homeOnly && isTaken(b, done)
                     return <Row key={id} buy={b} taken={on} onToggle={() => onDone(on ? without(done, id) : { ...done, [id]: Math.max(1, b.packs) })} />
                   })}
                 </ul>

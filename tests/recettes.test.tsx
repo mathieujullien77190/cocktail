@@ -80,6 +80,14 @@ describe('courses', () => {
     expect(text()).toContain('1 × Bombay Sapphire, 70 clil en faut 56 cl, on a déjà 35 cl')
     expect(text().match(/on a déjà/g)).toHaveLength(1)
   })
+  it('montre à zéro, sans coche, ce qu’on ne rachète pas', () => {
+    render(<Shopping list={shoppingOf({ caipirinha: 5 }, { cachaca: 25 })} done={{}} onDone={() => undefined} />)
+    const row = screen.getByText('Cachaça').closest('li')!
+    expect(row.textContent).toContain('0 × Aguacana, 70 clil en faut 25 cl, on a déjà 25 cl')
+    expect(within(row).queryByRole('checkbox')).toBeNull()
+    expect(text()).toContain('0 / 2 pris')
+    expect(text()).not.toContain('Déjà assez')
+  })
   it('sépare ce qui est déjà là, ce qui n’a pas de prix et ce qui est introuvable', () => {
     const sold = INGREDIENTS.find((i) => i.pack)!
     const buy = (more: Partial<Buy>, item = {}): Buy => ({ ingredient: { ...sold, ...item }, need: 5, stock: 0, missing: 5, packs: 1, cost: 2, ...more })
