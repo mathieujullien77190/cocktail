@@ -4,7 +4,7 @@ import Popup from '@/components/ui/Popup'
 import { inviteUrl } from './helpers'
 import type { HeaderProps } from './types'
 
-/** Toujours en haut : un bouton qui montre le carré à scanner, et la croix. */
+/** En haut du Board : un bouton qui montre le carré à scanner, et la croix. */
 export const Header = ({ onLogout }: HeaderProps) => {
   const [showing, setShowing] = useState(false)
   const [leaving, setLeaving] = useState(false)

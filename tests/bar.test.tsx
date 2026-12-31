@@ -78,6 +78,14 @@ describe('soirée', () => {
     fireEvent.keyDown(button('Fermer le carré'), { key: 'Escape' })
     expect(document.querySelector('.popup')).toBeNull()
   })
+  it('n’a pas d’en-tête dans Commander', async () => {
+    await open()
+    click('Commander')
+    expect(screen.queryByRole('button', { name: 'Carré à scanner' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Bar' })).toBeNull()
+    click('Board')
+    expect(button('Carré à scanner')).toBeTruthy()
+  })
   it('retient son réseau pour le journal, sans son adresse', async () => {
     placed('203.0.113.7')
     await open()
@@ -139,6 +147,7 @@ describe('commandes', () => {
     click('Prendre', row('Thibou'))
     await screen.findByText('En préparation (1)')
     expect(row('Thibou').querySelector('details')!.open).toBe(true)
+    expect(row('Thibou').querySelector('details .glass')).not.toBeNull()
     fireEvent.click(within(row('Thibou')).getByLabelText('Annuler : En préparation'))
     await waitFor(() => expect(statusOf('a_1')).toBe('todo'))
     click('Prendre', row('Thibou'))

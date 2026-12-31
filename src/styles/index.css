@@ -113,6 +113,8 @@ a.action { display: inline-flex; align-items: center; min-height: 40px; color: i
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .for { align-items: center; }
 .queue details { flex-basis: 100%; }
+.serve { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 14px; }
+.serve .glass { width: 74px; }
 summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .qr svg { display: block; width: min(260px, 100%); height: auto; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
@@ -151,9 +153,7 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 [data-view='bilan'] :is(.commandes, .cocktails, .take), [data-view='commandes'] :is(.bilan, .cocktails, .take), [data-view='prise'] :is(.commandes, .bilan), [data-view='cocktails'] :is(.bilan, .commandes) { display: none; }
 main { padding: 14px 14px calc(90px + env(safe-area-inset-bottom)); }
 main:is(.order, .host) { padding-top: 0; }
-main[data-view='prise'] { padding-block: 0 calc(68px + env(safe-area-inset-bottom)); }
-[data-view='prise'] .pseudo { padding-block: 0; margin-bottom: 4px; }
-[data-view='prise'] .pseudo .action { min-height: 40px; padding-block: 0; }
+main[data-view='prise'] { padding-block: 8px calc(68px + env(safe-area-inset-bottom)); }
 .take .who-for { grid-template-columns: repeat(4, 1fr); }
 /* Tout l'écran « Commander » sans défiler : les boutons suivent la hauteur du téléphone. */
 .take .pick { margin-bottom: 8px; }

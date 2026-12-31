@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import Glass from '@/components/ui/Glass'
 import Warning from '@/components/ui/Warning'
 import { BAR_UID, HELPED, ORDER_STATUS } from '@/constants'
+import { LOOKS } from '@/constants/looks'
 import { ingredientOf } from '@/helpers/calc'
 import { iceText, quantity } from '@/helpers/format'
 import { block, reasonOf, removeOrder, setStatus } from '@/helpers/orders'
@@ -34,7 +36,10 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
         <details open={order.status === 'taken'}>
           <summary>Recette</summary>
           {recipe && <>
-          <p>{recipe.glass}. Glaçons : {iceText(recipe.ice)}.</p>
+          <div className="serve">
+            <Glass shape={recipe.shape} look={LOOKS[recipe.id]} id={order.id} />
+            <p>{recipe.glass}. Glaçons : {iceText(recipe.ice)}.</p>
+          </div>
           <ul>{recipe.lines.map((l) => <li key={l.id}>{l.text ?? quantity(l.amount, ingredientOf(l.id).unit)} · {ingredientOf(l.id).name}</li>)}</ul>
           <ol>{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           {recipe.garnish && <p>Déco : {recipe.garnish}</p>}
