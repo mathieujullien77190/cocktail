@@ -23,7 +23,10 @@ beforeEach(() => fake.seed('parties/1234', { open: true, at: Date.now() }))
 describe('commandes désactivées', () => {
   it('ne montre que le pseudo et la carte, et suit ce que dit le bar', async () => {
     await enter()
+    const toBar = () => screen.getByRole('link', { name: 'Bar' }).getAttribute('href')
+    expect(toBar()).toBe('./hote.html')
     await change(() => fake.seed('parties/1234', { open: true, at: Date.now(), menu: true, out: ['daiquiri'] }))
+    expect(toBar()).toBe('./hote.html')
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['✕', 'Avec alcool', 'Sans alcool'])
     const seen = () => screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(article('Fish House Punch').textContent).toContain('Servi après minuit')

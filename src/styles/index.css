@@ -145,7 +145,7 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 .ranking meter { width: 100%; }
 .pseudo { position: sticky; top: 0; z-index: 3; margin: 0 -14px; display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; background: var(--band); border-bottom: 1px solid var(--line); }
 .pseudo h1 { font-size: 1.5rem; }
-.pseudo > .invite { margin-left: auto; margin-right: 8px; }
+.pseudo > :is(.invite, .to-bar) { margin-left: auto; margin-right: 8px; }
 .visits { padding: 0; list-style: none; }
 .visits li { display: grid; grid-template-columns: 52px 1fr; gap: 0 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .visits small { grid-column: 2; color: var(--muted); }
