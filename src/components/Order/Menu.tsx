@@ -10,8 +10,10 @@ import { isForbidden, onlyMilk } from '@/helpers/refusal'
 import { recipeOf, scoresOf } from '@/helpers/stats'
 import { waitFor } from '@/helpers/wait'
 import type { Order } from '@/types'
+import { Card } from './Card'
 import { Drink } from './Drink'
 import { Mine } from './Mine'
+import { Name } from './Name'
 import { SECTIONS } from './sections'
 import { Skip } from './Skip'
 import type { MenuProps } from './types'
@@ -32,6 +34,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
   const [feat, clearFeat] = useFeat(all, myRatings, Boolean(party && ratings))
 
   if (!party) return <main><Loading text="Chargement…" />{problem && <Oops text={problem} />}</main>
+  if (party.menu) return <Card party={party} guest={guest} onLogout={onLogout} />
 
   // Pour soi, ou pour qui n'a pas de téléphone : chacun sa commande en cours.
   const target = other ? { uid: other, name: other, orders: numbered(other, helped) } : { uid, name: guest.name, orders: numbered(guest.name, all) }
@@ -68,10 +71,7 @@ export const Menu = ({ uid, guest, onLeave, onLogout }: MenuProps) => {
 
   return (
     <main className="order" data-view={view}>
-      <div className="pseudo">
-        <h1>{guest.name}</h1>
-        <button type="button" className="action" aria-label="Me déconnecter" onClick={onLogout}>✕</button>
-      </div>
+      <Name guest={guest} onLogout={onLogout} />
       <header className="top">
         {!live && <p role="status" className="problem">Pas de réseau : ta commande partira quand il revient. Laisse la page ouverte.</p>}
         {!open && <p role="status" className="problem">La soirée est fermée : plus de commandes.</p>}

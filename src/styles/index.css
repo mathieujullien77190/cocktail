@@ -165,7 +165,6 @@ summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
 [data-view='bilan'] :is(.commandes, .cocktails, .take), [data-view='commandes'] :is(.bilan, .cocktails, .take), [data-view='prise'] :is(.commandes, .bilan), [data-view='cocktails'] :is(.bilan, .commandes) { display: none; }
 main { padding: 14px 14px calc(90px + env(safe-area-inset-bottom)); }
 main:is(.order, .host) { padding-top: 0; }
-.alone .cocktails h2 { grid-column: 1 / -1; margin-top: 0; }
 main[data-view='prise'] { padding-block: 8px calc(68px + env(safe-area-inset-bottom)); }
 .take .who-for { grid-template-columns: repeat(4, 1fr); }
 /* Tout l'écran « Commander » sans défiler : les boutons suivent la hauteur du téléphone. */

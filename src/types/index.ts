@@ -56,6 +56,8 @@ export type Recipe = {
   prep: number
   /** Minutes annoncées à qui le commande, à la place du temps estimé : choisies, pas vraies. Les autres n'attendent pas plus. */
   announced?: number
+  /** Quand il se sert, dit seulement quand les commandes sont désactivées. */
+  late?: string
   /** Ajouté après coup avec les produits déjà dans la liste : bordure orange. */
   extra?: boolean
   /** Fait avec les restes, sans rien acheter, et à débloquer par les invités : en rouge. */

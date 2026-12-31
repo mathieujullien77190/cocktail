@@ -8,7 +8,9 @@ export type EntryProps = { guest: Guest; problem?: string; /** Faux si la connex
 
 export type MenuProps = { uid: string; guest: Guest; /** Retour à l'entrée, avec la raison. */ onLeave: (problem: string) => void; onLogout: () => void }
 
-export type CardProps = { party: Party }
+export type NameProps = { guest: Guest; onLogout: () => void }
+
+export type CardProps = NameProps & { party: Party }
 
 export type DrinkProps = { recipe: Recipe; score?: Score; /** Attente estimée ; absente quand on ne peut pas commander. */ wait?: Wait; /** Pourquoi on ne peut rien commander pour l'instant. */ blocked?: string; /** Pourquoi il est en gris. */ refused?: string; /** Pas pour cette personne : bouton en gris, sans un mot. */ forbidden?: boolean; /** À débloquer : ce qu'il manque, dit quand on veut commander. */ locked?: string; /** Absent : commandes désactivées, pas de bouton. */ onOrder?: () => void }
 
