@@ -9,7 +9,7 @@ beforeEach(() => {
 afterEach(() => vi.doUnmock('@/constants/firebase'))
 
 describe('les quatre pages', () => {
-  it.each([['main', 'Cocktails'], ['commande', 'Un cocktail ?'], ['hote', 'Mot de passe du bar'], ['journal', 'Journal']])('%s s’ouvre', async (page, seen) => {
+  it.each([['main', 'Bar'], ['commande', 'Un cocktail ?'], ['hote', 'Mot de passe du bar'], ['journal', 'Journal']])('%s s’ouvre', async (page, seen) => {
     await act(async () => { await import(`../src/${page}.tsx`) })
     await waitFor(() => expect(text()).toContain(seen))
   })

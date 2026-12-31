@@ -1,6 +1,6 @@
 # Cocktails
 
-Page des cocktails de l'utilisateur : recettes, quantités, prix. React, TypeScript, Vite, sans serveur ; commandes d'une soirée par Firestore. Son adresse n'est pas écrite ici ni dans le README, à sa demande.
+Cocktails de la soirée de l'utilisateur : les invités commandent, le bar sert. React, TypeScript, Vite, sans serveur ; commandes par Firestore. Son adresse n'est pas écrite ici ni dans le README, à sa demande.
 
 | Commande | Rôle |
 |---|---|
@@ -17,7 +17,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 |---|---|
 | `src/constants/recipes.ts` | Recettes, pour **un** verre. `text` : mesure du livre quand la quantité est estimée ; `garnish` : décoration |
 | `src/constants/ingredients.ts` | Produits : prix, contenu, rayon (`aisle`), disponibilité (`status`), date de lecture (`READ_ON`) |
-| `src/constants/index.ts` | Réglages : verres au départ (`START_EACH`), bouteilles déjà chez l'utilisateur (`AT_HOME`), clés de stockage, couleurs des liquides |
+| `src/constants/index.ts` | Réglages : verres au départ (`START_EACH`), bouteilles déjà chez l'utilisateur (`AT_HOME`), clés de stockage |
 | `src/helpers/calc.ts` | Besoins, paquets entiers, prix, verres standard d'alcool |
 | `src/components/` | Un dossier par composant, avec `index.ts` ; pièces partagées dans `ui/` |
 | `commande.html`, `src/components/Order/` | Page des invités : `useParty` lit la base, `Menu` affiche |
@@ -43,7 +43,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 
 - Une recette suit le livre. Ce qui vient de nous (mesure estimée, produit remplacé) est dit dans la page : `text`, `note`, `status`, `about` (signe ≈).
 - Un prix se lit sur la page du produit, jamais de tête. En reprendre un : corriger aussi `READ_ON`.
-- « Trouvé » veut dire vendu sur carrefour.fr avec le magasin de l'utilisateur choisi, sauf note « pas vérifié en magasin ». Ne jamais nommer ce magasin, et garder la phrase qui dit que prix et stock changent.
+- « Trouvé » veut dire vendu sur carrefour.fr avec le magasin de l'utilisateur choisi, sauf note « pas vérifié en magasin ». Ne jamais nommer ce magasin.
 - Un ingrédient que plus aucune recette n'utilise se retire (`npm run check` le signale).
 - À sa demande : jus en bouteille plutôt que fruits à presser, plus simple en soirée ; pas de cocktail trop cher ni d'ingrédient introuvable en supermarché.
 - Caipirinha, Daiquiri, Planteur, Vodka Sunrise, French 75 : proportions classiques, choisies avec lui parce qu'elles servent des produits déjà dans la liste.
@@ -86,8 +86,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 
 ### Affichage
 
-- Fond blanc, thème clair seulement. Une seule police partout (`system-ui`), titres compris, à sa demande. Deux sections : avec alcool en rose pâle tirant sur le vin, sans alcool en bleu ; gris pour ce qui est refusé à l'invité. Cocktails ajoutés après coup (`extra`) : cadre orange épais, et étiquette « Ajouté » sur la recette, à sa demande.
-- Réglage recette par recette seulement : pas de bouton commun, à sa demande.
+- Fond blanc, thème clair seulement. Une seule police partout (`system-ui`), titres compris, à sa demande. Deux sections : avec alcool en rose pâle tirant sur le vin, sans alcool en bleu ; gris pour ce qui est refusé à l'invité. Cocktails ajoutés après coup (`extra`) : cadre orange épais, à sa demande.
 - Œufs : à 0, il les prend à part (`aside` du produit).
 - Pas de section « Déjà chez toi » : ses bouteilles comptent par `AT_HOME`.
 - Fish House Punch : adapté ici d'un vieux punch américain, jamais goûté : la recette le dit.
@@ -96,9 +95,9 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Citron : jus en bouteille, plus simple, à sa demande. Vrais citrons seulement pilés (Caipirinha) et en rondelles (Daiquiri, French 75, Virgin Sunrise).
 - Vanille : une demi-gousse par Summertime (une entière dans le livre), paquet Vahiné de 4, choisi par lui pour le prix.
 - Menthe : une tête sur les cocktails de fruits, à sa demande.
-- Nombres choisis avec lui, à garder au départ : 8 de chaque, sauf 6 Virgin Coladas (ses 50 cl de crème de coco suffisent), 5 Caipirinhas (sa cachaça suffit), 7 French 75 et 4 Barbotages (une bouteille de champagne). `start` de la recette. Il peut monter au-delà.
+- Nombres choisis avec lui, à garder au départ : 8 de chaque, sauf 6 Virgin Coladas (ses 50 cl de crème de coco suffisent), 5 Caipirinhas (sa cachaça suffit), 7 French 75 et 4 Barbotages (une bouteille de champagne). `start` de la recette.
 - Une seule mise en page, celle du téléphone, sur tous les écrans et toute la largeur, à sa demande : les cartes et les lignes se rangent en colonnes selon la place. Grandes lignes à toucher, sans défilement de côté.
-- Plus de liste de courses dans la page, à sa demande : les courses sont faites. `shoppingOf` et les prix restent, pour les contrôles et le prix du verre. En bas, toujours visibles, à sa demande : deux boutons, « Commandes » et « Bar ».
-- Les verres restent dans le navigateur (`STORAGE`). Changer la forme d'une donnée : changer sa clé.
+- Accueil (`index.html`, `src/components/App`), à sa demande : au milieu, le verre fini de l'attente (`Drawing`, sans mouvement), puis deux boutons, « Commandes » et « Bar », rien d'autre. Ni courses (faites) ni recettes : le bar les lit dans chaque commande. `shoppingOf` et les prix restent, pour les contrôles et les stats.
+- Changer la forme d'une donnée gardée dans le navigateur (`STORAGE`) : changer sa clé.
 
 Ajouter, remplacer ou retirer un cocktail : skill `ajouter-cocktail`, à tenir à jour avec ses nouvelles demandes.

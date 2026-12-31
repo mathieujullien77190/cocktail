@@ -1,13 +1,11 @@
-import type { Counts, Status } from '../types/index.ts'
+import type { Counts } from '../types/index.ts'
 import { RECIPES } from './recipes.ts'
 
 export * from './ingredients.ts'
 export * from './recipes.ts'
 export * from './party.ts'
 
-export const STORAGE = { glasses: 'cocktail.glasses.4', guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1' }
-
-export const MAX_GLASSES = 50
+export const STORAGE = { guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1' }
 
 /** Verres au départ, sauf si la recette dit autre chose (`start`). */
 export const START_EACH = 8
@@ -15,11 +13,3 @@ export const START_GLASSES: Counts = Object.fromEntries(RECIPES.map((r) => [r.id
 
 /** Bouteilles déjà à la maison, en cl : niveaux estimés à l'œil. Son gin (35 cl) n'y est pas : il en rachète et garde le sien. Rhum ambré : 70 cl aux deux tiers, et 40 cl de Lagoa, arrondis à 88. Vodka : 70 cl presque pleine. */
 export const AT_HOME: Counts = { cachaca: 25, rum: 88, vodka: 65, coconut: 50 }
-
-export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplacé', unpriced: 'Prix à voir', missing: 'Pas trouvé' }
-
-/** Couleur des liquides : la pastille devant chaque ingrédient. */
-export const COLOURS: Record<string, string> = {
-  vodka: '#e3ecef', gin: '#bfe3ea', rum: '#b8702c', whiteRum: '#eef0ea', cachaca: '#e9eedd', coconut: '#fbf6ec', cane: '#ecd9a8', cordial: '#d9365f',
-  pineappleJuice: '#f7cf46', apricot: '#f29a38', mango: '#f7b21b', peach: '#f0793f', tomato: '#c8321f', lemon: '#f3e55b', lime: '#b9d65a', worcester: '#4a2511', champagne: '#f3e3a3', cognac: '#a85a1e', grenadine: '#c81e3a', orange: '#f58a1f',
-}

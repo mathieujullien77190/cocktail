@@ -29,7 +29,6 @@ h3 { font-size: 1.55rem; }
 a { color: var(--accent); }
 section, article { scroll-margin-top: 12px; }
 .muted { color: var(--muted); margin: 4px 0; }
-.quick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; min-width: 40px; min-height: 40px; cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--accent); }
 button:disabled { opacity: .4; cursor: default; }
@@ -42,35 +41,26 @@ a.action { display: inline-flex; align-items: center; min-height: 40px; color: i
 .glass { width: 74px; }
 .outline { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 4px 0 0; }
-.stepper { display: flex; align-items: center; gap: 6px; }
-.stepper output { min-width: 34px; text-align: center; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
-.limit { grid-column: 1 / -1; margin: 0; color: var(--good); font-weight: 600; }
-.scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-size: .85rem; font-weight: 600; }
-td small { color: var(--muted); }
-td small.have { color: var(--good); }
-.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--muted); margin-right: 8px; }
-.badge { font-size: .78rem; font-weight: 600; white-space: nowrap; border: 1px solid; border-radius: 99px; padding: 1px 8px; color: var(--good); }
-.badge.swap, .badge.unpriced { color: var(--warn); }
-.badge.missing { color: var(--accent); }
 .warning { margin: 10px 0 0; padding: 8px 12px; background: #fffbee; border: 1px solid #ecdcb4; border-radius: 8px; font-size: .88rem; }
 .warning p { margin: 0; }
 .warning strong { font-weight: 600; }
-input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--good); }
 /* Avec alcool : gris clair ; sans alcool : bleu. */
 .card { background: var(--strong-paper); border-color: var(--strong); }
 .card.soft { background: var(--soft-paper); border-color: var(--soft); }
 /* Cocktails ajoutés après coup. */
 .card.bonus { border: 4px solid var(--bonus); background: #ffdcdc; }
-.bonus-tag { display: inline-block; background: var(--bonus); color: #fff; font-weight: 700; border-radius: 99px; padding: 2px 12px; }
 .card.extra { border: 4px solid var(--extra); }
-.extra-tag { background: var(--extra); color: var(--ink); font-weight: 700; border-radius: 99px; padding: 2px 12px; }
 #avec-alcool h2, .card:not(.soft) h3 { color: var(--strong-ink); }
 #sans-alcool h2, .card.soft h3 { color: var(--soft); }
 .soft-tag { background: var(--soft); color: var(--card); border-radius: 99px; padding: 2px 12px; }
-footer { margin-top: 40px; color: var(--muted); }
+/* Accueil : le verre fini et deux grands boutons, au milieu de l'écran. */
+.home { display: grid; gap: 18px; align-content: center; justify-content: center; grid-template-columns: min(100%, 320px); min-height: 100dvh; padding-block: 14px; }
+/* Le verre fini, comme à la fin de l'attente : verre plein, shaker penché, sans mouvement. */
+.home svg { width: 210px; margin: 0 auto 14px; overflow: visible; }
+.home :is(.stream, .empty) { display: none; }
+.home .shaker { transform: translate(-27px, -12px) rotate(32deg); }
+.home .action.main { justify-content: center; min-height: 84px; font-size: 1.5rem; }
+
 /* Soirée : commander, bar, bilan */
 .action.main { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 700; min-height: 48px; padding: 0 22px; }
 .problem { padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; }
@@ -174,13 +164,9 @@ main[data-view='prise'] { padding-block: 0 calc(68px + env(safe-area-inset-botto
 .take p { margin: 0; }
 .take .what { grid-template-columns: repeat(3, 1fr); }
 h2 { font-size: 1.6rem; margin-top: 24px; }
-.quick button { min-width: 44px; min-height: 44px; }
 .card { padding: 14px; }
 .card header { grid-template-columns: 56px 1fr; }
 .glass { width: 56px; }
-.stepper { grid-column: 1 / -1; }
-.stepper button { width: 52px; height: 48px; font-size: 1.3rem; }
-th, td { font-size: .92rem; }
 
 /* Toute la largeur : autant de colonnes que la place le permet, une seule sur un téléphone. */
 .recipes, .cocktails section:not([hidden]), .queue, .mine ul, .visits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 18px; }
@@ -188,8 +174,7 @@ th, td { font-size: .92rem; }
 .recipes h2 { grid-column: 1 / -1; }
 .cocktails section { margin-top: 16px; }
 .tabs { position: fixed; inset: auto 0 0; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
-.tabs :is(button, a) { min-height: 50px; font-weight: 600; }
-.tabs a { justify-content: center; }
+.tabs button { min-height: 50px; font-weight: 600; }
 :is(.order, .host) .tabs { background: var(--band); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .skip { width: 100%; margin: 4px 0 12px; }
@@ -219,8 +204,8 @@ main:has(.ice-pile) { position: relative; isolation: isolate; }
 .bilan .loading { min-height: 240px; }
 .loading svg { width: 150px; overflow: visible; }
 .loading p { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--accent); animation: glow 1.6s ease-in-out infinite; }
-.loading .steel { fill: #c9d2d0; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
-.loading .cube { fill: #fff; fill-opacity: .4; stroke: #fff; stroke-opacity: .85; stroke-width: 1.2; }
+:is(.loading, .home) .steel { fill: #c9d2d0; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+:is(.loading, .home) .cube { fill: #fff; fill-opacity: .4; stroke: #fff; stroke-opacity: .85; stroke-width: 1.2; }
 .loading .shaker { animation: shake 7s ease-in-out infinite; }
 .loading .cap { animation: cap 7s infinite; }
 .loading .stream { transform-origin: 84px 62px; animation: stream 7s linear infinite; }
