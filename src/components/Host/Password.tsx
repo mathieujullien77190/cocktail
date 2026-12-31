@@ -20,8 +20,6 @@ export const Password = ({ uid }: PasswordProps) => {
         <button type="submit" className="action main" disabled={password === ''}>Voir les commandes</button>
         {wrong && <p role="alert" className="problem">Mauvais mot de passe.</p>}
       </form>
-      <p className="muted">Demandé une seule fois sur cet appareil.</p>
-      <p><a href="./commande.html">Je veux commander</a></p>
       {problem && <Oops text={problem} onClose={() => setProblem(undefined)} />}
     </main>
   )

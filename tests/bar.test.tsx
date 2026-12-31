@@ -30,7 +30,7 @@ describe('mot de passe', () => {
     fake.setMeta({ hasPendingWrites: true })
     click('Voir les commandes')
     await act(async () => undefined)
-    expect(text()).toContain('Demandé une seule fois')
+    expect(text()).toContain('Mot de passe du bar')
     await change(() => fake.setMeta({ hasPendingWrites: false }))
     expect(text()).toContain('En attente')
   })
