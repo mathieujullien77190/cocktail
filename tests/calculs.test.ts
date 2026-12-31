@@ -3,6 +3,7 @@ import { pileOf } from '@/components/ui/IcePile/helpers'
 import { ANONYMOUS, AT_HOME, BAR, INGREDIENTS, MILK, NAMES, RECIPES, SLACK, START_GLASSES } from '@/constants'
 import { achievementsOf } from '@/helpers/achievements'
 import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
+import { isBatched, lineText } from '@/helpers/batch'
 import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
 import { LOOKS } from '@/constants/looks'
 import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
@@ -221,5 +222,24 @@ describe('hauts faits', () => {
     const late = { at: new Date(2026, 0, 1, 1).getTime(), servedAt: undefined }
     expect(done([orderOf('summertime', late)], [])).toEqual(['night'])
     expect(done([orderOf('daiquiri', late)], [])).toContain('night')
+  })
+})
+
+describe('plusieurs verres à la fois', () => {
+  const line = (id: string, of: string) => RECIPES.find((r) => r.id === of)!.lines.find((l) => l.id === id)!
+  it('seulement au shaker ou au blender', () => {
+    expect(RECIPES.filter((r) => !isBatched(r)).map((r) => r.method)).toEqual(Array(6).fill('Directement au verre'))
+  })
+  it('multiplie les mesures, celles du livre aussi', () => {
+    expect(lineText(line('vanilla', 'summertime'), 1, false)).toBe('½ gousse')
+    expect([2, 3, 4].map((n) => lineText(line('vanilla', 'summertime'), n, false))).toEqual(['1 gousse', '1 ½ gousse', '2 gousses'])
+    expect(lineText(line('orange', 'barbotage'), 2, false)).toBe('4 maxis (16 cl)')
+    expect(lineText(line('cognac', 'barbotage'), 3, false)).toBe('3 babys (6 cl)')
+    expect(lineText(line('sugar', 'clover-club'), 4, false)).toBe('4 cuillères de bar')
+    expect(lineText(line('cane', 'painkiller'), 4, false)).toBe('4 cl, à ton goût')
+  })
+  it('dit par verre ce qui ne va pas au shaker', () => {
+    expect(lineText(line('champagne', 'french-75'), 3, true)).toBe('6 cl par verre')
+    expect(lineText(line('champagne', 'barbotage'), 1, true)).toBe('compléter, ≈ 8 cl')
   })
 })

@@ -120,6 +120,8 @@ a.action { display: inline-flex; align-items: center; min-height: 40px; color: i
 .queue details { flex-basis: 100%; }
 .serve { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 14px; }
 .serve .glass { width: 74px; }
+.batch { margin: 8px 0; }
+.batch .action { flex: 1; justify-content: center; text-align: center; }
 .queue .buttons { flex: 1 1 auto; }
 .see { margin-left: auto; }
 /* La recette en film, sur tout l'écran. */
