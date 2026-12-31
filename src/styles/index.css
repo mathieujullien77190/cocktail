@@ -77,14 +77,18 @@ a.action { display: inline-flex; align-items: center; min-height: 40px; color: i
 .take .soft:not([aria-pressed='true']) { background: var(--soft-paper); border-color: var(--soft); color: var(--soft); }
 .take .what .bonus:not([aria-pressed='true']) { background: var(--bonus); border-color: var(--bonus); color: #fff; }
 .left { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 18px; }
-.left li { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.left.alone li { grid-template-columns: 1fr auto; }
+.left > li { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.left.alone > li { grid-template-columns: 1fr; }
+.left .buttons, .left .how { grid-column: -2 / -1; margin: 0; }
+.left .buttons .action { flex: 1; justify-content: center; }
+.left .how { grid-column: 1 / -1; }
+.left [aria-expanded='true'] { border-color: var(--ink); }
 .left b { font-size: 1.3rem; }
 .left .action { display: flex; align-items: center; gap: 10px; padding-block: 4px; text-align: left; }
-.left .glass { flex: none; width: 30px; }
+.left .action .glass { flex: none; width: 30px; }
 .left [aria-pressed='true'] .outline { stroke: var(--card); }
 .left .none { color: var(--accent); }
-.left .out span { opacity: .45; }
+.left .out > span { opacity: .45; }
 .take .pick + .pick { padding-top: 8px; border-top: 1px solid var(--muted); }
 .take .action { width: 100%; }
 .keypad { display: grid; gap: 8px; }

@@ -1,4 +1,4 @@
-import type { Blocked, Order, Party } from '@/types'
+import type { Blocked, Order, Party, Recipe } from '@/types'
 
 export type PasswordProps = { uid: string }
 
@@ -13,5 +13,7 @@ export type BlockedListProps = { list: Blocked[]; onError: (text: string) => voi
 export type QueueProps = { orders: Order[]; onError: (text: string) => void }
 
 export type RemainingProps = { party: Party; orders: Order[]; onError: (text: string) => void }
+
+export type HowToProps = { recipe: Recipe; /** Unique dans la page. */ id: string }
 
 export type RowProps = { order: Order; rank: number; now: number; onError: (text: string) => void }

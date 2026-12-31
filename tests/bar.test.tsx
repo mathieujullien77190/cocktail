@@ -303,6 +303,10 @@ describe('commander pour quelqu’un', () => {
     await put('Thibou_1', 'Thibou', 'daiquiri')
     const row = () => screen.getByRole('button', { name: /(Plus de|Remettre :) Daiquiri/ }).closest('li')!
     expect(row().textContent).toContain('7 sur 8')
+    click('Recette : Daiquiri', row())
+    expect(row().textContent).toContain('Glaçons :')
+    click('Recette : Daiquiri', row())
+    expect(row().textContent).not.toContain('Glaçons :')
     click('Voir : Daiquiri', row())
     click('Fermer le film')
     click('Daiquiri', take())

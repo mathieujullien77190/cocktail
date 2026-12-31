@@ -1,15 +1,11 @@
 import { useState } from 'react'
 import Movie, { isFilmed } from '@/components/Movie'
-import Glass from '@/components/ui/Glass'
-import Warning from '@/components/ui/Warning'
 import { BAR_UID, HELPED, ORDER_STATUS } from '@/constants'
-import { LOOKS } from '@/constants/looks'
-import { ingredientOf } from '@/helpers/calc'
-import { iceText, quantity } from '@/helpers/format'
 import { block, reasonOf, removeOrder, setStatus } from '@/helpers/orders'
 import { recipeOf } from '@/helpers/stats'
 import type { OrderStatus } from '@/types'
 import { minutes } from './helpers'
+import { HowTo } from './HowTo'
 import type { RowProps } from './types'
 
 export const Row = ({ order, rank, now, onError }: RowProps) => {
@@ -40,16 +36,7 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
       {making && (
         <details open={order.status === 'taken'}>
           <summary>Recette</summary>
-          {recipe && <>
-          <div className="serve">
-            <Glass shape={recipe.shape} look={LOOKS[recipe.id]} id={order.id} />
-            <p>{recipe.glass}. Glaçons : {iceText(recipe.ice)}.</p>
-          </div>
-          <ul>{recipe.lines.map((l) => <li key={l.id}>{l.text ?? quantity(l.amount, ingredientOf(l.id).unit)} · {ingredientOf(l.id).name}</li>)}</ul>
-          <ol>{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-          {recipe.garnish && <p>Déco : {recipe.garnish}</p>}
-          {recipe.warning && <Warning {...recipe.warning} />}
-          </>}
+          {recipe && <HowTo recipe={recipe} id={order.id} />}
           <p className="buttons">
             {![BAR_UID, ...HELPED].includes(order.uid) && <button type="button" className="action" onClick={() => act(block(order))}>Bloquer {order.name}</button>}
           </p>
