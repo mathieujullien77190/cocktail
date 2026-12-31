@@ -53,12 +53,9 @@ a.action { display: inline-flex; align-items: center; min-height: 40px; color: i
 #avec-alcool h2, .card:not(.soft) h3 { color: var(--strong-ink); }
 #sans-alcool h2, .card.soft h3 { color: var(--soft); }
 .soft-tag { background: var(--soft); color: var(--card); border-radius: 99px; padding: 2px 12px; }
-/* Accueil : le verre fini et deux grands boutons, au milieu de l'écran. */
+/* Accueil : l'animation de l'attente, en boucle, et deux grands boutons, au milieu de l'écran. */
 .home { display: grid; gap: 18px; align-content: center; justify-content: center; grid-template-columns: min(100%, 320px); min-height: 100dvh; padding-block: 14px; }
-/* Le verre fini, comme à la fin de l'attente : verre plein, shaker penché, sans mouvement. */
 .home svg { width: 210px; margin: 0 auto 14px; overflow: visible; }
-.home :is(.stream, .empty) { display: none; }
-.home .shaker { transform: translate(-27px, -12px) rotate(32deg); }
 .home .action.main { justify-content: center; min-height: 84px; font-size: 1.5rem; }
 
 /* Soirée : commander, bar, bilan */
@@ -206,15 +203,15 @@ main:has(.ice-pile) { position: relative; isolation: isolate; }
 .loading p { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--accent); animation: glow 1.6s ease-in-out infinite; }
 :is(.loading, .home) .steel { fill: #c9d2d0; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 :is(.loading, .home) .cube { fill: #fff; fill-opacity: .4; stroke: #fff; stroke-opacity: .85; stroke-width: 1.2; }
-.loading .shaker { animation: shake 7s ease-in-out infinite; }
-.loading .cap { animation: cap 7s infinite; }
-.loading .stream { transform-origin: 84px 62px; animation: stream 7s linear infinite; }
-.loading .empty { fill: var(--paper); transform-origin: 85px 104px; animation: fill 7s linear infinite; }
-.loading .drop { animation: drop 7s linear infinite; }
-.loading .late { animation-name: drop-late; }
-.loading .leaf { animation: leaf-one 7s ease-in-out infinite; }
-.loading .two { animation-name: leaf-two; }
-.loading .three { animation-name: leaf-three; }
+:is(.loading, .home) .shaker { animation: shake 7s ease-in-out infinite; }
+:is(.loading, .home) .cap { animation: cap 7s infinite; }
+:is(.loading, .home) .stream { transform-origin: 84px 62px; animation: stream 7s linear infinite; }
+:is(.loading, .home) .empty { fill: var(--paper); transform-origin: 85px 104px; animation: fill 7s linear infinite; }
+:is(.loading, .home) .drop { animation: drop 7s linear infinite; }
+:is(.loading, .home) .late { animation-name: drop-late; }
+:is(.loading, .home) .leaf { animation: leaf-one 7s ease-in-out infinite; }
+:is(.loading, .home) .two { animation-name: leaf-two; }
+:is(.loading, .home) .three { animation-name: leaf-three; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes glow { 50% { opacity: .45; } }
 @keyframes shake { 0%, 20%, 41.43%, 100% { transform: translate(-27px, -12px) rotate(32deg); } 1.571% { transform: translate(-32px, -4px) rotate(29deg); } 3.143% { transform: translate(-22px, -20px) rotate(35deg); } 4.714% { transform: translate(-32px, -4px) rotate(29deg); } 6.285% { transform: translate(-22px, -20px) rotate(35deg); } 7.858% { transform: translate(-32px, -4px) rotate(29deg); } 9.425% { transform: translate(-22px, -20px) rotate(35deg); } 11% { transform: translate(-32px, -4px) rotate(29deg); } 12.57% { transform: translate(-22px, -20px) rotate(35deg); } 14.14% { transform: translate(-32px, -4px) rotate(29deg); } 15.71% { transform: translate(-22px, -20px) rotate(35deg); } 17.29% { transform: translate(-32px, -4px) rotate(29deg); } 18.86% { transform: translate(-22px, -20px) rotate(35deg); } 25%, 36.43% { transform: translate(0, 0) rotate(115deg); } }
@@ -229,4 +226,4 @@ main:has(.ice-pile) { position: relative; isolation: isolate; }
 /* Par-dessus la page, le temps d'un tour (LOADING_TURN). */
 .splash { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--paper); }
 /* Animations coupées sur le téléphone : l'image reste, verre plein, et personne n'attend un tour. */
-@media (prefers-reduced-motion: reduce) { .loading, .loading * { animation: none; } .loading .stream, .loading .empty { display: none; } .splash { display: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.loading, .home), :is(.loading, .home) * { animation: none; } :is(.loading, .home) :is(.stream, .empty) { display: none; } .splash { display: none; } }

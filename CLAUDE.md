@@ -97,7 +97,7 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Menthe : une tête sur les cocktails de fruits, à sa demande.
 - Nombres choisis avec lui, à garder au départ : 8 de chaque, sauf 6 Virgin Coladas (ses 50 cl de crème de coco suffisent), 5 Caipirinhas (sa cachaça suffit), 7 French 75 et 4 Barbotages (une bouteille de champagne). `start` de la recette.
 - Une seule mise en page, celle du téléphone, sur tous les écrans et toute la largeur, à sa demande : les cartes et les lignes se rangent en colonnes selon la place. Grandes lignes à toucher, sans défilement de côté.
-- Accueil (`index.html`, `src/components/App`), à sa demande : au milieu, le verre fini de l'attente (`Drawing`, sans mouvement), puis deux boutons, « Commandes » et « Bar », rien d'autre. Ni courses (faites) ni recettes : le bar les lit dans chaque commande. `shoppingOf` et les prix restent, pour les contrôles et les stats.
+- Accueil (`index.html`, `src/components/App`), à sa demande : au milieu, l'animation de l'attente (`Drawing`) en boucle, puis deux boutons, « Commandes » et « Bar », rien d'autre. Ni courses (faites) ni recettes : le bar les lit dans chaque commande. `shoppingOf` et les prix restent, pour les contrôles et les stats.
 - Changer la forme d'une donnée gardée dans le navigateur (`STORAGE`) : changer sa clé.
 
 Ajouter, remplacer ou retirer un cocktail : skill `ajouter-cocktail`, à tenir à jour avec ses nouvelles demandes.

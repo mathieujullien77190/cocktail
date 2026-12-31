@@ -1,6 +1,6 @@
 import { Drawing } from '@/components/ui/Loading'
 
-/** Accueil : le verre fini de l'attente et deux boutons, rien d'autre. */
+/** Accueil : l'animation de l'attente, en boucle, et deux boutons, rien d'autre. */
 export const App = () => (
   <main className="home">
     <Drawing />
