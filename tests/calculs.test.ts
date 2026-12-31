@@ -182,6 +182,13 @@ describe('attente', () => {
     expect(waitText({ minutes: 75, people: 9 })).toBe('≈ 1h15min / 9 pers.')
   })
   it('ne garde que la préparation une fois prise', () => expect(waitOf(todo('b', 'vodka-sunrise', 2, 'taken'), queue).minutes).toBe(Math.ceil(quick.prep * SLACK)))
+  it('annonce 15 min pour le Fish House Punch, sans faire attendre les autres', () => {
+    const punch = recipeOf('fish-house-punch')!
+    expect(waitFor(punch, []).minutes).toBe(15)
+    expect(waitOf(todo('p', punch.id, 1, 'taken'), []).minutes).toBe(15)
+    expect(waitFor(quick, [todo('p', punch.id, 1)]).minutes).toBe(Math.ceil((punch.prep + quick.prep) * SLACK))
+    expect(waitOf(queue[2], []).minutes).toBe(Math.ceil(3 * SLACK))
+  })
   it('suppose un temps plausible pour chaque cocktail', () => expect(RECIPES.every((r) => r.prep >= 1 && r.prep <= 10)).toBe(true))
 })
 

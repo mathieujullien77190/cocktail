@@ -54,6 +54,8 @@ export type Recipe = {
   warning?: Danger
   /** Minutes pour en faire un, supposées : jamais chronométrées. */
   prep: number
+  /** Minutes annoncées à qui le commande, à la place du temps estimé : choisies, pas vraies. Les autres n'attendent pas plus. */
+  announced?: number
   /** Ajouté après coup avec les produits déjà dans la liste : bordure orange. */
   extra?: boolean
   /** Fait avec les restes, sans rien acheter, et à débloquer par les invités : en rouge. */
