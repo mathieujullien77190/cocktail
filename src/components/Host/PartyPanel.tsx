@@ -4,7 +4,7 @@ import { eraseParty, isOpen, reasonOf, setMenu, setOpen, startParty } from '@/he
 import { inviteUrl } from './helpers'
 import type { PartyPanelProps } from './types'
 
-/** Une seule soirée, à sa demande : ouverte ou fermée. */
+/** Une seule soirée, à sa demande : ouverte ou fermée. Toujours repliée au départ, à sa demande aussi. */
 export const PartyPanel = ({ party, onError }: PartyPanelProps) => {
   const [sure, setSure] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -12,7 +12,7 @@ export const PartyPanel = ({ party, onError }: PartyPanelProps) => {
   const open = party !== null && isOpen(party)
   const menu = party?.menu === true
   return (
-    <details className="panel" open={open && !menu ? undefined : true}>
+    <details className="panel">
       <summary>{menu ? 'Commandes désactivées' : open ? 'Soirée ouverte' : 'Soirée fermée'}</summary>
       <p className="buttons">
         {party && <button type="button" className={menu ? 'action main' : 'action'} onClick={() => act(setMenu(party.code, !menu))}>{menu ? 'Réactiver les commandes' : 'Désactiver les commandes'}</button>}
