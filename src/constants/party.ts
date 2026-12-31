@@ -19,6 +19,9 @@ export const SOFT_ONLY = [...HELPED, 'Aliçou']
 /** Pseudos à choisir sur son téléphone. */
 export const PHONE_NAMES = NAMES.filter((n) => !HELPED.includes(n))
 
+/** Au bar seulement : un verre rapide, sans savoir pour qui. Il compte dans la soirée, mais pas comme une personne. */
+export const ANONYMOUS = 'Anonyme'
+
 /** `uid` des commandes passées par le bar pour quelqu'un, comme dans les règles. */
 export const BAR_UID = 'bar'
 

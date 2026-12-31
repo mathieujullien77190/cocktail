@@ -1,4 +1,4 @@
-import { BAR, INGREDIENTS, MILK, RECIPES } from '../constants/index.ts'
+import { ANONYMOUS, BAR, INGREDIENTS, MILK, RECIPES } from '../constants/index.ts'
 import type { Counts, Order, Rating, Recipe } from '../types/index.ts'
 import { alcoholOf, costOf, needOf, totalIce } from './calc.ts'
 
@@ -31,12 +31,12 @@ const waitOf = (o: Order): number => Math.max(0, o.servedAt! - o.at)
 /** Verres avec alcool déjà pris ou demandés avant cette commande, elle comprise : pour l'hôte qui sert. */
 export const strongRank = (order: Order, orders: Order[]): number => {
   const strong = (o: Order) => alcoholOf(recipeOf(o.cocktail) ?? RECIPES[0]) > 0
-  return strong(order) ? orders.filter((o) => o.name === order.name && o.at <= order.at && o.status !== 'cancelled' && strong(o)).length : 0
+  return strong(order) && order.name !== ANONYMOUS ? orders.filter((o) => o.name === order.name && o.at <= order.at && o.status !== 'cancelled' && strong(o)).length : 0
 }
 
 /** Classement au nombre de verres servis, avec ou sans alcool ; à égalité, même rang. */
 export const leaderboard = (orders: Order[]): { name: string; count: number; rank: number }[] => {
-  const counts = Object.entries(tally(orders.filter((o) => o.status === 'served').map((o) => o.name)))
+  const counts = Object.entries(tally(orders.filter((o) => o.status === 'served' && o.name !== ANONYMOUS).map((o) => o.name)))
   return counts
     .map(([name, count]) => ({ name, count, rank: 1 + counts.filter(([, other]) => other > count).length }))
     .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'fr'))
@@ -59,7 +59,7 @@ export const statsOf = (orders: Order[]): Stats => {
   const rush = topOf(tally(served.map((o) => String(Math.floor(o.at / QUARTER) * QUARTER))))
   return {
     glasses: served.length,
-    guests: new Set(served.map((o) => o.name)).size,
+    guests: new Set(served.map((o) => o.name).filter((n) => n !== ANONYMOUS)).size,
     ranking,
     cost: sum((r) => costOf(r).price),
     bar: sum((r) => (isSoft(r) ? BAR.soft : BAR.strong)),

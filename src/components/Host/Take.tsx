@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { HELPED, MILK, PHONE_NAMES, RECIPES } from '@/constants'
+import { ANONYMOUS, HELPED, MILK, PHONE_NAMES, RECIPES } from '@/constants'
 import { standardDrinks } from '@/helpers/calc'
 import { reasonOf, sendFor } from '@/helpers/orders'
 import { isForbidden, onlyMilk } from '@/helpers/refusal'
@@ -31,7 +31,7 @@ export const Take = ({ party, onSent, onError }: TakeProps) => {
   return (
     <section className="take">
       <h2>Pour qui ?</h2>
-      {[PHONE_NAMES, HELPED].map((names) => (
+      {[[...PHONE_NAMES, ANONYMOUS], HELPED].map((names) => (
         <div className="pick who-for" key={names[0]}>
           {names.map((n) => <button type="button" key={n} aria-pressed={n === name} onClick={() => choose(n)}>{n}</button>)}
         </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { pileOf } from '@/components/ui/IcePile/helpers'
-import { AT_HOME, BAR, INGREDIENTS, MILK, NAMES, RECIPES, SLACK, START_GLASSES } from '@/constants'
+import { ANONYMOUS, AT_HOME, BAR, INGREDIENTS, MILK, NAMES, RECIPES, SLACK, START_GLASSES } from '@/constants'
 import { achievementsOf } from '@/helpers/achievements'
 import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
 import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
@@ -135,6 +135,12 @@ describe('stats', () => {
   it('classe au nombre de verres, ex æquo compris', () => {
     const extra = [...night, orderOf('summertime', { name: 'Laurettou' })]
     expect(leaderboard(extra)).toEqual([{ name: 'Thibou', count: 2, rank: 1 }, { name: 'Laurettou', count: 1, rank: 2 }, { name: 'Manou', count: 1, rank: 2 }])
+  })
+  it('compte les verres anonymes, mais pas comme une personne', () => {
+    const quick = orderOf('daiquiri', { id: 'bar_x', uid: 'bar', name: ANONYMOUS })
+    expect(statsOf([quick])).toMatchObject({ glasses: 1, guests: 0 })
+    expect(leaderboard([quick])).toEqual([])
+    expect(strongRank(quick, [quick])).toBe(0)
   })
   it('fait la moyenne des notes', () => {
     expect(scoresOf([ratingOf('daiquiri', 5), ratingOf('daiquiri', 2, 'autre'), ratingOf('planteur', 3)])).toEqual({ daiquiri: { count: 2, average: 3.5 }, planteur: { count: 1, average: 3 } })
