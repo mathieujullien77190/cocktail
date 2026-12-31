@@ -113,8 +113,10 @@ a.action { display: inline-flex; align-items: center; min-height: 40px; color: i
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .for { align-items: center; }
 .queue details { flex-basis: 100%; }
-.serve { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 14px; }
+.serve { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 14px; }
 .serve .glass { width: 74px; }
+.queue .buttons { flex: 1 1 auto; }
+.see { margin-left: auto; }
 /* La recette en film, sur tout l'écran. */
 .movie { position: fixed; inset: 0; z-index: 10; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; gap: 10px; width: 100%; padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); background: var(--paper); border: 0; border-radius: 0; }
 .movie b { font-size: 1.6rem; }

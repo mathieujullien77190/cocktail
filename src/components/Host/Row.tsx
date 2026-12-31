@@ -16,6 +16,7 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
   const [sure, setSure] = useState(false)
   const [filming, setFilming] = useState(false)
   const recipe = recipeOf(order.cocktail)
+  const making = order.status === 'todo' || order.status === 'taken'
   const act = (work: Promise<void>) => work.catch((e) => onError(reasonOf(e)))
   const move = (status: OrderStatus) => act(setStatus(order.id, status))
   return (
@@ -33,17 +34,17 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
         {order.status === 'served' && !sure && <button type="button" className="action" onClick={() => setSure(true)}>Supprimer</button>}
         {sure && <button type="button" className="action main" onClick={() => act(removeOrder(order.id))}>Oui, supprimer</button>}
         {sure && <button type="button" className="action" onClick={() => setSure(false)}>Non</button>}
+        {making && isFilmed(order.cocktail) && <button type="button" className="action see" onClick={() => setFilming(true)}>▶ Voir</button>}
       </div>
-      {(order.status === 'todo' || order.status === 'taken') && (
+      {recipe && filming && <Movie recipe={recipe} onClose={() => setFilming(false)} />}
+      {making && (
         <details open={order.status === 'taken'}>
           <summary>Recette</summary>
           {recipe && <>
           <div className="serve">
             <Glass shape={recipe.shape} look={LOOKS[recipe.id]} id={order.id} />
             <p>{recipe.glass}. Glaçons : {iceText(recipe.ice)}.</p>
-            {isFilmed(recipe.id) && <button type="button" className="action" onClick={() => setFilming(true)}>▶ Voir</button>}
           </div>
-          {filming && <Movie recipe={recipe} onClose={() => setFilming(false)} />}
           <ul>{recipe.lines.map((l) => <li key={l.id}>{l.text ?? quantity(l.amount, ingredientOf(l.id).unit)} · {ingredientOf(l.id).name}</li>)}</ul>
           <ol>{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           {recipe.garnish && <p>Déco : {recipe.garnish}</p>}

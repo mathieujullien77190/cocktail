@@ -162,9 +162,12 @@ describe('commandes', () => {
     vi.stubGlobal('requestAnimationFrame', (next: FrameRequestCallback) => { tick = next; return 1 })
     vi.stubGlobal('cancelAnimationFrame', () => undefined)
     await open()
-    await put('a_1', 'Thibou', 'daiquiri', 'taken')
+    await put('a_1', 'Alicianou', 'lait', 'taken')
+    await put('b_1', 'Manou', 'painkiller')
+    expect(button('▶ Voir', row('Manou'))).toBe([...row('Manou').querySelectorAll('.buttons button')][2])
     await put('b_1', 'Manou', 'painkiller', 'taken')
-    expect(within(row('Thibou')).queryByRole('button', { name: '▶ Voir' })).toBeNull()
+    expect(button('▶ Voir', row('Manou'))).toBe([...row('Manou').querySelectorAll('.buttons button')][2])
+    expect(within(row('Alicianou')).queryByRole('button', { name: '▶ Voir' })).toBeNull()
     click('▶ Voir', row('Manou'))
     const seen: string[] = []
     const film = () => document.querySelector('.movie')!
