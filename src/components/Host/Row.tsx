@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Movie, { isFilmed } from '@/components/Movie'
 import Glass from '@/components/ui/Glass'
 import Warning from '@/components/ui/Warning'
 import { BAR_UID, HELPED, ORDER_STATUS } from '@/constants'
@@ -13,6 +14,7 @@ import type { RowProps } from './types'
 
 export const Row = ({ order, rank, now, onError }: RowProps) => {
   const [sure, setSure] = useState(false)
+  const [filming, setFilming] = useState(false)
   const recipe = recipeOf(order.cocktail)
   const act = (work: Promise<void>) => work.catch((e) => onError(reasonOf(e)))
   const move = (status: OrderStatus) => act(setStatus(order.id, status))
@@ -39,7 +41,9 @@ export const Row = ({ order, rank, now, onError }: RowProps) => {
           <div className="serve">
             <Glass shape={recipe.shape} look={LOOKS[recipe.id]} id={order.id} />
             <p>{recipe.glass}. Glaçons : {iceText(recipe.ice)}.</p>
+            {isFilmed(recipe.id) && <button type="button" className="action" onClick={() => setFilming(true)}>▶ Voir</button>}
           </div>
+          {filming && <Movie recipe={recipe} onClose={() => setFilming(false)} />}
           <ul>{recipe.lines.map((l) => <li key={l.id}>{l.text ?? quantity(l.amount, ingredientOf(l.id).unit)} · {ingredientOf(l.id).name}</li>)}</ul>
           <ol>{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           {recipe.garnish && <p>Déco : {recipe.garnish}</p>}

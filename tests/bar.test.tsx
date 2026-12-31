@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import Host from '@/components/Host'
 import { NAMES, PARTY, RECIPES, STORAGE } from '@/constants'
 import { fake } from './fake-firebase'
@@ -157,6 +157,35 @@ describe('commandes', () => {
     expect(fake.get('orders/a_1')!.servedAt).toBeDefined()
     expect(document.title).toBe('Bar')
   })
+  it('joue la recette en film, en boucle, et la ferme d’un clic', async () => {
+    let tick: FrameRequestCallback = () => undefined
+    vi.stubGlobal('requestAnimationFrame', (next: FrameRequestCallback) => { tick = next; return 1 })
+    vi.stubGlobal('cancelAnimationFrame', () => undefined)
+    await open()
+    await put('a_1', 'Thibou', 'daiquiri', 'taken')
+    await put('b_1', 'Manou', 'painkiller', 'taken')
+    expect(within(row('Thibou')).queryByRole('button', { name: '▶ Voir' })).toBeNull()
+    click('▶ Voir', row('Manou'))
+    const seen: string[] = []
+    const film = () => document.querySelector('.movie')!
+    for (let s = 0; s < 45; s += 0.2) {
+      act(() => tick(s * 1000))
+      const caption = film().querySelector('.caption')!.textContent!
+      if (seen.at(-1) !== caption) seen.push(caption)
+      expect(film().innerHTML).not.toContain('NaN')
+    }
+    const painkiller = RECIPES.find((r) => r.id === 'painkiller')!
+    expect(new Set(seen).size).toBe(painkiller.lines.length + 6)
+    expect(seen).toContain('6 cl · Rhum ambré')
+    expect(seen.length).toBeGreaterThan(painkiller.lines.length + 6)
+    fireEvent.keyDown(button('Fermer le film'), { key: 'a' })
+    fireEvent.keyDown(button('Fermer le film'), { key: 'Escape' })
+    expect(document.querySelector('.movie')).toBeNull()
+    click('▶ Voir', row('Manou'))
+    click('Fermer le film')
+    expect(document.querySelector('.movie')).toBeNull()
+    vi.unstubAllGlobals()
+  })
   it('supprime une commande servie et sa note, après confirmation', async () => {
     fake.seed('ratings/a_daiquiri', { uid: 'a', name: 'Thibou', cocktail: 'daiquiri', stars: 5, order: 'a_1' })
     fake.seed('ratings/b_daiquiri', { uid: 'b', name: 'Manou', cocktail: 'daiquiri', stars: 3, order: 'b_1' })
@@ -265,6 +294,14 @@ describe('commander pour quelqu’un', () => {
     click('Fish House Punch', take())
     click('Thibou', take())
     expect(button('Commander : Fish House Punch pour Thibou').hasAttribute('disabled')).toBe(false)
+  })
+  it('sert un verre rapide, sans savoir pour qui', async () => {
+    await open()
+    click('Anonyme', take())
+    click('Daiquiri', take())
+    click('Commander : Daiquiri pour Anonyme')
+    await waitFor(() => expect(fake.paths('orders')).toHaveLength(1))
+    expect(fake.get(fake.paths('orders')[0])).toMatchObject({ uid: 'bar', name: 'Anonyme' })
   })
   it('ne propose que du sans-alcool pour Ellanou', async () => {
     await open()
