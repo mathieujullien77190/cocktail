@@ -1,17 +1,11 @@
-import type { Aisle, Counts, Status } from '../types/index.ts'
+import type { Counts, Status } from '../types/index.ts'
 import { RECIPES } from './recipes.ts'
 
 export * from './ingredients.ts'
 export * from './recipes.ts'
 export * from './party.ts'
 
-export const STORAGE = { glasses: 'cocktail.glasses.4', done: 'cocktail.done.2', view: 'cocktail.view.2', guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1' }
-
-/** Rayons, dans l'ordre de la liste. */
-export const AISLES: Aisle[] = ['Fruits et légumes', 'Épicerie', 'Jus et sirops', 'Alcools', 'Ailleurs']
-
-/** Les deux vues, une à la fois. */
-export const VIEWS = [{ id: 'recettes', label: 'Recettes' }, { id: 'courses', label: 'Courses' }]
+export const STORAGE = { glasses: 'cocktail.glasses.4', guest: 'cocktail.guest.1', bar: 'cocktail.bar.1', visits: 'cocktail.visits.1' }
 
 export const MAX_GLASSES = 50
 
@@ -23,8 +17,6 @@ export const START_GLASSES: Counts = Object.fromEntries(RECIPES.map((r) => [r.id
 export const AT_HOME: Counts = { cachaca: 25, rum: 88, vodka: 65, coconut: 50 }
 
 export const STATUS: Record<Status, string> = { found: 'Trouvé', swap: 'Remplacé', unpriced: 'Prix à voir', missing: 'Pas trouvé' }
-
-export const searchUrl = (words: string): string => `https://www.carrefour.fr/s?q=${encodeURIComponent(words)}`
 
 /** Couleur des liquides : la pastille devant chaque ingrédient. */
 export const COLOURS: Record<string, string> = {

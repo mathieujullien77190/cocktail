@@ -1,9 +1,7 @@
 import RecipeCard from '@/components/RecipeCard'
-import Shopping from '@/components/Shopping'
-import Tabs from '@/components/ui/Tabs'
-import { AT_HOME, RECIPES, START_GLASSES, STORAGE, VIEWS } from '@/constants'
+import { AT_HOME, READ_ON, RECIPES, START_GLASSES, STORAGE } from '@/constants'
 import { ORDERS_READY } from '@/constants/firebase'
-import { shoppingOf, standardDrinks, totalIce, withNew } from '@/helpers/calc'
+import { standardDrinks, totalIce, withNew } from '@/helpers/calc'
 import { glassWord } from '@/helpers/format'
 import { useStored } from '@/helpers/useStored'
 import type { Counts } from '@/types'
@@ -16,19 +14,12 @@ const SECTIONS = [
 export const App = () => {
   const [kept, setGlasses] = useStored<Counts>(STORAGE.glasses, START_GLASSES)
   const glasses = withNew(kept)
-  const [done, setDone] = useStored<Counts>(STORAGE.done, {})
-  const [view, setView] = useStored(STORAGE.view, VIEWS[0].id)
-  const show = (id: string) => {
-    setView(id)
-    window.scrollTo(0, 0)
-  }
 
   return (
-    <main data-view={view}>
+    <main>
       <header className="top">
         <h1>Cocktails</h1>
-        <p>Choisis combien de verres tu veux de chacun : les quantités et les courses suivent.</p>
-        {ORDERS_READY && <p className="party">Soirée : <a href="./commande.html">commander</a> · <a href="./hote.html">bar</a></p>}
+        <p>Choisis combien de verres tu veux de chacun : les quantités suivent.</p>
         <p>En tout : <strong>{glassWord(Object.values(glasses).reduce((sum, n) => sum + n, 0))}</strong> et <strong>≈ {totalIce(glasses)} glaçons</strong>. Commence à les faire la veille.</p>
       </header>
       {SECTIONS.map(({ id, title, recipes }) => (
@@ -39,11 +30,15 @@ export const App = () => {
           ))}
         </section>
       ))}
-      <Shopping list={shoppingOf(glasses, AT_HOME)} done={done} onDone={setDone} />
       <footer>
-        <p>Le signe ≈ marque une estimation : rondelles d’un citron ou d’une orange, têtes d’un bouquet de menthe, framboises d’une barquette, glaçons de taille normale. Un verre standard contient 10 g d’alcool pur.</p>
+        <p>Le signe ≈ marque une estimation : rondelles d’un citron ou d’une orange, têtes d’un bouquet de menthe, framboises d’une barquette, glaçons de taille normale. Un verre standard contient 10 g d’alcool pur. Prix lus sur carrefour.fr le {READ_ON}, dans un magasin précis : ils changent d’un magasin à l’autre.</p>
       </footer>
-      <Tabs tabs={VIEWS} value={view} onChange={show} />
+      {ORDERS_READY && (
+        <nav className="tabs" aria-label="Soirée">
+          <a className="action" href="./commande.html">Commandes</a>
+          <a className="action" href="./hote.html">Bar</a>
+        </nav>
+      )}
     </main>
   )
 }

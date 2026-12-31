@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { pileOf } from '@/components/ui/IcePile/helpers'
-import { AT_HOME, BAR, INGREDIENTS, MILK, NAMES, RECIPES, searchUrl, SLACK, START_GLASSES } from '@/constants'
+import { AT_HOME, BAR, INGREDIENTS, MILK, NAMES, RECIPES, SLACK, START_GLASSES } from '@/constants'
 import { achievementsOf } from '@/helpers/achievements'
 import { alcoholOf, costOf, glassesFrom, iceOf, ingredientOf, needOf, shoppingOf, standardDrinks, totalIce, totalOf, withNew } from '@/helpers/calc'
-import { decimal, euros, glassWord, iceText, listText, quantity } from '@/helpers/format'
+import { decimal, euros, glassWord, iceText, quantity } from '@/helpers/format'
 import { LOOKS } from '@/constants/looks'
 import { leaderboard, recipeOf, scoresOf, statsOf, strongRank } from '@/helpers/stats'
 import { waitFor, waitOf, waitText } from '@/helpers/wait'
@@ -85,7 +85,6 @@ describe('recettes et courses', () => {
     expect(new Set(NAMES).size).toBe(NAMES.length)
     expect(NAMES.every((n) => n.length <= 20)).toBe(true)
     expect(Object.keys(AT_HOME).every((id) => INGREDIENTS.some((i) => i.id === id))).toBe(true)
-    expect(searchUrl('jus d’orange')).toMatch(/^https:\/\/www\.carrefour\.fr\/.*orange/)
   })
 })
 
@@ -99,12 +98,6 @@ describe('textes', () => {
     expect([glassWord(1), glassWord(2)]).toEqual(['1 verre', '2 verres'])
     expect(iceText({ shaker: 5, glass: 3 })).toBe('5 dans le shaker + 3 dans le verre')
     expect(iceText({ shaker: 0, glass: 3 })).toBe('3 dans le verre')
-  })
-  it('liste les courses, avec ou sans paquet', () => {
-    const [sold] = INGREDIENTS.filter((i) => i.pack)
-    const text = listText([{ ingredient: sold, packs: 2 }, { ingredient: { ...sold, name: 'Rien', pack: undefined }, packs: 0 }])
-    expect(text).toContain(`- 2 × ${sold.pack!.name}`)
-    expect(text).toContain('- Rien')
   })
   it('dit depuis combien de temps', () => {
     expect(minutes(59_000)).toBe('à l’instant')

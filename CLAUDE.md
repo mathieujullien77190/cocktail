@@ -1,6 +1,6 @@
 # Cocktails
 
-Page des cocktails de l'utilisateur : recettes, quantités, courses, prix. React, TypeScript, Vite, sans serveur ; commandes d'une soirée par Firestore. Son adresse n'est pas écrite ici ni dans le README, à sa demande.
+Page des cocktails de l'utilisateur : recettes, quantités, prix. React, TypeScript, Vite, sans serveur ; commandes d'une soirée par Firestore. Son adresse n'est pas écrite ici ni dans le README, à sa demande.
 
 | Commande | Rôle |
 |---|---|
@@ -96,10 +96,9 @@ Chaque push sur `main` met le site en ligne (`.github/workflows/pages.yml`).
 - Citron : jus en bouteille, plus simple, à sa demande. Vrais citrons seulement pilés (Caipirinha) et en rondelles (Daiquiri, French 75, Virgin Sunrise).
 - Vanille : une demi-gousse par Summertime (une entière dans le livre), paquet Vahiné de 4, choisi par lui pour le prix.
 - Menthe : une tête sur les cocktails de fruits, à sa demande.
-- Photo de chaque produit dans les courses (`src/constants/photos.ts`), à sa demande : Open Food Facts, trouvées par le code-barres, source citée en bas. Jamais celles de Carrefour, protégées. Changer un produit : changer sa photo.
-- Nombres choisis avec lui, à garder au départ : 8 de chaque, sauf 6 Virgin Coladas (ses 50 cl de crème de coco suffisent), 5 Caipirinhas (sa cachaça suffit), 7 French 75 et 4 Barbotages (une bouteille de champagne). `start` de la recette. Il peut monter au-delà : les courses suivent.
-- Une seule mise en page, celle du téléphone, sur tous les écrans et toute la largeur, à sa demande : les cartes et les lignes se rangent en colonnes selon la place, sauf les courses, toujours en une seule colonne. Deux vues, Recettes d'abord, puis Courses. Grandes lignes à toucher, sans défilement de côté.
-- Courses : le prix de chaque rayon à droite de son titre ; « il en faut » donne la quantité entière, suivie de « on a déjà » pour ses bouteilles, à sa demande. Une bouteille qui suffit reste dans la liste, à « 0 × » et sans coche.
-- Verres et coches restent dans le navigateur (`STORAGE`). Une coche garde le nombre de paquets pris : s'il en faut plus, la ligne se décoche. Changer la forme d'une donnée : changer sa clé.
+- Nombres choisis avec lui, à garder au départ : 8 de chaque, sauf 6 Virgin Coladas (ses 50 cl de crème de coco suffisent), 5 Caipirinhas (sa cachaça suffit), 7 French 75 et 4 Barbotages (une bouteille de champagne). `start` de la recette. Il peut monter au-delà.
+- Une seule mise en page, celle du téléphone, sur tous les écrans et toute la largeur, à sa demande : les cartes et les lignes se rangent en colonnes selon la place. Grandes lignes à toucher, sans défilement de côté.
+- Plus de liste de courses dans la page, à sa demande : les courses sont faites. `shoppingOf` et les prix restent, pour les contrôles et le prix du verre. En bas, toujours visibles, à sa demande : deux boutons, « Commandes » et « Bar ».
+- Les verres restent dans le navigateur (`STORAGE`). Changer la forme d'une donnée : changer sa clé.
 
 Ajouter, remplacer ou retirer un cocktail : skill `ajouter-cocktail`, à tenir à jour avec ses nouvelles demandes.
