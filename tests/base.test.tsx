@@ -52,9 +52,9 @@ describe('commandes dans la base', () => {
   })
   it('ferme seule la soirée au bout d’un jour', () => {
     const day = 24 * 3_600_000
-    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day + 5000, out: [] })).toBe(true)
-    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day - 1, out: [] })).toBe(false)
-    expect(api.isOpen({ code: '1234', open: false, at: Date.now(), out: [] })).toBe(false)
+    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day + 5000, out: [], menu: false })).toBe(true)
+    expect(api.isOpen({ code: '1234', open: true, at: Date.now() - day - 1, out: [], menu: false })).toBe(false)
+    expect(api.isOpen({ code: '1234', open: false, at: Date.now(), out: [], menu: false })).toBe(false)
   })
   it('explique un refus', () => {
     expect(api.reasonOf({ code: 'resource-exhausted' })).toContain('limite gratuite')

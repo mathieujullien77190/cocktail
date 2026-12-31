@@ -25,7 +25,9 @@ export const Host = () => {
   const [live, setLive] = useState(true)
   const [problem, setProblem] = useState<string>()
   const [stored, setView] = useStored(STORAGE.bar, HOST_VIEWS[0].id)
-  const view = HOST_VIEWS.some((v) => v.id === stored) ? stored : HOST_VIEWS[0].id
+  // Commandes désactivées : plus rien à prendre, donc plus d'onglets.
+  const menu = party?.menu === true
+  const view = !menu && HOST_VIEWS.some((v) => v.id === stored) ? stored : HOST_VIEWS[0].id
   const uid = user?.uid
   const show = (id: string) => {
     setView(id)
@@ -64,12 +66,12 @@ export const Host = () => {
       {!live && <p role="status" className="problem">Pas de réseau : les nouvelles commandes n’arrivent pas. Celles-ci restent, et tes boutons repartiront au retour.</p>}
       <div className="commandes">
         <PartyPanel party={party} onError={setProblem} />
-        <Queue orders={orders} onError={setProblem} />
+        {(!menu || orders.some((o) => o.status === 'todo' || o.status === 'taken')) && <Queue orders={orders} onError={setProblem} />}
         {party && <Remaining party={party} orders={orders} onError={setProblem} />}
-        <BlockedList list={blocked} onError={setProblem} />
+        {!menu && <BlockedList list={blocked} onError={setProblem} />}
       </div>
       <Take party={party} onSent={() => show('commandes')} onError={setProblem} />
-      <Tabs tabs={HOST_VIEWS} value={view} onChange={show} />
+      {!menu && <Tabs tabs={HOST_VIEWS} value={view} onChange={show} />}
       {problem && <Oops text={problem} onClose={() => setProblem(undefined)} />}
     </main>
   )

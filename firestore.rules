@@ -103,7 +103,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['open', 'at', 'out']) && request.resource.data.open is bool && outOk()
         && request.resource.data.at == request.time;
       allow update: if isHost()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'at', 'out', 'network']) && request.resource.data.open is bool && outOk()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'at', 'out', 'network', 'menu']) && request.resource.data.open is bool && outOk()
+        && request.resource.data.get('menu', false) is bool
         && request.resource.data.get('network', '') is string && request.resource.data.get('network', '').size() <= 4
         && (request.resource.data.at == resource.data.at || request.resource.data.at == request.time);
     }
@@ -117,10 +118,10 @@ service cloud.firestore {
 
     match /orders/{id} {
       function data() { return request.resource.data; }
-      // Une soirée oubliée ne prend plus de commandes au bout d'un jour.
+      // `menu` : le bar a désactivé les commandes. Une soirée oubliée ne prend plus de commandes au bout d'un jour.
       function partyOpen() {
         let party = get(/databases/$(db)/documents/parties/$(data().code)).data;
-        return party.open == true && !(data().cocktail in party.get('out', [])) && request.time < party.at + duration.value(24, 'h');
+        return party.open == true && party.get('menu', false) == false && !(data().cocktail in party.get('out', [])) && request.time < party.at + duration.value(24, 'h');
       }
 
       allow get: if signed() && (resource.data.uid == request.auth.uid || isHost());

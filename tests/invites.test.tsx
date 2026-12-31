@@ -20,6 +20,39 @@ const status = (id: string, value: string, more = {}) => change(() => fake.seed(
 
 beforeEach(() => fake.seed('parties/1234', { open: true, at: Date.now() }))
 
+describe('commandes désactivées', () => {
+  it('ne montre que la carte, sans pseudo, et suit ce que dit le bar', async () => {
+    fake.seed('parties/1234', { open: true, at: Date.now(), menu: true, out: ['daiquiri'] })
+    render(<Order />)
+    await screen.findByRole('heading', { name: 'Avec alcool' })
+    for (const r of RECIPES) expect(screen.getByRole('heading', { name: r.name })).toBeTruthy()
+    expect(screen.queryAllByRole('button')).toEqual([])
+    expect(document.querySelector('.tabs')).toBeNull()
+    expect(text()).not.toMatch(/Pour \?|Ton pseudo|Mes stats|Attente/)
+    expect(text().match(/Il n’y en a plus/g)).toHaveLength(1)
+    fireEvent.click(article('Biberon de lait au whisky'))
+    expect(screen.getByRole('dialog').textContent).toContain('😡')
+    click('Fermer')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(fake.paths('orders')).toEqual([])
+    await change(() => fake.seed('parties/1234', { open: true, at: Date.now(), out: [] }))
+    expect(text()).toContain('Ton pseudo')
+  })
+  it('remplace la carte d’un invité déjà entré, en direct', async () => {
+    await enter()
+    await change(() => fake.seed('parties/1234', { open: true, at: Date.now(), menu: true }))
+    expect(screen.queryByRole('heading', { name: 'Thibou' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Commander' })).toBeNull()
+    await change(() => fake.seed('parties/1234', { open: true, at: Date.now() }))
+    await screen.findByRole('heading', { name: 'Thibou' })
+  })
+  it('demande un pseudo quand même si la soirée ne se lit pas', async () => {
+    fake.failNext('parties')
+    render(<Order />)
+    await screen.findByText('Un cocktail ?')
+  })
+})
+
 describe('entrée', () => {
   it('demande un pseudo de la liste, sans code, puis de confirmer', async () => {
     render(<Order />)
@@ -57,6 +90,7 @@ describe('entrée', () => {
     fake.failNext('auth')
     render(<Order />)
     await screen.findByText('Un cocktail ?')
+    fake.failNext('auth')
     click('Thibou')
     click('Valider')
     click('Confirmer')

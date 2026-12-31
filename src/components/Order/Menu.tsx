@@ -3,9 +3,8 @@ import PartyStats, { Achievements, Personal } from '@/components/Stats'
 import Loading from '@/components/ui/Loading'
 import Oops from '@/components/ui/Oops'
 import Tabs from '@/components/ui/Tabs'
-import { GUEST_VIEWS, HELPED, MAX_ORDERS, MILK, RECIPES, SOFT_ONLY } from '@/constants'
+import { GUEST_VIEWS, HELPED, MAX_ORDERS, MILK, SOFT_ONLY } from '@/constants'
 import { alreadyHad, lockOf } from '@/helpers/bonus'
-import { standardDrinks } from '@/helpers/calc'
 import { cancel, isOpen, nextId, numbered, payToSkip, rate, reasonOf, send, setStatus } from '@/helpers/orders'
 import { isForbidden, onlyMilk } from '@/helpers/refusal'
 import { recipeOf, scoresOf } from '@/helpers/stats'
@@ -13,16 +12,13 @@ import { waitFor } from '@/helpers/wait'
 import type { Order } from '@/types'
 import { Drink } from './Drink'
 import { Mine } from './Mine'
+import { SECTIONS } from './sections'
 import { Skip } from './Skip'
 import type { MenuProps } from './types'
 import { useFeat } from './useFeat'
 import { useParty } from './useParty'
 import { Whisky } from './Whisky'
 
-const SECTIONS = [
-  { id: 'strong', title: 'Avec alcool', recipes: RECIPES.filter((r) => standardDrinks(r) > 0) },
-  { id: 'soft', title: 'Sans alcool', recipes: RECIPES.filter((r) => standardDrinks(r) === 0) },
-]
 /** Onglet ouvert d'abord : l'alcool, sauf pour qui n'en prend pas. */
 const kindFor = (name: string) => (SOFT_ONLY.includes(name) ? 'soft' : 'strong')
 

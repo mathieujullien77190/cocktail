@@ -5,13 +5,16 @@ import { LOADING_TURN, PHONE_NAMES, STORAGE } from '@/constants'
 import { enter, leaveParty } from '@/helpers/orders'
 import { useStored } from '@/helpers/useStored'
 import { useUser } from '@/helpers/useUser'
+import { Card } from './Card'
 import { Entry } from './Entry'
 import { Menu } from './Menu'
 import type { Guest } from './types'
+import { useCard } from './useCard'
 
 /** Page des invités : un pseudo, gardé d'une fois sur l'autre, puis la carte. */
 export const Order = () => {
   const user = useUser()
+  const card = useCard(user)
   const [guest, setGuest] = useStored<Guest>(STORAGE.guest, { name: '' })
   const [inside, setInside] = useState(PHONE_NAMES.includes(guest.name))
   const [problem, setProblem] = useState<string>()
@@ -26,7 +29,8 @@ export const Order = () => {
   }, [shaking])
 
   const page = () => {
-    if (user === undefined) return <main><Loading text="Connexion…" /></main>
+    if (card.party?.menu) return <Card party={card.party} />
+    if (user === undefined || (!inside && !card.known)) return <main><Loading text="Connexion…" /></main>
     if (user && inside)
       return <Menu uid={user.uid} guest={guest} onLeave={(why) => { setProblem(why); setShaking(false); setInside(false) }}
         onLogout={() => {

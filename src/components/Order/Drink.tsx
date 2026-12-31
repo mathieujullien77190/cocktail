@@ -25,7 +25,8 @@ export const Drink = ({ recipe, score, wait, blocked, refused, forbidden, locked
           </div>
         </header>
         {wait !== undefined && <p className="muted">Attente estimée {waitText(wait)}</p>}
-        <button type="button" className="action main" disabled={forbidden || Boolean(refused ?? blocked)} onClick={locked ? () => setAsked(true) : onOrder}>{refused ?? blocked ?? 'Commander'}</button>
+        {!onOrder && refused && <p><strong>{refused}</strong></p>}
+        {onOrder && <button type="button" className="action main" disabled={forbidden || Boolean(refused ?? blocked)} onClick={locked ? () => setAsked(true) : onOrder}>{refused ?? blocked ?? 'Commander'}</button>}
       </article>
       {asked && locked && <Popup title={locked} action="J’ai compris" onClose={close} onAction={close} />}
     </>

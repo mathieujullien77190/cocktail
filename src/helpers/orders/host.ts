@@ -35,6 +35,9 @@ export const setOut = ({ code, out }: Party, cocktail: string, gone: boolean): P
 /** Rouvrir repart pour un jour. */
 export const setOpen = (code: string, open: boolean): Promise<void> => updateDoc(doc(parties(), code), open ? { open, at: serverTimestamp() } : { open })
 
+/** Commandes désactivées : les invités n'ont plus que la carte. */
+export const setMenu = (code: string, menu: boolean): Promise<void> => updateDoc(doc(parties(), code), { menu })
+
 /** Le bar commande pour quelqu'un : pas de numéro, donc pas de limite d'une à la fois. */
 export const sendFor = (name: string, code: string, cocktail: string): Promise<void> =>
   send(`${BAR_UID}_${doc(orders()).id}`, BAR_UID, name, code, cocktail)

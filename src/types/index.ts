@@ -83,6 +83,6 @@ export type Place = { place: string; network: string }
 
 export type Blocked = { uid: string; name: string }
 
-export type Party = { code: string; open: boolean; at: number; /** Cocktails finis, dits par le bar. */ out: string[]; /** Réseau du bar, pour le journal. */ network?: string }
+export type Party = { code: string; open: boolean; at: number; /** Cocktails finis, dits par le bar. */ out: string[]; /** Commandes désactivées : la carte seule. */ menu: boolean; /** Réseau du bar, pour le journal. */ network?: string }
 
 export type Buy = { ingredient: Ingredient; need: number; stock: number; missing: number; packs: number; cost: number }

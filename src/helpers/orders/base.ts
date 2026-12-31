@@ -20,7 +20,7 @@ export const orderOf = (snap: DocumentSnapshot<DocumentData>): Order => {
   return { id: snap.id, uid, name, cocktail, status, at: millis(snap, 'at') ?? Date.now(), servedAt: millis(snap, 'servedAt'), paid, pending: snap.metadata.hasPendingWrites }
 }
 
-export const partyOf = (snap: DocumentSnapshot<DocumentData>): Party => ({ code: snap.id, open: snap.get('open') === true, at: millis(snap, 'at') ?? Date.now(), out: snap.get('out') ?? [], network: snap.get('network') })
+export const partyOf = (snap: DocumentSnapshot<DocumentData>): Party => ({ code: snap.id, open: snap.get('open') === true, at: millis(snap, 'at') ?? Date.now(), out: snap.get('out') ?? [], menu: snap.get('menu') === true, network: snap.get('network') })
 
 export const watch = (source: Query, onOrders: OnOrders, onError: Fail): Stop =>
   onSnapshot(source, { includeMetadataChanges: true }, (snap) => onOrders(snap.docs.map(orderOf).sort((a, b) => a.at - b.at), !snap.metadata.fromCache), onError)
