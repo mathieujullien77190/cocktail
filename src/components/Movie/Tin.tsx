@@ -6,7 +6,9 @@ import type { TinProps } from './types'
 const TIN = { x: 120, top: 150, bottom: 268, wide: 33, narrow: 23, cl: 2.9 }
 const halfAt = (y: number) => TIN.narrow + ((TIN.bottom - y) / (TIN.bottom - TIN.top)) * (TIN.wide - TIN.narrow)
 const layer = (low: number, high: number) => `M${TIN.x - halfAt(low)} ${low} L${TIN.x - halfAt(high)} ${high} H${TIN.x + halfAt(high)} L${TIN.x + halfAt(low)} ${low} Z`
+/** Le dedans, puis la paroi d'acier autour : épaisse, avec un bord roulé et un fond lourd, pour ne pas ressembler à un verre. */
 const EDGE = `M${TIN.x - TIN.wide} ${TIN.top} L${TIN.x - TIN.narrow} ${TIN.bottom - 6} Q${TIN.x - TIN.narrow + 1} ${TIN.bottom} ${TIN.x - 16} ${TIN.bottom} H${TIN.x + 16} Q${TIN.x + TIN.narrow - 1} ${TIN.bottom} ${TIN.x + TIN.narrow} ${TIN.bottom - 6} L${TIN.x + TIN.wide} ${TIN.top}`
+const WALL = `M${TIN.x - TIN.wide - 8} ${TIN.top} L${TIN.x - TIN.narrow - 8} ${TIN.bottom + 4} Q${TIN.x - TIN.narrow - 7} ${TIN.bottom + 12} ${TIN.x - 20} ${TIN.bottom + 12} H${TIN.x + 20} Q${TIN.x + TIN.narrow + 7} ${TIN.bottom + 12} ${TIN.x + TIN.narrow + 8} ${TIN.bottom + 4} L${TIN.x + TIN.wide + 8} ${TIN.top} Z`
 /** Glaçons : place et penchant quand ils flottent. À sec, ils descendent de `DRY`. */
 const CUBES = [[104, 212, -12], [122, 206, 14], [112, 192, 22], [127, 188, -8], [99, 186, 10], [117, 173, -18], [100, 168, 6], [128, 166, 12]]
 const DRY = 34
@@ -33,6 +35,30 @@ export const Jug = ({ colour }: { colour: string }) => (
   </g>
 )
 
+/** Shaker coupé en deux, posé, son couvercle à côté. Dessiné avant ce qu'il contient ; `LIPS` et le trait du dedans après. */
+const Steel = () => (
+  <>
+    <g className="steel" transform="translate(203 278) scale(.72)">
+      <path d="M-34 2 Q-33 -36 -15 -40 H15 Q33 -36 34 2 Z" />
+      <path d="M-12 -40 V-56 Q-12 -62 -6 -62 H6 Q12 -62 12 -56 V-40 Z" />
+      <path className="shine" d="M-20 -8 Q-19 -24 -10 -29" />
+    </g>
+    <path d={WALL} fill="#8b9c9a" stroke="#14312a" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d={layer(TIN.bottom, TIN.top)} fill="#c2cecc" />
+    <path d={`M${TIN.x + 14} ${TIN.top} L${TIN.x + 10} ${TIN.bottom} H${TIN.x + 16} L${TIN.x + 23} ${TIN.top} Z`} fill="#e4ebea" />
+  </>
+)
+const LIPS = [TIN.x - TIN.wide - 13, TIN.x + TIN.wide - 1]
+
+/** Blender ouvert : bol transparent, poignée et socle. */
+const Blender = () => (
+  <g stroke="#14312a" strokeWidth="2.5" strokeLinejoin="round">
+    <path d="M152 172 H172 V232 H146" fill="none" strokeWidth="7" />
+    <path d="M94 268 H146 L152 287 H88 Z" fill="#53695f" />
+    <path d={layer(TIN.bottom, TIN.top)} fill="#e9eeec" stroke="none" />
+  </g>
+)
+
 /** Ce qui se passe dans le shaker ou le blender, avant de servir. */
 export const Tin = ({ recipe, scenes, index, part }: TinProps) => {
   const { kind, id, seconds } = scenes[index]
@@ -52,6 +78,7 @@ export const Tin = ({ recipe, scenes, index, part }: TinProps) => {
       </g>
     )
   }
+  const blender = recipe.method === 'Blender'
   let surface = TIN.bottom - 2
   let volume = 0
   const layers = scenes.slice(0, index + 1).flatMap((s, i) => {
@@ -66,7 +93,7 @@ export const Tin = ({ recipe, scenes, index, part }: TinProps) => {
   const low = DRY * (1 - Math.min(1, volume / FLOAT))
   return (
     <>
-      <path d={layer(TIN.bottom, TIN.top)} fill="#e9eeec" />
+      {blender ? <Blender /> : <Steel />}
       {layers.map((l) => <path key={l.id} d={l.d} fill={LIQUIDS[l.id]} />)}
       {iced >= 0 && CUBES.slice(0, recipe.ice.shaker).map(([x, y, turn], i) => {
         const high = mix(-30, y + low, iced < index ? 1 : between(part, i * 0.09, i * 0.09 + 0.3))
@@ -74,6 +101,7 @@ export const Tin = ({ recipe, scenes, index, part }: TinProps) => {
       })}
       {id && <Stream id={id} part={part} surface={Math.min(surface, TIN.bottom - 4)} />}
       <path className="outline" d={EDGE} />
+      {!blender && LIPS.map((x) => <rect key={x} x={x} y={TIN.top - 5} width="14" height="9" rx="4.5" fill="#dfe7e5" stroke="#14312a" strokeWidth="2.5" />)}
       {id && <Pourer id={id} part={part} />}
     </>
   )
